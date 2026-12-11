@@ -1,0 +1,2558 @@
+{
+  "version": 1,
+  "source": "GameCat@1b70085",
+  "maxSeconds": 300,
+  "seeds": [
+    1,
+    7,
+    42,
+    123,
+    999,
+    2024,
+    31337,
+    65535,
+    777777,
+    8675309
+  ],
+  "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+  ],
+  "strategies": [
+    "careful",
+    "human",
+    "passive"
+  ],
+  "runs": [
+    {
+      "seed": 1,
+      "difficulty": "easy",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 130,
+      "hunger": 120,
+      "kills": 10,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "paws": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3042
+    },
+    {
+      "seed": 1,
+      "difficulty": "easy",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 130,
+      "hunger": 116,
+      "kills": 60,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 181.5,
+      "score": 3295
+    },
+    {
+      "seed": 1,
+      "difficulty": "easy",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "timeout",
+      "wave": 1,
+      "age": "teen",
+      "health": 10,
+      "hunger": 118,
+      "kills": 78,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "—",
+      "seconds": 300,
+      "score": 288
+    },
+    {
+      "seed": 1,
+      "difficulty": "normal",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 120,
+      "hunger": 100,
+      "kills": 12,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "health": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3057
+    },
+    {
+      "seed": 1,
+      "difficulty": "normal",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 100,
+      "hunger": 120,
+      "kills": 37,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "stomach": 1,
+        "voice": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 107.7,
+      "score": 3242
+    },
+    {
+      "seed": 1,
+      "difficulty": "normal",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 95,
+      "kills": 75,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 231.2,
+      "score": 95
+    },
+    {
+      "seed": 1,
+      "difficulty": "hard",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 100,
+      "hunger": 100,
+      "kills": 13,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "health": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 41.4,
+      "score": 3009
+    },
+    {
+      "seed": 1,
+      "difficulty": "hard",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 80,
+      "hunger": 100,
+      "kills": 61,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "paws": 1,
+        "gut": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 159.3,
+      "score": 3260
+    },
+    {
+      "seed": 1,
+      "difficulty": "hard",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 98,
+      "kills": 71,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 216.4,
+      "score": 98
+    },
+    {
+      "seed": 7,
+      "difficulty": "easy",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 170,
+      "hunger": 120,
+      "kills": 10,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3135
+    },
+    {
+      "seed": 7,
+      "difficulty": "easy",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 115,
+      "hunger": 140,
+      "kills": 54,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "stomach": 1,
+        "hide": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 144.1,
+      "score": 3260
+    },
+    {
+      "seed": 7,
+      "difficulty": "easy",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "timeout",
+      "wave": 1,
+      "age": "teen",
+      "health": 10,
+      "hunger": 118,
+      "kills": 78,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "—",
+      "seconds": 300,
+      "score": 288
+    },
+    {
+      "seed": 7,
+      "difficulty": "normal",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 120,
+      "hunger": 100,
+      "kills": 11,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 1,
+        "gut": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3008
+    },
+    {
+      "seed": 7,
+      "difficulty": "normal",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 108,
+      "hunger": 100,
+      "kills": 58,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 1,
+        "gut": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 11
+      },
+      "cause": "—",
+      "seconds": 158.5,
+      "score": 3316
+    },
+    {
+      "seed": 7,
+      "difficulty": "normal",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 97,
+      "kills": 76,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 233,
+      "score": 97
+    },
+    {
+      "seed": 7,
+      "difficulty": "hard",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 100,
+      "hunger": 100,
+      "kills": 16,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 1,
+        "accuracy": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 45.5,
+      "score": 3048
+    },
+    {
+      "seed": 7,
+      "difficulty": "hard",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 60,
+      "hunger": 100,
+      "kills": 83,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 215.6,
+      "score": 3220
+    },
+    {
+      "seed": 7,
+      "difficulty": "hard",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 97,
+      "kills": 75,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 229,
+      "score": 97
+    },
+    {
+      "seed": 42,
+      "difficulty": "easy",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 150,
+      "hunger": 120,
+      "kills": 12,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 1,
+        "hide": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3128
+    },
+    {
+      "seed": 42,
+      "difficulty": "easy",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 120,
+      "hunger": 119,
+      "kills": 46,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 142.6,
+      "score": 3310
+    },
+    {
+      "seed": 42,
+      "difficulty": "easy",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "timeout",
+      "wave": 1,
+      "age": "teen",
+      "health": 10,
+      "hunger": 118,
+      "kills": 78,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "—",
+      "seconds": 300,
+      "score": 288
+    },
+    {
+      "seed": 42,
+      "difficulty": "normal",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 100,
+      "hunger": 100,
+      "kills": 12,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "sense": 1,
+        "gut": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 44.7,
+      "score": 3004
+    },
+    {
+      "seed": 42,
+      "difficulty": "normal",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 103,
+      "hunger": 98,
+      "kills": 58,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 154.3,
+      "score": 3296
+    },
+    {
+      "seed": 42,
+      "difficulty": "normal",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 97,
+      "kills": 78,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 241.4,
+      "score": 97
+    },
+    {
+      "seed": 42,
+      "difficulty": "hard",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 80,
+      "hunger": 120,
+      "kills": 16,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "stomach": 1,
+        "gut": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 46.3,
+      "score": 3067
+    },
+    {
+      "seed": 42,
+      "difficulty": "hard",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 100,
+      "hunger": 100,
+      "kills": 53,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 1,
+        "accuracy": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 146.3,
+      "score": 3272
+    },
+    {
+      "seed": 42,
+      "difficulty": "hard",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 99,
+      "kills": 72,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 219.5,
+      "score": 99
+    },
+    {
+      "seed": 123,
+      "difficulty": "easy",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 130,
+      "hunger": 119,
+      "kills": 13,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3069
+    },
+    {
+      "seed": 123,
+      "difficulty": "easy",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 118,
+      "hunger": 118,
+      "kills": 41,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "paws": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 123.4,
+      "score": 3237
+    },
+    {
+      "seed": 123,
+      "difficulty": "easy",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "timeout",
+      "wave": 1,
+      "age": "teen",
+      "health": 10,
+      "hunger": 115,
+      "kills": 78,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "—",
+      "seconds": 300,
+      "score": 285
+    },
+    {
+      "seed": 123,
+      "difficulty": "normal",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 100,
+      "hunger": 120,
+      "kills": 14,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "stomach": 1,
+        "gut": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39.8,
+      "score": 3021
+    },
+    {
+      "seed": 123,
+      "difficulty": "normal",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 96,
+      "hunger": 99,
+      "kills": 41,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "health": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 109.4,
+      "score": 3229
+    },
+    {
+      "seed": 123,
+      "difficulty": "normal",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 89,
+      "kills": 79,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 248,
+      "score": 89
+    },
+    {
+      "seed": 123,
+      "difficulty": "hard",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 96,
+      "hunger": 119,
+      "kills": 18,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "stomach": 1,
+        "health": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 48,
+      "score": 3055
+    },
+    {
+      "seed": 123,
+      "difficulty": "hard",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 21,
+      "hunger": 99,
+      "kills": 49,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 1,
+        "paws": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 126.6,
+      "score": 3081
+    },
+    {
+      "seed": 123,
+      "difficulty": "hard",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 90,
+      "kills": 78,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 241,
+      "score": 90
+    },
+    {
+      "seed": 999,
+      "difficulty": "easy",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 130,
+      "hunger": 160,
+      "kills": 12,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "stomach": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3103
+    },
+    {
+      "seed": 999,
+      "difficulty": "easy",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 120,
+      "hunger": 131,
+      "kills": 41,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 1,
+        "stomach": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 122.4,
+      "score": 3271
+    },
+    {
+      "seed": 999,
+      "difficulty": "easy",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "timeout",
+      "wave": 1,
+      "age": "teen",
+      "health": 10,
+      "hunger": 113,
+      "kills": 78,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "—",
+      "seconds": 300,
+      "score": 283
+    },
+    {
+      "seed": 999,
+      "difficulty": "normal",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 120,
+      "hunger": 100,
+      "kills": 11,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "health": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3039
+    },
+    {
+      "seed": 999,
+      "difficulty": "normal",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 76,
+      "hunger": 99,
+      "kills": 45,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "hide": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 122.4,
+      "score": 3154
+    },
+    {
+      "seed": 999,
+      "difficulty": "normal",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 93,
+      "kills": 79,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 241.4,
+      "score": 93
+    },
+    {
+      "seed": 999,
+      "difficulty": "hard",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 80,
+      "hunger": 120,
+      "kills": 13,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "stomach": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39.8,
+      "score": 2967
+    },
+    {
+      "seed": 999,
+      "difficulty": "hard",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 70,
+      "hunger": 98,
+      "kills": 61,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 161.1,
+      "score": 3238
+    },
+    {
+      "seed": 999,
+      "difficulty": "hard",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 95,
+      "kills": 77,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 237.8,
+      "score": 95
+    },
+    {
+      "seed": 2024,
+      "difficulty": "easy",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 130,
+      "hunger": 139,
+      "kills": 12,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "stomach": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3071
+    },
+    {
+      "seed": 2024,
+      "difficulty": "easy",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 142,
+      "hunger": 119,
+      "kills": 43,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 1,
+        "sense": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 11
+      },
+      "cause": "—",
+      "seconds": 126.4,
+      "score": 3322
+    },
+    {
+      "seed": 2024,
+      "difficulty": "easy",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "timeout",
+      "wave": 1,
+      "age": "teen",
+      "health": 10,
+      "hunger": 120,
+      "kills": 80,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "—",
+      "seconds": 300,
+      "score": 290
+    },
+    {
+      "seed": 2024,
+      "difficulty": "normal",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 100,
+      "hunger": 99,
+      "kills": 17,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "hide": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 57,
+      "score": 3036
+    },
+    {
+      "seed": 2024,
+      "difficulty": "normal",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 68,
+      "hunger": 100,
+      "kills": 59,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 156.8,
+      "score": 3177
+    },
+    {
+      "seed": 2024,
+      "difficulty": "normal",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 96,
+      "kills": 73,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 226.4,
+      "score": 96
+    },
+    {
+      "seed": 2024,
+      "difficulty": "hard",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 100,
+      "hunger": 100,
+      "kills": 24,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "hide": 1,
+        "health": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 65.1,
+      "score": 3127
+    },
+    {
+      "seed": 2024,
+      "difficulty": "hard",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 100,
+      "hunger": 100,
+      "kills": 51,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "hide": 1,
+        "health": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 132.7,
+      "score": 3236
+    },
+    {
+      "seed": 2024,
+      "difficulty": "hard",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 99,
+      "kills": 72,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 220.1,
+      "score": 99
+    },
+    {
+      "seed": 31337,
+      "difficulty": "easy",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 130,
+      "hunger": 119,
+      "kills": 13,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "hide": 1,
+        "gut": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 40.6,
+      "score": 3073
+    },
+    {
+      "seed": 31337,
+      "difficulty": "easy",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 130,
+      "hunger": 139,
+      "kills": 46,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "hide": 1,
+        "stomach": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 135.4,
+      "score": 3360
+    },
+    {
+      "seed": 31337,
+      "difficulty": "easy",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "timeout",
+      "wave": 1,
+      "age": "teen",
+      "health": 10,
+      "hunger": 113,
+      "kills": 79,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "—",
+      "seconds": 300,
+      "score": 283
+    },
+    {
+      "seed": 31337,
+      "difficulty": "normal",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 120,
+      "hunger": 100,
+      "kills": 11,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 1,
+        "accuracy": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3006
+    },
+    {
+      "seed": 31337,
+      "difficulty": "normal",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 75,
+      "hunger": 99,
+      "kills": 91,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "sense": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 236.2,
+      "score": 3238
+    },
+    {
+      "seed": 31337,
+      "difficulty": "normal",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 95,
+      "kills": 74,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 228.6,
+      "score": 95
+    },
+    {
+      "seed": 31337,
+      "difficulty": "hard",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 120,
+      "hunger": 100,
+      "kills": 14,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 40.6,
+      "score": 3129
+    },
+    {
+      "seed": 31337,
+      "difficulty": "hard",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 69,
+      "hunger": 97,
+      "kills": 74,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "paws": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 195.7,
+      "score": 3235
+    },
+    {
+      "seed": 31337,
+      "difficulty": "hard",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 94,
+      "kills": 73,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 222.2,
+      "score": 94
+    },
+    {
+      "seed": 65535,
+      "difficulty": "easy",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 170,
+      "hunger": 120,
+      "kills": 13,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39.8,
+      "score": 3139
+    },
+    {
+      "seed": 65535,
+      "difficulty": "easy",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 130,
+      "hunger": 120,
+      "kills": 46,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "paws": 1,
+        "hide": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 11
+      },
+      "cause": "—",
+      "seconds": 133.4,
+      "score": 3273
+    },
+    {
+      "seed": 65535,
+      "difficulty": "easy",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "timeout",
+      "wave": 1,
+      "age": "teen",
+      "health": 10,
+      "hunger": 112,
+      "kills": 79,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "—",
+      "seconds": 300,
+      "score": 282
+    },
+    {
+      "seed": 65535,
+      "difficulty": "normal",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 140,
+      "hunger": 100,
+      "kills": 13,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39.8,
+      "score": 3090
+    },
+    {
+      "seed": 65535,
+      "difficulty": "normal",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 90,
+      "hunger": 100,
+      "kills": 71,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 11
+      },
+      "cause": "—",
+      "seconds": 188,
+      "score": 3267
+    },
+    {
+      "seed": 65535,
+      "difficulty": "normal",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 94,
+      "kills": 75,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 229.5,
+      "score": 94
+    },
+    {
+      "seed": 65535,
+      "difficulty": "hard",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 80,
+      "hunger": 120,
+      "kills": 19,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "stomach": 1,
+        "gut": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 52.1,
+      "score": 3046
+    },
+    {
+      "seed": 65535,
+      "difficulty": "hard",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 40,
+      "hunger": 100,
+      "kills": 66,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "paws": 1,
+        "gut": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 11
+      },
+      "cause": "—",
+      "seconds": 165.4,
+      "score": 3159
+    },
+    {
+      "seed": 65535,
+      "difficulty": "hard",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 95,
+      "kills": 75,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 228.8,
+      "score": 95
+    },
+    {
+      "seed": 777777,
+      "difficulty": "easy",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 170,
+      "hunger": 120,
+      "kills": 13,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 41.4,
+      "score": 3150
+    },
+    {
+      "seed": 777777,
+      "difficulty": "easy",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 118,
+      "hunger": 119,
+      "kills": 36,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "hide": 1,
+        "gut": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 110.7,
+      "score": 3229
+    },
+    {
+      "seed": 777777,
+      "difficulty": "easy",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 112,
+      "kills": 80,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 290.4,
+      "score": 112
+    },
+    {
+      "seed": 777777,
+      "difficulty": "normal",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 100,
+      "hunger": 140,
+      "kills": 13,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "stomach": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 42.3,
+      "score": 3038
+    },
+    {
+      "seed": 777777,
+      "difficulty": "normal",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 88,
+      "hunger": 96,
+      "kills": 45,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "hide": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 123.7,
+      "score": 3248
+    },
+    {
+      "seed": 777777,
+      "difficulty": "normal",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 96,
+      "kills": 74,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 226.6,
+      "score": 96
+    },
+    {
+      "seed": 777777,
+      "difficulty": "hard",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 100,
+      "hunger": 100,
+      "kills": 13,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "hide": 1,
+        "health": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39.8,
+      "score": 2995
+    },
+    {
+      "seed": 777777,
+      "difficulty": "hard",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 80,
+      "hunger": 96,
+      "kills": 41,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 1,
+        "paws": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 118,
+      "score": 3220
+    },
+    {
+      "seed": 777777,
+      "difficulty": "hard",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 96,
+      "kills": 73,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 223,
+      "score": 96
+    },
+    {
+      "seed": 8675309,
+      "difficulty": "easy",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 170,
+      "hunger": 120,
+      "kills": 12,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3172
+    },
+    {
+      "seed": 8675309,
+      "difficulty": "easy",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 165,
+      "hunger": 120,
+      "kills": 39,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 6,
+        "senior": 11
+      },
+      "cause": "—",
+      "seconds": 118,
+      "score": 3359
+    },
+    {
+      "seed": 8675309,
+      "difficulty": "easy",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "timeout",
+      "wave": 1,
+      "age": "teen",
+      "health": 10,
+      "hunger": 115,
+      "kills": 81,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "—",
+      "seconds": 300,
+      "score": 285
+    },
+    {
+      "seed": 8675309,
+      "difficulty": "normal",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 120,
+      "hunger": 100,
+      "kills": 12,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "accuracy": 1,
+        "health": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 3049
+    },
+    {
+      "seed": 8675309,
+      "difficulty": "normal",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 140,
+      "hunger": 99,
+      "kills": 52,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "health": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 130.2,
+      "score": 3315
+    },
+    {
+      "seed": 8675309,
+      "difficulty": "normal",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 94,
+      "kills": 78,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 238.6,
+      "score": 94
+    },
+    {
+      "seed": 8675309,
+      "difficulty": "hard",
+      "strategy": "careful",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 80,
+      "hunger": 98,
+      "kills": 11,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "paws": 2
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 39,
+      "score": 2967
+    },
+    {
+      "seed": 8675309,
+      "difficulty": "hard",
+      "strategy": "human",
+      "maxSeconds": 300,
+      "outcome": "won",
+      "wave": 11,
+      "age": "senior",
+      "health": 68,
+      "hunger": 95,
+      "kills": 53,
+      "itemsUsed": 45,
+      "itemsByRoom": {
+        "kitchen": 15,
+        "pantry": 15,
+        "attic": 15
+      },
+      "upgrades": {
+        "gut": 1,
+        "voice": 1
+      },
+      "ageWaves": {
+        "teen": 1,
+        "adult": 1,
+        "senior": 6
+      },
+      "cause": "—",
+      "seconds": 141.1,
+      "score": 3231
+    },
+    {
+      "seed": 8675309,
+      "difficulty": "hard",
+      "strategy": "passive",
+      "maxSeconds": 300,
+      "outcome": "lost",
+      "wave": 1,
+      "age": "teen",
+      "health": 0,
+      "hunger": 92,
+      "kills": 76,
+      "itemsUsed": 0,
+      "itemsByRoom": {
+        "kitchen": 0,
+        "pantry": 0,
+        "attic": 0
+      },
+      "upgrades": {},
+      "ageWaves": {
+        "teen": 1
+      },
+      "cause": "яд",
+      "seconds": 233.4,
+      "score": 92
+    }
+  ]
+}
