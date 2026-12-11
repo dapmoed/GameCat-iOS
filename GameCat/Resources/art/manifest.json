@@ -1,0 +1,5392 @@
+{
+  "name": "GameCat — новое художественное оформление",
+  "logicalSize": [
+    270,
+    480
+  ],
+  "filter": "nearest",
+  "provenance": "Сгенерировано встроенным OpenAI ImageGen для GameCat. Подготовка кадров и обманок выполнена локально. Вещи на мебели нарисованы для GameCat на пиксельной сетке. Сторонние спрайты и готовые наборы не использовались.",
+  "cats": [
+    {
+      "id": "kitten",
+      "name": "Котёнок",
+      "description": "Большие глаза, короткий хвост и маленький платок.",
+      "frames": [
+        {
+          "png": "sprites/cats/kitten-sit.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            15,
+            21,
+            50,
+            60
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "sit",
+          "name": "Покой",
+          "atlas": {
+            "png": "sheets/cat-kitten.png",
+            "rect": [
+              0,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/kitten-pounce.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            11,
+            29,
+            54,
+            60
+          ],
+          "source": "source/kittenPoses.png",
+          "technical_checks_passed": true,
+          "id": "pounce",
+          "name": "Бросок",
+          "atlas": {
+            "png": "sheets/cat-kitten.png",
+            "rect": [
+              64,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/kitten-bite.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            11,
+            32,
+            54,
+            60
+          ],
+          "source": "source/kittenPoses.png",
+          "technical_checks_passed": true,
+          "id": "bite",
+          "name": "Укус",
+          "atlas": {
+            "png": "sheets/cat-kitten.png",
+            "rect": [
+              128,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/kitten-yell.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            15,
+            21,
+            50,
+            60
+          ],
+          "source": "source/kittenPoses.png",
+          "technical_checks_passed": true,
+          "id": "yell",
+          "name": "Мяу",
+          "atlas": {
+            "png": "sheets/cat-kitten.png",
+            "rect": [
+              192,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/kitten-laser.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            15,
+            21,
+            50,
+            60
+          ],
+          "source": "source/kittenPoses.png",
+          "technical_checks_passed": true,
+          "id": "laser",
+          "name": "Лазерный взгляд",
+          "atlas": {
+            "png": "sheets/cat-kitten.png",
+            "rect": [
+              256,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/kitten-hurt.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            14,
+            21,
+            50,
+            60
+          ],
+          "source": "source/kittenPoses.png",
+          "technical_checks_passed": true,
+          "id": "hurt",
+          "name": "Отдача от удара",
+          "atlas": {
+            "png": "sheets/cat-kitten.png",
+            "rect": [
+              320,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/kitten-sad.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            13,
+            25,
+            52,
+            60
+          ],
+          "source": "source/kittenPoses.png",
+          "technical_checks_passed": true,
+          "id": "sad",
+          "name": "Поражение",
+          "atlas": {
+            "png": "sheets/cat-kitten.png",
+            "rect": [
+              384,
+              0,
+              64,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "teen",
+      "name": "Подросток",
+      "description": "Длинные лапы, кольцом поднятый хвост и треугольный платок.",
+      "frames": [
+        {
+          "png": "sprites/cats/teen-sit.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            12,
+            13,
+            52,
+            60
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "sit",
+          "name": "Покой",
+          "atlas": {
+            "png": "sheets/cat-teen.png",
+            "rect": [
+              0,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/teen-pounce.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            7,
+            28,
+            58,
+            60
+          ],
+          "source": "source/teenPoses.png",
+          "technical_checks_passed": true,
+          "id": "pounce",
+          "name": "Бросок",
+          "atlas": {
+            "png": "sheets/cat-teen.png",
+            "rect": [
+              64,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/teen-bite.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            8,
+            20,
+            57,
+            60
+          ],
+          "source": "source/teenPoses.png",
+          "technical_checks_passed": true,
+          "id": "bite",
+          "name": "Укус",
+          "atlas": {
+            "png": "sheets/cat-teen.png",
+            "rect": [
+              128,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/teen-yell.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            14,
+            13,
+            51,
+            60
+          ],
+          "source": "source/teenPoses.png",
+          "technical_checks_passed": true,
+          "id": "yell",
+          "name": "Мяу",
+          "atlas": {
+            "png": "sheets/cat-teen.png",
+            "rect": [
+              192,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/teen-laser.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            14,
+            13,
+            51,
+            60
+          ],
+          "source": "source/teenPoses.png",
+          "technical_checks_passed": true,
+          "id": "laser",
+          "name": "Лазерный взгляд",
+          "atlas": {
+            "png": "sheets/cat-teen.png",
+            "rect": [
+              256,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/teen-hurt.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            10,
+            17,
+            55,
+            60
+          ],
+          "source": "source/teenPoses.png",
+          "technical_checks_passed": true,
+          "id": "hurt",
+          "name": "Отдача от удара",
+          "atlas": {
+            "png": "sheets/cat-teen.png",
+            "rect": [
+              320,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/teen-sad.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            9,
+            22,
+            56,
+            60
+          ],
+          "source": "source/teenPoses.png",
+          "technical_checks_passed": true,
+          "id": "sad",
+          "name": "Поражение",
+          "atlas": {
+            "png": "sheets/cat-teen.png",
+            "rect": [
+              384,
+              0,
+              64,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "adult",
+      "name": "Взрослый кот",
+      "description": "Широкая грудь, крупные полосы и латунная брошь.",
+      "frames": [
+        {
+          "png": "sprites/cats/adult-sit.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            10,
+            7,
+            55,
+            60
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "sit",
+          "name": "Покой",
+          "atlas": {
+            "png": "sheets/cat-adult.png",
+            "rect": [
+              0,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/adult-pounce.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            4,
+            24,
+            61,
+            60
+          ],
+          "source": "source/adultPoses.png",
+          "technical_checks_passed": true,
+          "id": "pounce",
+          "name": "Бросок",
+          "atlas": {
+            "png": "sheets/cat-adult.png",
+            "rect": [
+              64,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/adult-bite.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            4,
+            24,
+            61,
+            60
+          ],
+          "source": "source/adultPoses.png",
+          "technical_checks_passed": true,
+          "id": "bite",
+          "name": "Укус",
+          "atlas": {
+            "png": "sheets/cat-adult.png",
+            "rect": [
+              128,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/adult-yell.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            12,
+            7,
+            52,
+            60
+          ],
+          "source": "source/adultPoses.png",
+          "technical_checks_passed": true,
+          "id": "yell",
+          "name": "Мяу",
+          "atlas": {
+            "png": "sheets/cat-adult.png",
+            "rect": [
+              192,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/adult-laser.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            11,
+            7,
+            54,
+            60
+          ],
+          "source": "source/adultPoses.png",
+          "technical_checks_passed": true,
+          "id": "laser",
+          "name": "Лазерный взгляд",
+          "atlas": {
+            "png": "sheets/cat-adult.png",
+            "rect": [
+              256,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/adult-hurt.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            6,
+            7,
+            58,
+            60
+          ],
+          "source": "source/adultPoses.png",
+          "technical_checks_passed": true,
+          "id": "hurt",
+          "name": "Отдача от удара",
+          "atlas": {
+            "png": "sheets/cat-adult.png",
+            "rect": [
+              320,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/adult-sad.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            6,
+            16,
+            59,
+            60
+          ],
+          "source": "source/adultPoses.png",
+          "technical_checks_passed": true,
+          "id": "sad",
+          "name": "Поражение",
+          "atlas": {
+            "png": "sheets/cat-adult.png",
+            "rect": [
+              384,
+              0,
+              64,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "senior",
+      "name": "Пожилой кот",
+      "description": "Седая морда, длинные усы и плетёный платок.",
+      "frames": [
+        {
+          "png": "sprites/cats/senior-sit.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            5,
+            4,
+            60,
+            60
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "sit",
+          "name": "Покой",
+          "atlas": {
+            "png": "sheets/cat-senior.png",
+            "rect": [
+              0,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/senior-pounce.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            2,
+            26,
+            62,
+            60
+          ],
+          "source": "source/seniorPoses.png",
+          "technical_checks_passed": true,
+          "id": "pounce",
+          "name": "Бросок",
+          "atlas": {
+            "png": "sheets/cat-senior.png",
+            "rect": [
+              64,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/senior-bite.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            2,
+            22,
+            62,
+            60
+          ],
+          "source": "source/seniorPoses.png",
+          "technical_checks_passed": true,
+          "id": "bite",
+          "name": "Укус",
+          "atlas": {
+            "png": "sheets/cat-senior.png",
+            "rect": [
+              128,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/senior-yell.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            6,
+            4,
+            59,
+            60
+          ],
+          "source": "source/seniorPoses.png",
+          "technical_checks_passed": true,
+          "id": "yell",
+          "name": "Мяу",
+          "atlas": {
+            "png": "sheets/cat-senior.png",
+            "rect": [
+              192,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/senior-laser.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            6,
+            4,
+            59,
+            60
+          ],
+          "source": "source/seniorPoses.png",
+          "technical_checks_passed": true,
+          "id": "laser",
+          "name": "Лазерный взгляд",
+          "atlas": {
+            "png": "sheets/cat-senior.png",
+            "rect": [
+              256,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/senior-hurt.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            5,
+            4,
+            60,
+            60
+          ],
+          "source": "source/seniorPoses.png",
+          "technical_checks_passed": true,
+          "id": "hurt",
+          "name": "Отдача от удара",
+          "atlas": {
+            "png": "sheets/cat-senior.png",
+            "rect": [
+              320,
+              0,
+              64,
+              64
+            ]
+          }
+        },
+        {
+          "png": "sprites/cats/senior-sad.png",
+          "size": [
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            60
+          ],
+          "contentBox": [
+            4,
+            14,
+            60,
+            60
+          ],
+          "source": "source/seniorPoses.png",
+          "technical_checks_passed": true,
+          "id": "sad",
+          "name": "Поражение",
+          "atlas": {
+            "png": "sheets/cat-senior.png",
+            "rect": [
+              384,
+              0,
+              64,
+              64
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "mouse",
+      "name": "Мышь",
+      "description": "Серая шерсть, розовые уши и тонкий хвост.",
+      "frames": [
+        {
+          "png": "sprites/enemies/mouse-active.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            8,
+            8,
+            29,
+            25
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "active",
+          "name": "Активен",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              10,
+              10,
+              36,
+              32
+            ]
+          }
+        },
+        {
+          "png": "sprites/enemies/mouse-stunned.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            7,
+            7,
+            30,
+            26
+          ],
+          "source": "source/stun.png",
+          "technical_checks_passed": true,
+          "id": "stunned",
+          "name": "Оглушён",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              66,
+              10,
+              36,
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cockroach",
+      "name": "Таракан",
+      "description": "Медный панцирь, длинные усы и шесть лап.",
+      "frames": [
+        {
+          "png": "sprites/enemies/cockroach-active.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            5,
+            8,
+            32,
+            24
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "active",
+          "name": "Активен",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              10,
+              62,
+              36,
+              32
+            ]
+          }
+        },
+        {
+          "png": "sprites/enemies/cockroach-stunned.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            5,
+            7,
+            32,
+            25
+          ],
+          "source": "source/stun.png",
+          "technical_checks_passed": true,
+          "id": "stunned",
+          "name": "Оглушён",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              66,
+              62,
+              36,
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "poisonMouse",
+      "name": "Ядовитая мышь",
+      "description": "Горбатый силуэт, лаймовые глаза и светлый череп.",
+      "frames": [
+        {
+          "png": "sprites/enemies/poisonMouse-active.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            7,
+            6,
+            30,
+            26
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "active",
+          "name": "Активен",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              10,
+              114,
+              36,
+              32
+            ]
+          }
+        },
+        {
+          "png": "sprites/enemies/poisonMouse-stunned.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            6,
+            6,
+            31,
+            27
+          ],
+          "source": "source/stun.png",
+          "technical_checks_passed": true,
+          "id": "stunned",
+          "name": "Оглушён",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              66,
+              114,
+              36,
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "poisonCockroach",
+      "name": "Ядовитый таракан",
+      "description": "Тёмно-зелёные крылья и череп на панцире.",
+      "frames": [
+        {
+          "png": "sprites/enemies/poisonCockroach-active.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            4,
+            7,
+            32,
+            25
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "active",
+          "name": "Активен",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              10,
+              166,
+              36,
+              32
+            ]
+          }
+        },
+        {
+          "png": "sprites/enemies/poisonCockroach-stunned.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            4,
+            7,
+            32,
+            26
+          ],
+          "source": "source/stun.png",
+          "technical_checks_passed": true,
+          "id": "stunned",
+          "name": "Оглушён",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              66,
+              166,
+              36,
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "boostMouse",
+      "name": "Мышь-разгон",
+      "description": "Вытянутый силуэт в рывке, прижатые уши и молния.",
+      "frames": [
+        {
+          "png": "sprites/enemies/boostMouse-active.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            6,
+            8,
+            31,
+            25
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "active",
+          "name": "Активен",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              10,
+              218,
+              36,
+              32
+            ]
+          }
+        },
+        {
+          "png": "sprites/enemies/boostMouse-stunned.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            5,
+            5,
+            31,
+            27
+          ],
+          "source": "source/stun.png",
+          "technical_checks_passed": true,
+          "id": "stunned",
+          "name": "Оглушён",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              66,
+              218,
+              36,
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fullCockroach",
+      "name": "Таракан-сытость",
+      "description": "Синий панцирь с тремя голубыми полосами.",
+      "frames": [
+        {
+          "png": "sprites/enemies/fullCockroach-active.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            4,
+            7,
+            32,
+            26
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "active",
+          "name": "Активен",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              10,
+              270,
+              36,
+              32
+            ]
+          }
+        },
+        {
+          "png": "sprites/enemies/fullCockroach-stunned.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            4,
+            7,
+            32,
+            26
+          ],
+          "source": "source/stun.png",
+          "technical_checks_passed": true,
+          "id": "stunned",
+          "name": "Оглушён",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              66,
+              270,
+              36,
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "goldMouse",
+      "name": "Золотая мышь",
+      "description": "Латунная шерсть, круглые уши и ромбовидные искры.",
+      "frames": [
+        {
+          "png": "sprites/enemies/goldMouse-active.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            6,
+            5,
+            31,
+            27
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "active",
+          "name": "Активен",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              10,
+              322,
+              36,
+              32
+            ]
+          }
+        },
+        {
+          "png": "sprites/enemies/goldMouse-stunned.png",
+          "size": [
+            36,
+            32
+          ],
+          "pivot": [
+            18,
+            16
+          ],
+          "contentBox": [
+            5,
+            5,
+            32,
+            28
+          ],
+          "source": "source/stun.png",
+          "technical_checks_passed": true,
+          "id": "stunned",
+          "name": "Оглушён",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              66,
+              322,
+              36,
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rat",
+      "name": "Крыса-босс",
+      "description": "Дымчато-сливовая шерсть, шрам, рваное ухо и тяжёлый хвост.",
+      "frames": [
+        {
+          "png": "sprites/enemies/rat-active.png",
+          "size": [
+            56,
+            52
+          ],
+          "pivot": [
+            28,
+            26
+          ],
+          "contentBox": [
+            5,
+            6,
+            52,
+            47
+          ],
+          "source": "source/characters.png",
+          "technical_checks_passed": true,
+          "id": "active",
+          "name": "Активен",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              0,
+              364,
+              56,
+              52
+            ]
+          }
+        },
+        {
+          "png": "sprites/enemies/rat-stunned.png",
+          "size": [
+            56,
+            52
+          ],
+          "pivot": [
+            28,
+            26
+          ],
+          "contentBox": [
+            4,
+            5,
+            53,
+            47
+          ],
+          "source": "source/stun.png",
+          "technical_checks_passed": true,
+          "id": "stunned",
+          "name": "Оглушён",
+          "atlas": {
+            "png": "sheets/enemies.png",
+            "rect": [
+              56,
+              364,
+              56,
+              52
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "png": "sprites/items/fish.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        8,
+        21,
+        17
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "id": "fish",
+      "name": "Рыбка",
+      "variants": [
+        {
+          "png": "sprites/items/fish-kitchen.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            3,
+            8,
+            21,
+            17
+          ],
+          "source": "sprites/items/fish.png",
+          "technical_checks_passed": true,
+          "id": "kitchen",
+          "name": "Кухня"
+        }
+      ],
+      "atlas": {
+        "png": "sheets/items.png",
+        "rect": [
+          0,
+          0,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "png": "sprites/items/milk.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        8,
+        3,
+        17,
+        21
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "id": "milk",
+      "name": "Молоко",
+      "variants": [
+        {
+          "png": "sprites/items/milk-kitchen.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            8,
+            3,
+            17,
+            21
+          ],
+          "source": "sprites/items/milk.png",
+          "technical_checks_passed": true,
+          "id": "kitchen",
+          "name": "Кухня"
+        }
+      ],
+      "atlas": {
+        "png": "sheets/items.png",
+        "rect": [
+          24,
+          0,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "png": "sprites/items/catnip.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        3,
+        21,
+        21
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "id": "catnip",
+      "name": "Кошачья мята",
+      "variants": [
+        {
+          "png": "sprites/items/catnip-kitchen.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            3,
+            3,
+            21,
+            21
+          ],
+          "source": "sprites/items/catnip.png",
+          "technical_checks_passed": true,
+          "id": "kitchen",
+          "name": "Кухня"
+        },
+        {
+          "png": "sprites/items/catnip-attic.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            3,
+            3,
+            21,
+            21
+          ],
+          "source": "sprites/items/catnip.png",
+          "technical_checks_passed": true,
+          "id": "attic",
+          "name": "Чердак"
+        }
+      ],
+      "atlas": {
+        "png": "sheets/items.png",
+        "rect": [
+          48,
+          0,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "png": "sprites/items/vitamin.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        3,
+        21,
+        21
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "id": "vitamin",
+      "name": "Витаминка",
+      "variants": [
+        {
+          "png": "sprites/items/vitamin-kitchen.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            3,
+            3,
+            21,
+            21
+          ],
+          "source": "sprites/items/vitamin.png",
+          "technical_checks_passed": true,
+          "id": "kitchen",
+          "name": "Кухня"
+        },
+        {
+          "png": "sprites/items/vitamin-pantry.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            3,
+            3,
+            21,
+            21
+          ],
+          "source": "sprites/items/vitamin.png",
+          "technical_checks_passed": true,
+          "id": "pantry",
+          "name": "Кладовая"
+        }
+      ],
+      "atlas": {
+        "png": "sheets/items.png",
+        "rect": [
+          0,
+          24,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "png": "sprites/items/cheese.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        20
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "id": "cheese",
+      "name": "Сыр",
+      "variants": [
+        {
+          "png": "sprites/items/cheese-pantry.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            3,
+            4,
+            21,
+            20
+          ],
+          "source": "sprites/items/cheese.png",
+          "technical_checks_passed": true,
+          "id": "pantry",
+          "name": "Кладовая"
+        }
+      ],
+      "atlas": {
+        "png": "sheets/items.png",
+        "rect": [
+          24,
+          24,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "png": "sprites/items/driedFish.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        9,
+        21,
+        16
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "id": "driedFish",
+      "name": "Сушёная рыбка",
+      "variants": [
+        {
+          "png": "sprites/items/driedFish-pantry.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            3,
+            9,
+            21,
+            16
+          ],
+          "source": "sprites/items/driedFish.png",
+          "technical_checks_passed": true,
+          "id": "pantry",
+          "name": "Кладовая"
+        }
+      ],
+      "atlas": {
+        "png": "sheets/items.png",
+        "rect": [
+          48,
+          24,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "png": "sprites/items/valerian.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        8,
+        3,
+        16,
+        21
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "id": "valerian",
+      "name": "Валерьянка",
+      "variants": [
+        {
+          "png": "sprites/items/valerian-pantry.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            8,
+            3,
+            16,
+            21
+          ],
+          "source": "sprites/items/valerian.png",
+          "technical_checks_passed": true,
+          "id": "pantry",
+          "name": "Кладовая"
+        },
+        {
+          "png": "sprites/items/valerian-attic.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            8,
+            3,
+            16,
+            21
+          ],
+          "source": "sprites/items/valerian.png",
+          "technical_checks_passed": true,
+          "id": "attic",
+          "name": "Чердак"
+        }
+      ],
+      "atlas": {
+        "png": "sheets/items.png",
+        "rect": [
+          0,
+          48,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "png": "sprites/items/sausage.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        7,
+        21,
+        18
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "id": "sausage",
+      "name": "Колбаса",
+      "variants": [
+        {
+          "png": "sprites/items/sausage-attic.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            3,
+            7,
+            21,
+            18
+          ],
+          "source": "sprites/items/sausage.png",
+          "technical_checks_passed": true,
+          "id": "attic",
+          "name": "Чердак"
+        }
+      ],
+      "atlas": {
+        "png": "sheets/items.png",
+        "rect": [
+          24,
+          48,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "png": "sprites/items/sourCream.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        3,
+        20,
+        21
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "id": "sourCream",
+      "name": "Сметана",
+      "variants": [
+        {
+          "png": "sprites/items/sourCream-attic.png",
+          "size": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            12
+          ],
+          "contentBox": [
+            4,
+            3,
+            20,
+            21
+          ],
+          "source": "sprites/items/sourCream.png",
+          "technical_checks_passed": true,
+          "id": "attic",
+          "name": "Чердак"
+        }
+      ],
+      "atlas": {
+        "png": "sheets/items.png",
+        "rect": [
+          48,
+          48,
+          24,
+          24
+        ]
+      }
+    }
+  ],
+  "extras": [
+    {
+      "png": "sprites/extras/yarn.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        5,
+        21,
+        19
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "name": "Клубок"
+    },
+    {
+      "png": "sprites/extras/skull.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        3,
+        21,
+        21
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "name": "Знак яда"
+    },
+    {
+      "png": "sprites/extras/bolt.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        6,
+        3,
+        18,
+        21
+      ],
+      "source": "source/items.png",
+      "technical_checks_passed": true,
+      "name": "Знак разгона"
+    },
+    {
+      "png": "sprites/extras/stun-stars.png",
+      "size": [
+        16,
+        16
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "contentBox": [
+        2,
+        6,
+        13,
+        10
+      ],
+      "source": "build.py",
+      "technical_checks_passed": true,
+      "name": "Звёзды оглушения"
+    },
+    {
+      "png": "sprites/extras/item-glint.png",
+      "size": [
+        16,
+        16
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "contentBox": [
+        5,
+        5,
+        10,
+        10
+      ],
+      "source": "build.py",
+      "technical_checks_passed": true,
+      "name": "Блик находки"
+    }
+  ],
+  "rooms": [
+    {
+      "png": "rooms/kitchen.png",
+      "size": [
+        270,
+        480
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "contentBox": [
+        0,
+        0,
+        270,
+        480
+      ],
+      "source": "source/kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen",
+      "name": "Кухня",
+      "waves": "Волны 1–5",
+      "description": "Утренний свет и приглушённый нефритовый пол. По краям раковина с посудой, плита с чайником, холодильник, специи, зелень и корзины.",
+      "props": {
+        "png": "rooms/kitchen-props.png",
+        "size": [
+          270,
+          480
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "contentBox": [
+          0,
+          0,
+          270,
+          480
+        ],
+        "source": "build.py",
+        "technical_checks_passed": true
+      },
+      "scene": "preview/kitchen-scene.png",
+      "decoys": [
+        {
+          "png": "sprites/decoys/kitchen-stain.png",
+          "size": [
+            16,
+            16
+          ],
+          "pivot": [
+            8,
+            8
+          ],
+          "contentBox": [
+            4,
+            5,
+            12,
+            10
+          ],
+          "source": "build.py",
+          "technical_checks_passed": true,
+          "name": "Пятно"
+        },
+        {
+          "png": "sprites/decoys/kitchen-crumbs.png",
+          "size": [
+            16,
+            16
+          ],
+          "pivot": [
+            8,
+            8
+          ],
+          "contentBox": [
+            5,
+            6,
+            12,
+            10
+          ],
+          "source": "build.py",
+          "technical_checks_passed": true,
+          "name": "Крошки"
+        },
+        {
+          "png": "sprites/decoys/kitchen-shadow.png",
+          "size": [
+            16,
+            16
+          ],
+          "pivot": [
+            8,
+            8
+          ],
+          "contentBox": [
+            4,
+            5,
+            12,
+            10
+          ],
+          "source": "build.py",
+          "technical_checks_passed": true,
+          "name": "Тень"
+        }
+      ]
+    },
+    {
+      "png": "rooms/pantry.png",
+      "size": [
+        270,
+        480
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "contentBox": [
+        0,
+        0,
+        270,
+        480
+      ],
+      "source": "source/pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry",
+      "name": "Кладовая",
+      "waves": "Волны 6–10",
+      "description": "Серо-синий каменный пол и медовые деревянные полки. Банки, мешки, ящики, бочки и хозяйственные мелочи собираются в углах и у стен.",
+      "props": {
+        "png": "rooms/pantry-props.png",
+        "size": [
+          270,
+          480
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "contentBox": [
+          0,
+          0,
+          270,
+          478
+        ],
+        "source": "build.py",
+        "technical_checks_passed": true
+      },
+      "scene": "preview/pantry-scene.png",
+      "decoys": [
+        {
+          "png": "sprites/decoys/pantry-crack.png",
+          "size": [
+            16,
+            16
+          ],
+          "pivot": [
+            8,
+            8
+          ],
+          "contentBox": [
+            4,
+            5,
+            12,
+            11
+          ],
+          "source": "build.py",
+          "technical_checks_passed": true,
+          "name": "Трещина"
+        },
+        {
+          "png": "sprites/decoys/pantry-pebbles.png",
+          "size": [
+            16,
+            16
+          ],
+          "pivot": [
+            8,
+            8
+          ],
+          "contentBox": [
+            5,
+            6,
+            11,
+            10
+          ],
+          "source": "build.py",
+          "technical_checks_passed": true,
+          "name": "Камешки"
+        },
+        {
+          "png": "sprites/decoys/pantry-dust.png",
+          "size": [
+            16,
+            16
+          ],
+          "pivot": [
+            8,
+            8
+          ],
+          "contentBox": [
+            5,
+            5,
+            11,
+            10
+          ],
+          "source": "build.py",
+          "technical_checks_passed": true,
+          "name": "Пыль"
+        }
+      ]
+    },
+    {
+      "png": "rooms/attic.png",
+      "size": [
+        270,
+        480
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "contentBox": [
+        0,
+        0,
+        270,
+        480
+      ],
+      "source": "source/attic.png",
+      "technical_checks_passed": true,
+      "id": "attic",
+      "name": "Чердак",
+      "waves": "Волны 11–15",
+      "description": "Старая доска в сливовых тенях. В лунном свете видны сундук, письма, коробки, ткани, игрушки и швейные принадлежности.",
+      "props": {
+        "png": "rooms/attic-props.png",
+        "size": [
+          270,
+          480
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "contentBox": [
+          0,
+          16,
+          270,
+          478
+        ],
+        "source": "build.py",
+        "technical_checks_passed": true
+      },
+      "scene": "preview/attic-scene.png",
+      "decoys": [
+        {
+          "png": "sprites/decoys/attic-knot.png",
+          "size": [
+            16,
+            16
+          ],
+          "pivot": [
+            8,
+            8
+          ],
+          "contentBox": [
+            4,
+            5,
+            11,
+            10
+          ],
+          "source": "build.py",
+          "technical_checks_passed": true,
+          "name": "Сучок"
+        },
+        {
+          "png": "sprites/decoys/attic-stain.png",
+          "size": [
+            16,
+            16
+          ],
+          "pivot": [
+            8,
+            8
+          ],
+          "contentBox": [
+            4,
+            5,
+            12,
+            10
+          ],
+          "source": "build.py",
+          "technical_checks_passed": true,
+          "name": "Старое пятно"
+        },
+        {
+          "png": "sprites/decoys/attic-dust.png",
+          "size": [
+            16,
+            16
+          ],
+          "pivot": [
+            8,
+            8
+          ],
+          "contentBox": [
+            5,
+            5,
+            12,
+            10
+          ],
+          "source": "build.py",
+          "technical_checks_passed": true,
+          "name": "Пыль"
+        }
+      ]
+    }
+  ],
+  "furnitureItems": [
+    {
+      "png": "sprites/furniture-items/plate.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        2,
+        8,
+        23,
+        22
+      ],
+      "source": "source/furniture-items.png",
+      "technical_checks_passed": true,
+      "id": "plate",
+      "name": "Тарелка",
+      "outline": {
+        "png": "sprites/furniture-items/plate-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          1,
+          7,
+          23,
+          23
+        ],
+        "source": "source/furniture-items.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/furniture-items/cup.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        5,
+        22,
+        22
+      ],
+      "source": "source/furniture-items.png",
+      "technical_checks_passed": true,
+      "id": "cup",
+      "name": "Кружка",
+      "outline": {
+        "png": "sprites/furniture-items/cup-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          23,
+          23
+        ],
+        "source": "source/furniture-items.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/furniture-items/jar.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        5,
+        4,
+        20,
+        23
+      ],
+      "source": "source/furniture-items.png",
+      "technical_checks_passed": true,
+      "id": "jar",
+      "name": "Банка",
+      "outline": {
+        "png": "sprites/furniture-items/jar-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          3,
+          21,
+          23
+        ],
+        "source": "source/furniture-items.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/furniture-items/sack.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        7,
+        21,
+        23
+      ],
+      "source": "source/furniture-items.png",
+      "technical_checks_passed": true,
+      "id": "sack",
+      "name": "Мешочек",
+      "outline": {
+        "png": "sprites/furniture-items/sack-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          6,
+          22,
+          23
+        ],
+        "source": "source/furniture-items.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/furniture-items/box.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        7,
+        22,
+        23
+      ],
+      "source": "source/furniture-items.png",
+      "technical_checks_passed": true,
+      "id": "box",
+      "name": "Коробка",
+      "outline": {
+        "png": "sprites/furniture-items/box-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          6,
+          23,
+          23
+        ],
+        "source": "source/furniture-items.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/furniture-items/spool.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        4,
+        21,
+        23
+      ],
+      "source": "source/furniture-items.png",
+      "technical_checks_passed": true,
+      "id": "spool",
+      "name": "Катушка",
+      "outline": {
+        "png": "sprites/furniture-items/spool-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          3,
+          22,
+          23
+        ],
+        "source": "source/furniture-items.png",
+        "technical_checks_passed": true
+      }
+    }
+  ],
+  "finds": [
+    {
+      "png": "sprites/finds/kitchen-mint.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        21
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-mint",
+      "name": "Кошачья мята",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-mint-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-mint-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          22
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-milk.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        5,
+        3,
+        19,
+        21
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-milk",
+      "name": "Тёплое молоко",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-milk-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          5,
+          3,
+          19,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-milk-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          2,
+          20,
+          22
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-compass.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        5,
+        3,
+        20,
+        21
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-compass",
+      "name": "Старый компас",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-compass-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          5,
+          3,
+          20,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-compass-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          2,
+          21,
+          22
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-fish.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        7,
+        21,
+        17
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-fish",
+      "name": "Свежая рыбка",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-fish-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          7,
+          21,
+          17
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-fish-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          6,
+          22,
+          18
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-honey.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        3,
+        20,
+        21
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-honey",
+      "name": "Медовый горшочек",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-honey-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          3,
+          20,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-honey-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          2,
+          21,
+          22
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-cookies.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        20
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-cookies",
+      "name": "Коробка печенья",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-cookies-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          20
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-cookies-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-vitamin.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        3,
+        21,
+        21
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-vitamin",
+      "name": "Витаминка",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-vitamin-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          3,
+          21,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-vitamin-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          2,
+          22,
+          22
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-tea.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        21
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-tea",
+      "name": "Чайная заварка",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-tea-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-tea-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          22
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-spoon.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        20
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-spoon",
+      "name": "Деревянная ложка",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-spoon-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          20
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-spoon-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-pan.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        6,
+        21,
+        18
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-pan",
+      "name": "Чугунная сковорода",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-pan-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          6,
+          21,
+          18
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-pan-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          5,
+          22,
+          19
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-board.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        20
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-board",
+      "name": "Разделочная доска",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-board-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          20
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-board-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-grinder.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        5,
+        3,
+        19,
+        21
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-grinder",
+      "name": "Кофемолка",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-grinder-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          5,
+          3,
+          19,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-grinder-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          2,
+          20,
+          22
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-lid.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        6,
+        21,
+        18
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-lid",
+      "name": "Крышка от кастрюли",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-lid-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          6,
+          21,
+          18
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-lid-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          5,
+          22,
+          19
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-pot.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        3,
+        21,
+        21
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-pot",
+      "name": "Глиняный горшочек",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-pot-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          3,
+          21,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-pot-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          2,
+          22,
+          22
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/kitchen-towel.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        20
+      ],
+      "source": "source/finds-kitchen.png",
+      "technical_checks_passed": true,
+      "id": "kitchen-towel",
+      "name": "Льняное полотенце",
+      "room": "kitchen",
+      "variant": {
+        "png": "sprites/finds/kitchen-towel-kitchen.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          20
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/kitchen-towel-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          21
+        ],
+        "source": "source/finds-kitchen.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-cinnamon.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        5,
+        21,
+        19
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-cinnamon",
+      "name": "Коричная трубочка",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-cinnamon-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          5,
+          21,
+          19
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-cinnamon-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          4,
+          22,
+          20
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-jam.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        21
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-jam",
+      "name": "Банка варенья",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-jam-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          21
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-jam-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          22
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-hourglass.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        6,
+        3,
+        19,
+        21
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-hourglass",
+      "name": "Песочные часы",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-hourglass-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          6,
+          3,
+          19,
+          21
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-hourglass-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          5,
+          2,
+          20,
+          22
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-cheese.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        20
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-cheese",
+      "name": "Сыр",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-cheese-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          20
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-cheese-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          21
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-driedfish.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        8,
+        21,
+        16
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-driedfish",
+      "name": "Сушёная рыбка",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-driedfish-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          8,
+          21,
+          16
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-driedfish-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          7,
+          22,
+          17
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-pickles.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        5,
+        3,
+        19,
+        21
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-pickles",
+      "name": "Солёные огурцы",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-pickles-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          5,
+          3,
+          19,
+          21
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-pickles-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          2,
+          20,
+          22
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-vitamin.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        3,
+        20,
+        21
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-vitamin",
+      "name": "Пузырёк с витаминами",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-vitamin-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          3,
+          20,
+          21
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-vitamin-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          2,
+          21,
+          22
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-mill.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        3,
+        21,
+        21
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-mill",
+      "name": "Каменная мельница",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-mill-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          3,
+          21,
+          21
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-mill-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          2,
+          22,
+          22
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-tray.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        6,
+        21,
+        18
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-tray",
+      "name": "Старый поднос",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-tray-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          6,
+          21,
+          18
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-tray-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          5,
+          22,
+          19
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-can.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        20
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-can",
+      "name": "Медная лейка",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-can-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          20
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-can-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          21
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-rollingpin.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        20
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-rollingpin",
+      "name": "Скалка",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-rollingpin-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          20
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-rollingpin-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          21
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-basket.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        20
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-basket",
+      "name": "Плетёная корзинка",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-basket-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          20
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-basket-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          21
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-tin.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        5,
+        3,
+        19,
+        21
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-tin",
+      "name": "Жестяная банка",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-tin-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          5,
+          3,
+          19,
+          21
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-tin-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          2,
+          20,
+          22
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-tongs.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        3,
+        21,
+        21
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-tongs",
+      "name": "Кузнечные клещи",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-tongs-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          3,
+          21,
+          21
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-tongs-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          2,
+          22,
+          22
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/pantry-cloth.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        5,
+        21,
+        19
+      ],
+      "source": "source/finds-pantry.png",
+      "technical_checks_passed": true,
+      "id": "pantry-cloth",
+      "name": "Льняная салфетка",
+      "room": "pantry",
+      "variant": {
+        "png": "sprites/finds/pantry-cloth-pantry.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          5,
+          21,
+          19
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/pantry-cloth-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          4,
+          22,
+          20
+        ],
+        "source": "source/finds-pantry.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-mouse.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        5,
+        21,
+        19
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-mouse",
+      "name": "Войлочная мышь",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-mouse-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          5,
+          21,
+          19
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-mouse-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          4,
+          22,
+          20
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-honey.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        5,
+        3,
+        20,
+        21
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-honey",
+      "name": "Горшочек с мёдом",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-honey-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          5,
+          3,
+          20,
+          21
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-honey-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          2,
+          21,
+          22
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-telescope.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        20
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-telescope",
+      "name": "Подзорная труба",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-telescope-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          20
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-telescope-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          21
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-sausage.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        5,
+        21,
+        19
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-sausage",
+      "name": "Колбаса",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-sausage-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          5,
+          21,
+          19
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-sausage-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          4,
+          22,
+          20
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-sourcream.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        3,
+        20,
+        21
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-sourcream",
+      "name": "Горшочек сметаны",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-sourcream-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          3,
+          20,
+          21
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-sourcream-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          2,
+          21,
+          22
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-apples.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        6,
+        21,
+        18
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-apples",
+      "name": "Сушёные яблоки",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-apples-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          6,
+          21,
+          18
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-apples-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          5,
+          22,
+          19
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-vitamin.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        6,
+        3,
+        19,
+        21
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-vitamin",
+      "name": "Баночка витаминов",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-vitamin-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          6,
+          3,
+          19,
+          21
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-vitamin-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          5,
+          2,
+          20,
+          22
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-book.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        21
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-book",
+      "name": "Пыльная книга",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-book-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          21
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-book-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          22
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-lantern.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        6,
+        3,
+        19,
+        21
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-lantern",
+      "name": "Старый фонарь",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-lantern-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          6,
+          3,
+          19,
+          21
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-lantern-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          5,
+          2,
+          20,
+          22
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-doll.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        3,
+        20,
+        21
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-doll",
+      "name": "Тряпичная кукла",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-doll-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          3,
+          20,
+          21
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-doll-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          2,
+          21,
+          22
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-glasses.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        7,
+        21,
+        17
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-glasses",
+      "name": "Старые очки",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-glasses-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          7,
+          21,
+          17
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-glasses-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          6,
+          22,
+          18
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-frame.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        3,
+        20,
+        21
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-frame",
+      "name": "Пустая рамка",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-frame-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          3,
+          20,
+          21
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-frame-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          2,
+          21,
+          22
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-block.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        4,
+        3,
+        20,
+        21
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-block",
+      "name": "Деревянный кубик",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-block-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          3,
+          20,
+          21
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-block-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          2,
+          21,
+          22
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-figurine.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        5,
+        3,
+        19,
+        21
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-figurine",
+      "name": "Фарфоровая статуэтка",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-figurine-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          5,
+          3,
+          19,
+          21
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-figurine-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          4,
+          2,
+          20,
+          22
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "png": "sprites/finds/attic-keys.png",
+      "size": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "contentBox": [
+        3,
+        4,
+        21,
+        21
+      ],
+      "source": "source/finds-attic.png",
+      "technical_checks_passed": true,
+      "id": "attic-keys",
+      "name": "Связка ключей",
+      "room": "attic",
+      "variant": {
+        "png": "sprites/finds/attic-keys-attic.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          3,
+          4,
+          21,
+          21
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      },
+      "outline": {
+        "png": "sprites/finds/attic-keys-outline.png",
+        "size": [
+          24,
+          24
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "contentBox": [
+          2,
+          3,
+          22,
+          22
+        ],
+        "source": "source/finds-attic.png",
+        "technical_checks_passed": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "png": "source/adultPoses.png",
+      "sha256": "c04ea27b54252eba3f7012305d7f906a2bdf8c1c51a5746c7105ccc671a1ea2f"
+    },
+    {
+      "png": "source/attic-floor.png",
+      "sha256": "942d64d2836d3b72e065ff27686b8aa9fdfb02367a615c79b85c1b0a2a5220ed"
+    },
+    {
+      "png": "source/attic.png",
+      "sha256": "b947867bad5d1f371b81f801c83f956e0ff7cd5cc746eaeab9f3e0b8d3fc5401"
+    },
+    {
+      "png": "source/characters.png",
+      "sha256": "3cd129e62c54cbda805e7b44fb5cf0c92c188b7f0fc7594d0860b41bd3db37c5"
+    },
+    {
+      "png": "source/finds-attic.png",
+      "sha256": "337e517c6de76aac084453326a2c653be39bf4ab2f926ef7a70a95594ad1c89c"
+    },
+    {
+      "png": "source/finds-kitchen.png",
+      "sha256": "f5e6895ea5ed807a694fe21adeebf67d4a096141b88f898d518a2ee8948e22b9"
+    },
+    {
+      "png": "source/finds-pantry.png",
+      "sha256": "d61a5b65ab5d1e6092c8f115d68e82ce5bc97a912d7b7cbd979e46f4c5799890"
+    },
+    {
+      "png": "source/furniture-items.png",
+      "sha256": "63d8903d8025431f1f948ffb2e66a6c031c7e5008389ab1c35fd42e283b884ef"
+    },
+    {
+      "png": "source/items.png",
+      "sha256": "f433dfd27aeab2a7f77c9c985a31e5d5bad2ef579eb54bfdb36588daec27c6fe"
+    },
+    {
+      "png": "source/kitchen-floor.png",
+      "sha256": "2b30378165eb6e60bdf3d67dbaa125700e57b1dfb108443bddeb09ef06f2cf1b"
+    },
+    {
+      "png": "source/kitchen.png",
+      "sha256": "98b2037679c3b6a976ba807c62b302365af7d46e5597cccb808efb7aef66f89a"
+    },
+    {
+      "png": "source/kittenPoses.png",
+      "sha256": "0fa44706fc37659b4d1df36c25c31a93bc7f9d71ffd1612a834dcb1626b04be5"
+    },
+    {
+      "png": "source/pantry-floor.png",
+      "sha256": "7b4d78f674378522dd960a4900f162dc1438b69a59a29099a9765609dd514d7a"
+    },
+    {
+      "png": "source/pantry.png",
+      "sha256": "4318b38f1efe28604d8d2faea07fe5341851ccf720fa0ffed8bae543a8acf6b3"
+    },
+    {
+      "png": "source/seniorPoses.png",
+      "sha256": "c9ed889fddb85819a2aa679c0deef41409932d61942994d8ec2bd55678bdaa01"
+    },
+    {
+      "png": "source/stun.png",
+      "sha256": "2244e6c6f85caab2165d56ad4d016feba754687d60fce84c2ebc37c52a7caf11"
+    },
+    {
+      "png": "source/teenPoses.png",
+      "sha256": "75b0477fd799a401992abe4030c547cb953b0400d43a52269e2db0ac99aed86c"
+    }
+  ]
+}
