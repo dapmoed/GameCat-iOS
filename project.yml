@@ -1,0 +1,39 @@
+name: GameCat
+options:
+  bundleIdPrefix: com.gamecat
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+packages:
+  GameCatCore:
+    path: .
+targets:
+  GameCat:
+    type: application
+    platform: iOS
+    sources:
+      - path: GameCat
+        excludes:
+          - "Resources"
+          - "**/.DS_Store"
+      - path: GameCat/Resources
+        type: folder
+    dependencies:
+      - package: GameCatCore
+        product: GameCatCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gamecat.ios
+        PRODUCT_NAME: GameCat
+        TARGETED_DEVICE_FAMILY: 1
+        SWIFT_VERSION: 6.0
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_ALLOWED: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UIStatusBarHidden: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""

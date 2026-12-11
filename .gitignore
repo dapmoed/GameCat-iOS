@@ -1,0 +1,13 @@
+# Сборка пакета и Xcode
+.build/
+.swiftpm/
+DerivedData/
+.dd-*/
+*.xcuserdatad
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# Временные каталоги сборки исполнителей
+.build-*/

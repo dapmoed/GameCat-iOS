@@ -1,0 +1,23 @@
+// swift-tools-version: 6.0
+import PackageDescription
+
+let package = Package(
+    name: "GameCat",
+    platforms: [.macOS(.v14), .iOS(.v17)],
+    products: [
+        .library(name: "GameCatCore", targets: ["GameCatCore"])
+    ],
+    targets: [
+        .target(
+            name: "GameCatCore",
+            path: "Sources/GameCatCore",
+            swiftSettings: [.swiftLanguageMode(.v6)]
+        ),
+        .testTarget(
+            name: "GameCatCoreTests",
+            dependencies: ["GameCatCore"],
+            path: "Tests/GameCatCoreTests",
+            swiftSettings: [.swiftLanguageMode(.v6)]
+        )
+    ]
+)
