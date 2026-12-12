@@ -10,7 +10,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEVICE="${1:-iPhone 16 Pro}"
 SHOT="${2:-/tmp/gamecat.png}"
-BUNDLE="com.gamecat.ios"
+BUNDLE="com.brikalov.gamecat"
 DERIVED="$ROOT/.dd"
 
 cd "$ROOT"

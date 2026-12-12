@@ -10,7 +10,7 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEVICE="${1:-iPhone 16 Pro}"
-BUNDLE="com.gamecat.ios"
+BUNDLE="com.brikalov.gamecat"
 DERIVED="$ROOT/.dd"
 SCENARIOS=(menu pause profile lockedRoom fullGame restart defeat)
 FAILED=0
