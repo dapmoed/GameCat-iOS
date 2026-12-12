@@ -93,3 +93,25 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(p.medals, 6)
     }
 }
+
+extension ProgressTests {
+    func testAtomicRoomAndCheckpoint() throws {
+        let s = newRun(seed: 29, difficulty: .easy, room: .kitchen)
+        advance(s, 2)
+        for i in s.items { _ = applyItem(s, i.id) }
+        let id = UUID()
+        var p = Profile.empty
+        let rewards = [RoomReward(room: .kitchen, medals: 1, unlocked: .pantry)]
+        p.medals = 1
+        p.unlock(.pantry)
+        p.checkpoint = try Checkpoint.pack(id: id, state: s, rewards: rewards, newRecord: false)
+        XCTAssertTrue(Store.saveProfile(p, db))
+        let loaded = Store.loadProfile(db)
+        let game = try Checkpoint.read(XCTUnwrap(loaded.checkpoint))
+        XCTAssertEqual(game.id, id)
+        XCTAssertEqual(game.state.roomOffer, s.roomOffer)
+        XCTAssertEqual(game.rewards, rewards)
+        XCTAssertEqual(loaded.medals, 1)
+        XCTAssertThrowsError(try Checkpoint.read(Data("bad".utf8)))
+    }
+}

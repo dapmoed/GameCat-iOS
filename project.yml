@@ -27,7 +27,8 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.brikalov.gamecat
+        GAMECAT_APP_ID: com.brikalov.gamecat
+        PRODUCT_BUNDLE_IDENTIFIER: $(GAMECAT_APP_ID)
         PRODUCT_NAME: GameCat
         TARGETED_DEVICE_FAMILY: 1
         SWIFT_VERSION: 6.0
@@ -39,3 +40,27 @@ targets:
         INFOPLIST_KEY_UIStatusBarHidden: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         ASSETCATALOG_COMPILER_APPICON_NAME: ""
+  GameCatUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: GameCat
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.brikalov.gamecat.uitests
+        TEST_TARGET_NAME: GameCat
+        SWIFT_VERSION: 6.0
+schemes:
+  GameCat:
+    build:
+      targets:
+        GameCat: all
+  GameCatTouchTests:
+    build:
+      targets:
+        GameCat: all
+        GameCatUITests: [test]
+    test:
+      targets: [GameCatUITests]

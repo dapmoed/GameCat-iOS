@@ -89,9 +89,14 @@ final class EffectRenderer: SKNode {
         case .poison:
             return makePoisonVeil()
         case .age, .room:
-            return makeNotice(effect, alpha: min(1, remaining))
+            return nil
         case .pickup, .itemBuff:
-            return makePickup(effect, remaining: remaining)
+            guard remaining > effectDuration(effect.kind) - 0.22,
+                  let texture = AssetLibrary.shared.texture(ExtraAsset.glint.rawValue) else { return nil }
+            let glint = SKSpriteNode(texture: texture)
+            glint.size = AssetLibrary.shared.size(ExtraAsset.glint.rawValue)
+            glint.position = scenePoint(x: effect.x, y: effect.y)
+            return glint
         }
     }
 
@@ -192,95 +197,4 @@ final class EffectRenderer: SKNode {
         return veil
     }
 
-    /**
-     Смена возраста или комнаты: надпись по центру поля.
-
-     В веб-версии надпись обрезается краями экрана, здесь она должна помещаться
-     целиком: шрифт уменьшается, пока текст не влезет в поле.
-     */
-    private func makeNotice(_ effect: Effect, alpha: Double) -> SKNode {
-        let text = effect.text ?? ""
-        let fontName = "AvenirNext-Bold"
-        var fontSize: CGFloat = 30
-        let maxWidth = SCREEN.width - 24
-        var textWidth = EffectRenderer.textWidth(text, fontName: fontName, size: fontSize)
-        if textWidth > maxWidth {
-            fontSize = fontSize * CGFloat(maxWidth / textWidth)
-            textWidth = EffectRenderer.textWidth(text, fontName: fontName, size: fontSize)
-        }
-
-        let label = makeLabel(
-            text,
-            size: fontSize,
-            color: frameColor(PALETTE.hud.text),
-            align: .center,
-            fontName: fontName
-        )
-        label.position = scenePoint(x: SCREEN.width / 2, y: 220)
-        label.alpha = CGFloat(min(1, alpha))
-        return label
-    }
-
-    /// Ширина текста подписи в логических точках.
-    private static func textWidth(_ text: String, fontName: String, size: CGFloat) -> Double {
-        let font = UIFont(name: fontName, size: size) ?? UIFont.systemFont(ofSize: size, weight: .bold)
-        return (text as NSString).size(withAttributes: [.font: font]).width
-    }
-
-    /**
-     Подбор: подпись с текстом подбора на подложке.
-
-     Подпись остаётся внутри поля, даже если вещь стоит у боковой стены.
-     */
-    private func makePickup(_ effect: Effect, remaining: Double) -> SKNode {
-        let group = SKNode()
-        let text = effect.text ?? ""
-        // Шрифт подписи один и тот же для измерения и для рисования: Avenir Next
-        // шире системного, и длинная подпись вылезала за подложку и за поле.
-        let fontName = "AvenirNext-Bold"
-        var fontSize: CGFloat = 22
-        var textWidth = EffectRenderer.textWidth(text, fontName: fontName, size: fontSize)
-        let maxWidth = SCREEN.width - 12
-        if textWidth > maxWidth {
-            fontSize = fontSize * CGFloat(maxWidth / textWidth)
-            textWidth = EffectRenderer.textWidth(text, fontName: fontName, size: fontSize)
-        }
-
-        let label = makeLabel(
-            text,
-            size: fontSize,
-            color: effect.kind == .itemBuff
-                ? frameColor(PALETTE.effects.buff)
-                : frameColor(PALETTE.hud.panel),
-            align: .center,
-            fontName: fontName
-        )
-
-        let halfWidth = ceil(textWidth / 2) + 10
-        let x = max(Double(halfWidth) + 6, min(SCREEN.width - Double(halfWidth) - 6, effect.x))
-        let y = effect.y - 36 > HUD.hint.y + HUD.hint.h + 16 ? effect.y - 36 : effect.y + 36
-
-        let panel = SKShapeNode(rect: CGRect(x: -halfWidth, y: -16, width: halfWidth * 2, height: 32))
-        panel.fillColor = frameColor(PALETTE.hud.text)
-        panel.strokeColor = .clear
-        panel.position = scenePoint(x: x, y: y)
-        group.addChild(panel)
-
-        label.position = scenePoint(x: x, y: y)
-        group.addChild(label)
-
-        // Блеск на подборе баффа: короткий блик в точке вещи.
-        if effect.kind == .itemBuff, remaining > EFFECTS.itemBuff - 0.25 {
-            if let glint = AssetLibrary.shared.texture(ExtraAsset.glint.rawValue) {
-                let sprite = SKSpriteNode(texture: glint)
-                sprite.size = AssetLibrary.shared.size(ExtraAsset.glint.rawValue)
-                sprite.anchorPoint = CGPoint(x: 0.5, y: 0.5)
-                sprite.position = scenePoint(x: effect.x, y: effect.y)
-                group.addChild(sprite)
-            }
-        }
-
-        group.alpha = CGFloat(min(1, remaining / 0.3))
-        return group
-    }
 }

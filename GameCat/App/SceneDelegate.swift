@@ -4,6 +4,11 @@ import SpriteKit
 /// Сцена приложения: в ней живёт игровая сцена SpriteKit.
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
+    private weak var game: GameScene?
+
+    func sceneWillResignActive(_ scene: UIScene) { game?.suspend() }
+    func sceneDidEnterBackground(_ scene: UIScene) { game?.suspend() }
+    func sceneDidBecomeActive(_ scene: UIScene) { game?.resume() }
 
     func scene(
         _ scene: UIScene,
@@ -23,6 +28,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         ScenarioRunner.prepareFixture()
         let gameScene = GameScene(size: GameScene.logicalSize)
+        game = gameScene
         gameScene.scaleMode = .resizeFill
         view.presentScene(gameScene)
 
@@ -33,6 +39,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 /// Корневой контроллер: игра идёт на весь экран, без статусной строки.
 final class GameRootViewController: UIViewController {
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        ((view as? SKView)?.scene as? GameScene)?.layoutField()
+    }
+
     override var prefersStatusBarHidden: Bool { true }
     override var preferredStatusBarUpdateAnimation: UIStatusBarAnimation { .none }
 }

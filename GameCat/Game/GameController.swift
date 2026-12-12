@@ -24,6 +24,8 @@ final class GameController {
     var record: Int { profile.records?[state.recordKey] ?? 0 }
     private(set) var rewards: [RoomReward] = []
     private(set) var saveFailed = false
+    private(set) var runID = UUID()
+    private(set) var brokenCheckpoint = false
     private var pendingPoison: (id: Int, until: Double)?
     private var lastHungerSignal: Double?
     private(set) var hungerSignals = 0
@@ -70,6 +72,50 @@ final class GameController {
 
         state = createGameState(seed: 1, difficulty: settings.difficulty)
         SoundPlayer.shared.enabled = settings.sound
+        screen = .settings
+        if let data = profile.checkpoint {
+            do {
+                let restored = try Checkpoint.read(data)
+                runID = restored.id
+                state = restored.state
+                startRoom = state.startingRoom
+                settings.difficulty = state.difficulty
+                rewards = restored.rewards
+                isNewRecord = restored.newRecord
+                switch state.phase {
+                case .upgrade: screen = .upgrade
+                case .won: screen = .won
+                case .lost: screen = .lost
+                default: screen = .settings
+                }
+            } catch { brokenCheckpoint = true }
+        }
+    }
+
+    func checkpoint() {
+        guard state.phase != .menu else { return }
+        do {
+            profile.checkpoint = try Checkpoint.pack(id: runID, state: state, rewards: rewards, newRecord: isNewRecord)
+            saveFailed = !Store.saveProfile(profile)
+        } catch { saveFailed = true }
+    }
+
+    func returnToMenu() {
+        profile.checkpoint = nil
+        saveFailed = !Store.saveProfile(profile)
+        state = createGameState(seed: 1, difficulty: settings.difficulty)
+        effects = []
+        screen = .settings
+    }
+
+    func toggleGuidance() {
+        settings.guidance = !(settings.guidance ?? true)
+        Store.saveSettings(settings)
+    }
+
+    func toggleEffects() {
+        settings.quietEffects = !(settings.quietEffects ?? false)
+        Store.saveSettings(settings)
     }
 
     // MARK: - Партия
@@ -88,6 +134,8 @@ final class GameController {
        - seed: зерно партии.
      */
     private func start(difficulty: DifficultyId, room: RoomId, seed: UInt32) {
+        runID = UUID()
+        brokenCheckpoint = false
         state = newRun(seed: seed, difficulty: difficulty, room: room,
                        permanentUpgrades: profile.coreUpgradeLevels)
         effects = []
@@ -99,6 +147,7 @@ final class GameController {
         isNewRecord = false
         checkedDecor = []
         itemFailures = [:]
+        checkpoint()
     }
 
     /**
@@ -155,17 +204,6 @@ final class GameController {
         // Экран поверх поля: нажатия уходят в панель, а не в партию.
         guard screen == .none else { return }
 
-        // Пауза открывает меню настроек.
-        if GameController.inside(HUD.pause, x: x, y: y) {
-            openSettings()
-            return
-        }
-        // Кнопка крика.
-        if GameController.inside(HUD.yell, x: x, y: y) {
-            yell()
-            return
-        }
-        // Объявление волны и выбор улучшения: партия стоит, поле не трогаем.
         guard state.phase == .fight else { return }
 
         // Видимая цель под точкой: враг или вещь.
@@ -355,6 +393,7 @@ final class GameController {
         pendingPoison = nil
         effects = []
         updateScreen()
+        checkpoint()
     }
 
     func selectStartRoom(_ room: RoomId) {
@@ -371,6 +410,7 @@ final class GameController {
 
     /// Открывает меню настроек: партия встаёт на паузу.
     func openSettings() {
+        checkpoint()
         screen = .settings
     }
 
@@ -392,6 +432,7 @@ final class GameController {
         // Сложность, сменённая во время партии, действует на неё сразу.
         if state.phase == .intro || state.phase == .fight || state.phase == .upgrade {
             setDifficulty(state, settings.difficulty)
+            checkpoint()
         }
         Store.saveSettings(settings)
     }
@@ -410,6 +451,7 @@ final class GameController {
 
     /// Какой экран показывать: экран решает сам контроллер.
     private func updateScreen() {
+        let previous = screen
         switch state.phase {
         case .upgrade:
             screen = .upgrade
@@ -423,6 +465,10 @@ final class GameController {
             // Экран партии закрылся: возвращаемся в поле.
             if screen == .upgrade || screen == .won || screen == .lost { screen = .none }
         }
+        if previous != screen && screen != .none {
+            effects = []
+            checkpoint()
+        }
     }
 
     /// Итог партии и рекорд.
@@ -431,7 +477,6 @@ final class GameController {
         guard total > Double(record) else { return }
         isNewRecord = true
         profile.records = (profile.records ?? [:]).merging([state.recordKey: Int(total)]) { _, new in new }
-        saveFailed = !Store.saveProfile(profile)
     }
 
     private func rewardRoom(_ room: RoomId) {
@@ -441,7 +486,6 @@ final class GameController {
         let reward = RoomReward(room: room, medals: state.roomMedals, unlocked: unlocked)
         rewards.append(reward)
         profile.addMedals(reward.medals)
-        saveFailed = !Store.saveProfile(profile)
     }
 
     // MARK: - События
@@ -551,11 +595,6 @@ final class GameController {
     /// Math.round в TS — это floor(x + 0.5).
     private static func roundHalfUp(_ value: Double) -> Double {
         (value + 0.5).rounded(.down)
-    }
-
-    /// Точка внутри прямоугольника конфигурации.
-    private static func inside(_ rect: FurnitureRect, x: Double, y: Double) -> Bool {
-        x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h
     }
 
     /// Надпись о смене возраста.

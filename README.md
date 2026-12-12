@@ -107,7 +107,7 @@ GameCat-iOS/
 `GameCatCore` не импортирует UIKit и SpriteKit: в нём только правила. Поэтому
 его можно проверять на macOS командой `swift test` и сравнивать с веб-версией.
 
-Экранный слой — SpriteKit. Поле игры — 540 × 960 логических точек, арт
+Игровое поле рисует SpriteKit, меню и панель боя — UIKit. Поле игры — 540 × 960 логических точек, арт
 нарисован на сетке 270 × 480 и растягивается вдвое, фильтр — ближайший сосед.
 
 ## Эталон и его обновление
@@ -161,6 +161,8 @@ cd ../GameCat
 bash scripts/scenarios.sh "iPhone 16 Pro"          # 9 сценариев, 10 запусков
 bash scripts/scenarios.sh "iPhone SE (3rd generation)"
 bash scripts/scenarios.sh "iPhone 16 Pro" lockedRoom unlock  # только проверки доступа
+bash scripts/scenarios.sh "iPhone 16 Pro" layout restore  # HUD и восстановление после перезапуска
+bash scripts/touches.sh "iPhone 16 Pro"              # системные нажатия XCUITest
 bash scripts/screenshots.sh "iPhone 16 Pro"        # меню, бой, улучшение, победа, поражение
 ```
 

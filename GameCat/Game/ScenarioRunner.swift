@@ -31,8 +31,9 @@ final class ScenarioRunner {
         case lockedRoom
         case unlockKitchen
         case resumePantry
+        case touches, layout
         case shotMenu
-        case combat
+        case combat, saveFight, resumeFight, resumeVictory
         /// Кнопка «Ещё раз» на экране итога.
         case restart
         /// Экран поражения.
@@ -57,6 +58,8 @@ final class ScenarioRunner {
         case prepareCombat
         /// Нажать в логической точке поля.
         case tap(x: Double, y: Double)
+        case press(String)
+        case interrupt, acceptCard, burst
         /// Проверить состояние партии.
         case check(String, (GameController) -> Bool)
         /// Запомнить значение, чтобы потом проверить, что оно изменилось.
@@ -97,7 +100,7 @@ final class ScenarioRunner {
 
     /// Только отдельная установка QA. Два запуска unlock составляют один тест.
     static func prepareFixture() {
-        guard let scenario = scenarioByLaunch(), scenario != .resumePantry else { return }
+        guard let scenario = scenarioByLaunch(), ![.resumePantry, .resumeFight, .resumeVictory].contains(scenario) else { return }
         Store.saveSettings(.default)
         Store.saveProfile(.empty)
     }
@@ -192,6 +195,23 @@ final class ScenarioRunner {
             finish(controller: controller, message: "сценарий закончился")
         case let .wait(seconds):
             waitLeft = seconds
+        case .burst:
+            let ok = scene.verifyHUD()
+            report.append(ok ? "OK: размеры HUD" : "FAIL: перекрытие HUD")
+            let items = controller.state.items.prefix(6)
+            for item in items { scene.tap(logicalX: item.x, logicalY: item.y) }
+            let collected = controller.state.roomFound == 6
+            report.append(collected ? "OK: шесть находок за кадр" : "FAIL: серия находок")
+        case .acceptCard:
+            guard let id = controller.state.roomOffer.first, scene.press("card." + id) else {
+                report.append("FAIL: нет карточки")
+                return
+            }
+        case .interrupt:
+            scene.suspend()
+            scene.resume()
+        case let .press(id):
+            if !scene.press(id) { report.append("FAIL: кнопка " + id + " не найдена") }
         case let .tap(x, y):
             scene.tap(logicalX: x, logicalY: y)
         case let .check(title, predicate):
@@ -253,18 +273,19 @@ final class ScenarioRunner {
         case .menu:
             return [
                 .check("открыто меню настроек", { $0.screen == .settings }),
+                .press("options"),
                 .remember(key: "difficulty", { $0.settings.difficulty.rawValue }),
-                .tap(x: 270, y: 162),
+                .press("difficulty"),
                 .wait(0.3),
                 .checkChanged("сложность переключилась", key: "difficulty", { $0.settings.difficulty.rawValue }),
                 .remember(key: "sound", { $0.settings.sound ? "вкл" : "выкл" }),
-                .tap(x: 270, y: 214),
+                .press("sound"),
                 .wait(0.3),
                 .checkChanged("звук переключился", key: "sound", { $0.settings.sound ? "вкл" : "выкл" }),
-                .tap(x: 115, y: 299),
+                .press("back"), .press("rooms"), .press("room.kitchen"), .press("back"),
                 .wait(0.3),
                 .check("стартовая комната — кухня", { $0.startRoom == .kitchen }),
-                .tap(x: 270, y: 826),
+                .press("play"),
                 .wait(0.5),
                 .check("партия началась", { $0.state.phase != .menu }),
                 .finish,
@@ -272,7 +293,7 @@ final class ScenarioRunner {
 
         case .fullGame:
             return [
-                .tap(x: 270, y: 826),
+                .press("play"),
                 .wait(0.5),
                 .check("партия началась", { $0.state.phase != .menu }),
                 .autopilot(true),
@@ -301,11 +322,11 @@ final class ScenarioRunner {
 
         case .pause:
             return [
-                .tap(x: 270, y: 826),
+                .press("play"),
                 .wait(0.5),
                 .check("партия началась", { $0.state.phase != .menu }),
                 .waitUntil("бой с врагом", timeout: 15, { !$0.state.enemies.isEmpty }),
-                .tap(x: 497, y: 29),
+                .press("pause"),
                 .snapshotPause,
                 .wait(3),
                 .verifyPause,
@@ -313,12 +334,12 @@ final class ScenarioRunner {
                 .check("пауза открыла меню", { $0.screen == .settings }),
                 .check("партия на паузе", { $0.state.phase == .intro || $0.state.phase == .fight }),
                 .remember(key: "difficulty", { $0.state.difficulty.rawValue }),
-                .tap(x: 270, y: 162),
+                .press("difficulty"),
                 .wait(0.3),
                 .check("ожидание подтверждения", { $0.state.difficulty == .normal }),
-                .tap(x: 270, y: 162),
+                .press("difficulty"),
                 .checkChanged("сложность сменилась на ходу", key: "difficulty", { $0.state.difficulty.rawValue }),
-                .tap(x: 270, y: 826),
+                .press("play"),
                 .wait(0.5),
                 .check("вернулись в бой", { $0.screen == .none }),
                 .check("партия продолжается", { $0.state.phase == .intro || $0.state.phase == .fight }),
@@ -329,12 +350,12 @@ final class ScenarioRunner {
             return [
                 .check("кухня открыта", { $0.profile.isOpened(.kitchen) }),
                 .grantMedals(10),
-                .tap(x: 115, y: 299),
+                .press("profile"),
                 .wait(0.3),
                 .remember(key: "level", { "\($0.profile.level(of: "health"))" }),
                 .remember(key: "medals", { "\($0.profile.medals)" }),
-                .tap(x: 440, y: 439),
-                .tap(x: 440, y: 439),
+                .press("buy.health"),
+                .press("buy.health"),
                 .check("двойное касание списывает один раз", {
                     $0.profile.medals == 8 && $0.profile.level(of: "health") == 1
                 }),
@@ -350,17 +371,20 @@ final class ScenarioRunner {
         case .lockedRoom:
             return [
                 .check("пустой профиль", { $0.profile == .empty }),
-                .tap(x: 270, y: 299),
+                .press("rooms"),
+                .press("room.pantry"),
                 .check("кладовая не выбрана", { $0.startRoom == .kitchen }),
-                .tap(x: 425, y: 299),
+                .press("room.attic"),
                 .check("чердак не выбран", { $0.startRoom == .kitchen }),
-                .tap(x: 440, y: 439),
-                .tap(x: 440, y: 501),
-                .tap(x: 440, y: 563),
-                .tap(x: 440, y: 625),
-                .tap(x: 440, y: 687),
+                .press("back"), .press("profile"),
+                .press("buy.health"),
+                .press("buy.stomach"),
+                .press("buy.paws"),
+                .press("buy.hide"),
+                .press("buy.sense"),
                 .check("покупки без медалей недоступны", { $0.profile == .empty }),
-                .tap(x: 270, y: 826),
+                .press("back"),
+                .press("play"),
                 .check("запущена кухня", { $0.state.phase == .intro && $0.state.wave.room == .kitchen }),
                 .check("кухня открыта", { $0.profile.isOpened(.kitchen) }),
                 .check("стартовая комната открыта", { $0.profile.isOpened($0.startRoom) }),
@@ -375,7 +399,7 @@ final class ScenarioRunner {
 
         case .unlockKitchen:
             return [
-                .tap(x: 270, y: 826),
+                .press("play"),
                 .autoChooseUpgrades(false),
                 .autopilot(true),
                 .waitUntil("кухня пройдена", timeout: 60, { $0.screen == .upgrade }),
@@ -388,13 +412,17 @@ final class ScenarioRunner {
             ]
         case .resumePantry:
             return [
+                .check("восстановлен выбор улучшения", { $0.screen == .upgrade && $0.state.roomOffer.count == 3 }),
+                .acceptCard,
+                .press("pause"), .press("leave"), .press("confirm"), .press("rooms"),
                 .check("прогресс пережил перезапуск", {
                     $0.profile.medals == 2 && $0.profile.isOpened(.pantry) && !$0.profile.isOpened(.attic)
                 }),
-                .tap(x: 270, y: 299),
-                .tap(x: 425, y: 299),
+                .press("room.pantry"),
+                .press("room.attic"),
                 .check("закрытый чердак не меняет выбор", { $0.startRoom == .pantry }),
-                .tap(x: 270, y: 826),
+                .press("back"),
+                .press("play"),
                 .check("запущена кладовая", { $0.state.wave.room == .pantry && $0.state.phase == .intro }),
                 .autoChooseUpgrades(false),
                 .autopilot(true),
@@ -405,7 +433,7 @@ final class ScenarioRunner {
             ]
         case .restart:
             return [
-                .tap(x: 270, y: 826),
+                .press("play"),
                 .wait(0.5),
                 .autopilot(true),
                 .waitUntil("партия закончилась", timeout: 200, {
@@ -413,7 +441,7 @@ final class ScenarioRunner {
                 }),
                 .wait(0.5),
                 .check("экран итога показан", { $0.screen == .won || $0.screen == .lost }),
-                .tap(x: 145, y: 647),
+                .press("again"),
                 .wait(0.5),
                 .check("новая партия началась", { $0.state.phase == .intro || $0.state.phase == .fight }),
                 .check("счёт новой партии обнулился", { $0.state.stats.itemsUsed == 0 }),
@@ -423,7 +451,7 @@ final class ScenarioRunner {
 
         case .defeat:
             return [
-                .tap(x: 270, y: 826),
+                .press("play"),
                 .wait(0.5),
                 .check("партия началась", { $0.state.phase != .menu }),
                 .exhaustCat,
@@ -433,16 +461,42 @@ final class ScenarioRunner {
                 .note("итог поражения", {
                     "вещей \($0.state.stats.itemsUsed), причина \($0.state.stats.deathCause?.rawValue ?? "—")"
                 }),
-                .tap(x: 145, y: 647),
+                .press("again"),
                 .wait(0.5),
                 .check("новая партия началась", { $0.state.phase == .intro || $0.state.phase == .fight }),
                 .finish,
             ]
 
+        case .saveFight:
+            return [
+                .press("play"),
+                .autopilot(true),
+                .waitUntil("получены находки", timeout: 15, { $0.state.roomFound >= 4 }),
+                .autopilot(false),
+                .interrupt,
+                .check("пауза после прерывания", { $0.screen == .settings }),
+                .snapshotPause, .wait(30), .verifyPause,
+                .finish,
+            ]
+        case .resumeFight:
+            return [
+                .check("восстановлен бой", { $0.state.phase == .fight && $0.state.roomFound >= 4 && $0.screen == .settings }),
+                .snapshotPause, .press("retry"), .press("cancel"), .verifyPause,
+                .press("play"), .wait(0.3),
+                .check("можно продолжать", { $0.screen == .none }),
+                .finish,
+            ]
+        case .resumeVictory:
+            return [
+                .check("восстановлен итог", { $0.screen == .won && $0.profile.medals == 6 && $0.rewards.count == 3 }),
+                .press("score"), .press("back"),
+                .check("награда не задвоена", { $0.profile.medals == 6 }),
+                .finish,
+            ]
         case .combat:
             return [
-                .tap(x: 270, y: 214),
-                .tap(x: 270, y: 826),
+                .press("options"), .press("sound"), .press("back"),
+                .press("play"),
                 .waitUntil("бой", timeout: 10, { $0.state.phase == .fight }),
                 .prepareCombat,
                 .wait(2),
@@ -459,11 +513,19 @@ final class ScenarioRunner {
                 .check("активно отравление", { isPoisoned($0.state) }),
                 .holdFrame,
             ]
+        case .layout:
+            return [
+                .press("play"),
+                .waitUntil("поиск", timeout: 10, { $0.state.phase == .fight }),
+                .burst,
+                .holdFrame,
+            ]
+        case .touches: return [.finish]
         case .shotMenu:
             return [.wait(0.2), .check("меню", { $0.screen == .settings }), .holdFrame]
         case .shotBattle:
             return [
-                .tap(x: 270, y: 826),
+                .press("play"),
                 .autopilot(true),
                 .waitUntil("сбор начался", timeout: 30, { $0.state.roomFound >= 4 }),
                 .autopilot(false),
@@ -473,7 +535,7 @@ final class ScenarioRunner {
         case .shotUpgrade, .shotVictory, .shotDefeat:
             let target: ScreenId = scenario == .shotUpgrade ? .upgrade : (scenario == .shotVictory ? .won : .lost)
             return [
-                .tap(x: 270, y: 826),
+                .press("play"),
                 .autoChooseUpgrades(target == .won),
                 target == .lost ? .exhaustCat : .autopilot(true),
                 .waitUntil("экран показан", timeout: 200, { $0.screen == target }),

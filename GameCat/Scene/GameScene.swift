@@ -27,9 +27,9 @@ final class GameScene: SKScene {
     /// Эффекты поверх кадра: укус, урон, крик, лазер, подписи.
     private let effectRenderer = EffectRenderer()
     /// Шкалы и кнопки.
-    private let hud = HudLayer()
+    private lazy var hud = HudLayer(controller)
     /// Экраны поверх игры.
-    private let screens = Screens()
+    private lazy var screens = Screens(controller)
     /// Автопилот для проверок.
     private let autopilot = Autopilot()
     /// Отладочный сценарий: приложение проверяет само себя.
@@ -37,15 +37,14 @@ final class GameScene: SKScene {
 
     /// Контейнер логического поля: в нём живут все слои.
     private let field = SKNode()
-    /// Затемнение поля под экраном.
-    private let dim = SKShapeNode()
+    private var suspended = false
 
     /// Накопившееся время: сцена делает целое число шагов по 1/60 с.
     private var accumulator: Double = 0
     /// Время последнего кадра.
     private var lastTime: TimeInterval = 0
     /// Какой экран сейчас показан слою экранов.
-    private var shownScreen: ScreenId = .none
+    private var shownScreen: ScreenId?
     /// Масштаб поля в сцене.
     private var fieldScale: CGFloat = 1
     /// Смещение поля в сцене.
@@ -71,8 +70,10 @@ final class GameScene: SKScene {
         view.ignoresSiblingOrder = true
 
         buildLayers()
-        buildDim()
-        wireHud()
+        view.addSubview(hud)
+        view.addSubview(screens)
+        screens.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        screens.frame = view.bounds
 
         // Картинки грузятся до первой партии, звук — тоже.
         loadAssets()
@@ -80,8 +81,7 @@ final class GameScene: SKScene {
 
         layoutField()
 
-        // Игра открывается меню настроек: партия начинается по кнопке.
-        controller.openSettings()
+        screens.sync()
 
         // Отладочный сценарий запускается флагом запуска.
         if let name = ScenarioRunner.scenarioByLaunch() {
@@ -96,53 +96,46 @@ final class GameScene: SKScene {
         field.addChild(renderer)
         field.addChild(effectRenderer)
 
-        let hudLayer = SKNode()
-        hudLayer.name = "hudLayer"
-        let screenLayer = SKNode()
-        screenLayer.name = "screenLayer"
-        field.addChild(hudLayer)
-        field.addChild(screenLayer)
-        hudLayer.addChild(hud)
-        screenLayer.addChild(dim)
-        screenLayer.addChild(screens)
-
-        // Порядок слоёв задаём явно: `ignoresSiblingOrder` оставляет сортировку
-        // по zPosition, и без неё экран может оказаться под картинкой комнаты.
-        renderer.zPosition = 0
         effectRenderer.zPosition = 9
-        hudLayer.zPosition = 10
-        dim.zPosition = 15
-        screenLayer.zPosition = 20
-        // Экран должен лежать поверх затемнения, иначе панель темнеет вместе
-        // с полем.
-        screens.zPosition = 20
-
         addChild(field)
     }
 
-    /// Затемнение поля под экраном.
-    private func buildDim() {
-        // Путь рисуется от начала координат узла, поэтому прямоугольник
-        // поля смещён в минус: узел стоит в центре поля.
-        dim.path = CGPath(
-            rect: CGRect(
-                x: -CGFloat(Logical.width) / 2,
-                y: -CGFloat(Logical.height) / 2,
-                width: CGFloat(Logical.width),
-                height: CGFloat(Logical.height)
-            ),
-            transform: nil
-        )
-        dim.fillColor = SKColor.black.withAlphaComponent(0.55)
-        dim.strokeColor = .clear
-        dim.position = CGPoint(x: CGFloat(Logical.width) / 2, y: CGFloat(Logical.height) / 2)
-        dim.isHidden = true
+    func suspend() {
+        guard !suspended else { return }
+        suspended = true
+        if controller.screen == .none { controller.openSettings() }
+        else { controller.checkpoint() }
+        screens.sync()
+        SoundPlayer.shared.stopAll()
     }
 
-    /// Кнопки шкал ведут в те же действия, что и нажатия в поле.
-    private func wireHud() {
-        hud.onPause = { [controller] in controller.openSettings() }
-        hud.onYell = { [controller] in controller.yell() }
+    func resume() {
+        accumulator = 0
+        lastTime = 0
+        suspended = false
+    }
+
+    func verifyHUD() -> Bool {
+        let state = controller.state
+        let age = state.cat.age
+        let score = state.stats.enemyScore
+        defer {
+            state.cat.age = age
+            state.stats.enemyScore = score
+            hud.update()
+        }
+        state.stats.enemyScore = 99999
+        for stage in CatAge.allCases {
+            state.cat.age = stage
+            hud.update()
+            guard hud.verifyLayout() else { return false }
+        }
+        return true
+    }
+
+    func press(_ id: String) -> Bool {
+        if id == "pause", controller.screen == .none { hud.pressPause(); return true }
+        return screens.press(id)
     }
 
     /// Загружает пакет картинок: до первой партии он нужен всегда.
@@ -163,15 +156,21 @@ final class GameScene: SKScene {
     }
 
     /// Вписывает логическое поле в сцену и центрирует его.
-    private func layoutField() {
+    func layoutField() {
         guard size.width > 0, size.height > 0 else { return }
-        let scale = min(size.width / CGFloat(Logical.width), size.height / CGFloat(Logical.height))
+        guard let view else { return }
+        let top = view.safeAreaInsets.top
+        let bottom = view.safeAreaInsets.bottom
+        let hudHeight: CGFloat = 100
+        hud.frame = CGRect(x: 0, y: top, width: size.width, height: hudHeight)
+        let available = max(1, size.height - top - bottom - hudHeight)
+        // Первые 104 логические точки фона отведены под панель. При нехватке
+        // вертикального места она перекрывает только эту неигровую полосу.
+        let scale = min(size.width / Logical.width, available / (Logical.height - HUD.height))
         fieldScale = scale
         field.setScale(scale)
-        field.position = CGPoint(
-            x: (size.width - CGFloat(Logical.width) * scale) / 2,
-            y: (size.height - CGFloat(Logical.height) * scale) / 2
-        )
+        field.position = CGPoint(x: (size.width - Logical.width * scale) / 2,
+                                 y: bottom + max(0, (available - Logical.height * scale) / 2))
         fieldOffset = field.position
     }
 
@@ -185,7 +184,7 @@ final class GameScene: SKScene {
     // MARK: - Цикл
 
     override func update(_ currentTime: TimeInterval) {
-        if scenario?.holdingFrame == true { return }
+        if suspended || scenario?.holdingFrame == true { return }
         let delta = lastTime == 0 ? 0 : min(0.25, currentTime - lastTime)
         lastTime = currentTime
 
@@ -196,24 +195,17 @@ final class GameScene: SKScene {
             accumulator -= GameController.step
         }
 
-        // Кадр: комната, враги, вещи, кот.
-        renderer.draw(state: controller.state, effects: controller.effects, time: controller.state.time)
-        renderer.highlightedItemId = controller.state.hintItemId
-
-        // Эффекты поверх кадра.
-        effectRenderer.draw(effects: controller.effects, time: controller.state.time, state: controller.state)
-
-        // Шкалы.
-        hud.update(state: controller.state)
-
-        // Экран: показываем, когда контроллер его сменил.
-        if controller.screen != shownScreen {
-            shownScreen = controller.screen
-            screens.show(shownScreen, controller: controller)
-            dim.isHidden = shownScreen == .none
-            // В меню шкал нет: окно настроек — модальное.
-            hud.isHidden = shownScreen == .settings
+        if controller.screen == .none || controller.screen != shownScreen {
+            let state = controller.state
+            let quiet = controller.settings.quietEffects == true || UIAccessibility.isReduceMotionEnabled
+            renderer.draw(state: state, effects: controller.effects, time: state.time)
+            let effects = controller.screen == .none && !quiet ? controller.effects : []
+            effectRenderer.draw(effects: effects, time: state.time, state: state)
+            hud.isHidden = controller.screen != .none
+            if !hud.isHidden { hud.update() }
         }
+        shownScreen = controller.screen
+        screens.sync()
 
         // Автопилот: сам нажимает на врагов и вещи.
         autopilot.update(controller: controller, dt: delta)
@@ -224,23 +216,7 @@ final class GameScene: SKScene {
 
     /// Нажатие в логических координатах: тот же путь, что и касание игрока.
     func tap(logicalX x: Double, logicalY y: Double) {
-        // Экран поверх поля: нажатия уходят в панель.
-        if screens.current != .none {
-            _ = screens.handleTap(x: x, y: y, controller: controller)
-            return
-        }
-
-        // Кнопки шкал: пауза и крик.
-        if hud.hitPause(x: x, y: y) {
-            hud.onPause?()
-            return
-        }
-        if hud.hitYell(x: x, y: y) {
-            hud.onYell?()
-            return
-        }
-
-        // Поле: враг, вещь или пустое место.
+        guard !suspended, controller.screen == .none else { return }
         controller.tap(x: x, y: y)
     }
 
@@ -252,7 +228,7 @@ final class GameScene: SKScene {
     // MARK: - Касания
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        guard let touch = touches.first else { return }
+        guard !suspended, let touch = touches.first else { return }
         let point = logicalPoint(touch.location(in: self))
 
         // Полоса вокруг поля: враг появляется ровно на краю, и нажатие в крайний

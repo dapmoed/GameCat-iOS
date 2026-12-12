@@ -13,6 +13,8 @@ struct GameSettings: Codable, Equatable {
     var difficulty: DifficultyId
     /// Включён ли звук.
     var sound: Bool
+    var guidance: Bool?
+    var quietEffects: Bool?
 
     /// Настройки по умолчанию: обычная сложность, звук включён.
     static let `default` = GameSettings(difficulty: DEFAULT_DIFFICULTY.id, sound: true)

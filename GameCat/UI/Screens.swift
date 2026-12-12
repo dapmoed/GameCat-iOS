@@ -1,538 +1,291 @@
-import SpriteKit
 import UIKit
 import GameCatCore
 
-/**
- Экраны поверх игры: меню настроек и профиля, выбор улучшения, победа,
- поражение.
+enum GameStyle {
+    static var ink: UIColor { UIColor(hex: "#492515") }
+    static var paper: UIColor { UIColor(hex: "#ffe4bb") }
+    static var accent: UIColor { UIColor(hex: "#b74209") }
 
- Экраны меняют состояние только через `GameController`: сами правила игры они
- не трогают.
-
- Пиксельные панели и кнопки из веб-версии не переносятся: экраны рисуются
- примитивами SpriteKit в цветах палитры игры.
- */
-
-/// Экран поверх игры: рисуется и принимает нажатия.
-protocol ScreenOverlay: SKNode {
-    /// Что показать.
-    func present(screen: ScreenId, controller: GameController)
-    /// Обрабатывает нажатие в логических координатах.
-    func handleTap(x: Double, y: Double, controller: GameController) -> Bool
-    /// Прямоугольник, который сейчас занят экраном (для затемнения поля).
-    var panelRect: LogicalRect { get }
-}
-
-/// Слой экранов: показывает один экран поверх игры.
-final class Screens: SKNode {
-    /// Текущий экран.
-    private(set) var current: ScreenId = .none
-
-    /// Открытый экран.
-    private var overlay: ScreenOverlayBase?
-
-    /// Показывает экран.
-    func show(_ id: ScreenId, controller: GameController) {
-        overlay?.removeFromParent()
-        overlay = nil
-        current = id
-
-        switch id {
-        case .none:
-            return
-        case .settings:
-            overlay = SettingsOverlay()
-        case .upgrade:
-            overlay = UpgradeOverlay()
-        case .won, .lost:
-            overlay = ResultOverlay()
-        }
-
-        guard let overlay else { return }
-        addChild(overlay)
-        overlay.present(screen: id, controller: controller)
-    }
-
-    /// Прямоугольник текущего экрана.
-    var panelRect: LogicalRect {
-        overlay?.panelRect ?? LogicalRect(x: 0, y: 0, w: 0, h: 0)
-    }
-
-    /// Обрабатывает нажатие.
-    func handleTap(x: Double, y: Double, controller: GameController) -> Bool {
-        guard let overlay else { return false }
-        return overlay.handleTap(x: x, y: y, controller: controller)
+    static func font(_ size: CGFloat, _ weight: UIFont.Weight = .bold) -> UIFont {
+        let font = UIFont.systemFont(ofSize: size, weight: weight)
+        return UIFont(descriptor: font.fontDescriptor.withDesign(.rounded) ?? font.fontDescriptor, size: size)
     }
 }
 
-/**
- Общая часть экранов: прямоугольник панели и пересборка содержимого.
-
- Содержимое каждый раз собирается заново: значения настроек и профиля после
- действия меняются, и экран должен показать новые.
- */
-class ScreenOverlayBase: SKNode, ScreenOverlay {
-    /// Прямоугольник, который сейчас занят экраном.
-    var panelRect: LogicalRect = LogicalRect(x: 0, y: 0, w: 0, h: 0)
-
-    override init() {
-        super.init()
-    }
-
-    /// Показывает экран: очищает старое содержимое и собирает новое.
-    func present(screen: ScreenId, controller: GameController) {
-        removeAllChildren()
-        build(screen: screen, controller: controller)
-    }
-
-    /// Собирает содержимое экрана.
-    func build(screen: ScreenId, controller: GameController) {}
-
-    /// Обрабатывает нажатие в логических координатах.
-    func handleTap(x: Double, y: Double, controller: GameController) -> Bool { false }
-
-    @available(*, unavailable)
-    required init?(coder aDecoder: NSCoder) {
-        fatalError("init(coder:) не поддерживается")
-    }
-}
-
-/**
- Экран настроек и профиля.
-
- В меню: сложность, звук, стартовая комната, профиль (открытые комнаты,
- медали, постоянные улучшения) и памятка о врагах. Пока партия идёт, вместо
- кнопки «Начать партию» стоит «Вернуться в бой».
- */
-final class SettingsOverlay: ScreenOverlayBase {
+/// Панель живёт в точках экрана. При крупном тексте прокручивается только её содержимое.
+final class Screens: UIView {
+    private enum Page { case home, rooms, profile, options, help, retry, leave, score }
+    private var page: Page = .home
     private var confirmingDifficulty = false
-    /// Кнопки экрана: прямоугольник и действие.
-    private var items: [(rect: LogicalRect, action: (GameController) -> Void)] = []
+    private let scroll = UIScrollView()
+    private let stack = UIStackView()
+    private var buttons: [String: UIButton] = [:]
+    private var current: ScreenId?
+    private let game: GameController
+    private var paused: Bool { game.state.phase == .fight || game.state.phase == .intro }
 
-    override func build(screen: ScreenId, controller: GameController) {
-        items = []
+    init(_ game: GameController) {
+        self.game = game
+        super.init(frame: .zero)
+        backgroundColor = .black.withAlphaComponent(0.35)
+        accessibilityViewIsModal = true
+        scroll.backgroundColor = GameStyle.paper
+        scroll.layer.cornerRadius = 24
+        scroll.layer.borderWidth = 3
+        scroll.layer.borderColor = GameStyle.ink.cgColor
+        scroll.contentInsetAdjustmentBehavior = .never
+        scroll.delaysContentTouches = false
+        stack.axis = .vertical
+        stack.spacing = 10
+        addSubview(scroll)
+        scroll.addSubview(stack)
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (view: Screens, _) in
+            view.rebuild()
+        }
+    }
 
-        panelRect = LogicalRect(x: 20, y: 40, w: 500, h: 880)
-        addChild(makePanel(rect: panelRect, color: ScreenStyle.inkBackground, radius: 16))
+    required init?(coder: NSCoder) { fatalError() }
 
-        addTitle("GameCat", y: 82)
-        addText(
-            "Найди 15 спрятанных вещей в каждой комнате!",
-            x: 40,
-            y: 114,
-            size: 14,
-            align: .left
-        )
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let safe = bounds.inset(by: safeAreaInsets).insetBy(dx: 18, dy: 12)
+        guard safe.width > 80, safe.height > 0 else { return }
+        let width = min(safe.width, 420)
+        let content = width - 40
+        let height = stack.systemLayoutSizeFitting(CGSize(width: content, height: 0),
+            withHorizontalFittingPriority: .required, verticalFittingPriority: .fittingSizeLevel).height
+        let panel = min(safe.height, height + 44)
+        scroll.frame = CGRect(x: safe.midX - width/2, y: safe.midY - panel/2, width: width, height: panel)
+        stack.frame = CGRect(x: 20, y: 22, width: content, height: height)
+        scroll.contentSize = CGSize(width: width, height: height + 44)
+    }
 
-        let next = DIFFICULTIES.next(controller.settings.difficulty)
-        let nextMedals = min(controller.state.roomMedals, Campaign.medals(next))
-        let difficultyTitle = confirmingDifficulty
-            ? "Применить «\(DIFFICULTIES.name(next))»? Медали +\(nextMedals)"
-            : "Сложность: \(DIFFICULTIES.name(controller.settings.difficulty))"
-        addButton(
-            rect: LogicalRect(x: 40, y: 140, w: 460, h: 44),
-            title: difficultyTitle,
-            fontSize: 17
-        ) { [weak self] controller in
-            guard let self else { return }
-            if Self.inRun(controller) && !self.confirmingDifficulty {
-                self.confirmingDifficulty = true
-            } else {
-                self.confirmingDifficulty = false
-                controller.cycleDifficulty()
+    func sync() {
+        guard current != game.screen else { return }
+        current = game.screen
+        isHidden = game.screen == .none
+        if !isHidden { navigate(.home) }
+        UIAccessibility.post(notification: .screenChanged, argument: nil)
+    }
+
+    func press(_ id: String) -> Bool {
+        guard !isHidden, let button = buttons[id] else { return false }
+        if button.isEnabled { button.sendActions(for: .touchUpInside) }
+        return true
+    }
+
+    private func navigate(_ next: Page) {
+        page = next
+        confirmingDifficulty = false
+        scroll.contentOffset = .zero
+        rebuild()
+    }
+
+    private func text(_ string: String, _ size: CGFloat = 17) {
+        let label = UILabel()
+        label.text = string
+        label.textColor = GameStyle.ink
+        label.font = UIFontMetrics.default.scaledFont(for: GameStyle.font(size, size > 22 ? .heavy : .semibold))
+        label.textAlignment = .center
+        label.numberOfLines = 0
+        if size > 22 { label.accessibilityTraits.insert(.header) }
+        stack.addArrangedSubview(label)
+    }
+
+    private func button(_ id: String, _ title: String, primary: Bool = false,
+                        enabled: Bool = true, action: @escaping (Screens) -> Void) {
+        var config = UIButton.Configuration.filled()
+        config.baseBackgroundColor = primary ? GameStyle.accent : GameStyle.ink
+        config.baseForegroundColor = .white
+        config.cornerStyle = .fixed
+        config.background.cornerRadius = 12
+        config.title = title
+        config.titleAlignment = .center
+        config.titleLineBreakMode = .byWordWrapping
+        config.contentInsets = .init(top: 10, leading: 9, bottom: 10, trailing: 9)
+        config.titleTextAttributesTransformer = .init { attrs in
+            var result = attrs
+            result.font = UIFontMetrics.default.scaledFont(for: GameStyle.font(primary ? 23 : 17))
+            return result
+        }
+        let button = UIButton(configuration: config)
+        button.isEnabled = enabled
+        button.accessibilityIdentifier = id == "play" && ScenarioRunner.scenarioByLaunch() == .touches ? "qa.play" : id
+        button.heightAnchor.constraint(greaterThanOrEqualToConstant: primary ? 56 : 46).isActive = true
+        button.addAction(UIAction { [weak self] _ in
+            guard let self, self.game.screen == self.current else { return }
+            action(self)
+            self.sync()
+        }, for: .touchUpInside)
+        buttons[id] = button
+        stack.addArrangedSubview(button)
+    }
+
+    private func rebuild() {
+        buttons.removeAll()
+        stack.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        switch game.screen {
+        case .settings: settings()
+        case .upgrade:
+            text("Комната пройдена", 28)
+            text("Найдено \(game.state.roomFound) из \(roomProgress(game.state).total)")
+            if let reward = game.rewards.last { text(reward.caption) }
+            text("Выбери улучшение до конца партии", 16)
+            for id in game.state.roomOffer {
+                guard let def = upgradeDef(id) else { continue }
+                let level = upgradeLevel(game.state, id) + 1
+                button("card." + id, "\(def.name) · ур. \(level)\n\(def.description)") { $0.game.chooseUpgrade(id: id) }
             }
+        case .won, .lost: result()
+        case .none: break
         }
+        if game.saveFailed { text("Не удалось сохранить прогресс. Проверь версию игры.", 15) }
+        setNeedsLayout()
+    }
 
-        // Звук: включается и выключается.
-        addButton(
-            rect: LogicalRect(x: 40, y: 192, w: 460, h: 44),
-            title: "Звук: \(controller.settings.sound ? "Вкл" : "Выкл")",
-            fontSize: 17
-        ) { controller in
-            controller.toggleSound()
-        }
-
-        // Стартовая комната: только открытые.
-        addTitle("Стартовая комната", x: 40, y: 258, size: 16)
-        let roomWidth = 150.0
-        for (index, room) in RoomId.allCases.enumerated() {
-            let opened = controller.profile.isOpened(room)
-            let name = ROOM_NAMES.name(room)
-            let title = opened ? name : "\(name) закрыта"
-            addButton(
-                rect: LogicalRect(x: 40 + Double(index) * (roomWidth + 5), y: 276, w: roomWidth, h: 46),
-                title: title,
-                fontSize: 14,
-                enabled: opened
-            ) { controller in
-                controller.selectStartRoom(room)
+    private func settings() {
+        switch page {
+        case .home where paused:
+            text("Пауза", 32)
+            text("\(ROOM_NAMES.name(game.state.wave.room)) · \(game.state.roomFound)/\(roomProgress(game.state).total)")
+            button("play", "Продолжить", primary: true) { $0.game.closeScreen() }
+            controls()
+            button("help", "Как играть") { $0.navigate(.help) }
+            button("retry", "Начать заново") { $0.navigate(.retry) }
+            button("leave", "В меню") { $0.navigate(.leave) }
+        case .home:
+            let library = AssetLibrary.shared
+            if let image = library.image(library.catPath(age: .kitten, pose: .sit)) {
+                let icon = UIImageView(image: UIImage(cgImage: image))
+                icon.contentMode = .scaleAspectFit
+                icon.layer.magnificationFilter = .nearest
+                icon.heightAnchor.constraint(equalToConstant: 92).isActive = true
+                stack.addArrangedSubview(icon)
             }
-        }
-        addText(
-            "Старт с комнаты: \(ROOM_NAMES.name(controller.startRoom))",
-            x: 40,
-            y: 336,
-            size: 13,
-            align: .left
-        )
-
-        // Профиль: медали и постоянные улучшения.
-        addTitle("Профиль", x: 40, y: 372, size: 16)
-        addText("Медали: \(controller.profile.medals)", x: 40, y: 398, size: 15, align: .left)
-
-        let effects = ["health": "+20 к здоровью", "stomach": "+20 к сытости", "paws": "+15% к скорости прыжка",
-                       "hide": "−12% урона от укусов", "sense": "Подсказка на 3 с раньше"]
-        addText(controller.saveFailed ? "Не удалось сохранить" : "Со следующей партии",
-                x: 230, y: 398, size: 14, align: .left)
-        for (index, id) in Profile.permanentUpgradeIDs.enumerated() {
-            let rowY = 418 + Double(index) * 62
-            let level = controller.profile.level(of: id)
-            let name = upgradeDef(id)?.name ?? id
-            addText(
-                "\(name) · ур. \(level)/\(Profile.limit(id))",
-                x: 40,
-                y: rowY + 10,
-                size: 14,
-                align: .left
-            )
-
-            let maxed = level >= Profile.limit(id)
-            if !maxed {
-                addText(effects[id] ?? "", x: 40, y: rowY + 32, size: 14, align: .left)
+            text("GameCat", 42)
+            text("Найди 15 вещей в каждой комнате", 16)
+            if game.brokenCheckpoint { text("Не удалось открыть партию. Профиль сохранён.", 15) }
+            button("play", "Играть", primary: true) { $0.game.startNewGame() }
+            button("rooms", "Комната · " + ROOM_NAMES.name(game.startRoom)) { $0.navigate(.rooms) }
+            button("profile", "Профиль") { $0.navigate(.profile) }
+            button("options", "Настройки") { $0.navigate(.options) }
+            button("help", "Как играть") { $0.navigate(.help) }
+        case .rooms:
+            text("Начать с комнаты", 27)
+            for room in RoomId.allCases {
+                let open = game.profile.isOpened(room)
+                let name = ROOM_NAMES.name(room)
+                let count = Campaign.route(from: room).reduce(0) { $0 + $1.goal }
+                let suffix = open ? "\(count) вещей" : "закрыта"
+                button("room." + room.rawValue, "\(name) · \(suffix)", primary: game.startRoom == room,
+                       enabled: open) { panel in
+                    panel.game.selectStartRoom(room)
+                    panel.rebuild()
+                }
             }
-            let price = Profile.price(forLevel: level)
-            let title = maxed ? "Максимум" : "Купить · \(price)"
-            addButton(
-                rect: LogicalRect(x: 380, y: rowY, w: 120, h: 42),
-                title: title,
-                fontSize: 13,
-                enabled: !maxed && controller.profile.canBuy(id)
-            ) { controller in
-                controller.buyPermanentUpgrade(id: id)
+            text("Следующая комната откроется после сбора всех вещей в предыдущей.", 15)
+            back()
+        case .options:
+            text("Настройки", 28)
+            controls()
+            back()
+        case .profile:
+            text("Медали · \(game.profile.medals)", 28)
+            text("Улучшения действуют со следующей партии", 16)
+            let effects = ["health": "+20 к здоровью", "stomach": "+20 к сытости", "paws": "+15% к скорости прыжка",
+                           "hide": "−12% урона от укусов", "sense": "Подсказка на 3 с раньше"]
+            for id in Profile.permanentUpgradeIDs {
+                let level = game.profile.level(of: id)
+                let maxLevel = Profile.limit(id)
+                let title = "\(upgradeDef(id)?.name ?? id) · \(level)/\(maxLevel)"
+                let price = Profile.price(forLevel: level)
+                let subtitle = level == maxLevel ? "Максимум" : "\(effects[id] ?? "") · Цена \(price)"
+                button("buy." + id, title + "\n" + subtitle, enabled: game.profile.canBuy(id)) {
+                    $0.game.buyPermanentUpgrade(id: id)
+                    $0.rebuild()
+                }
             }
-        }
-
-        // Памятка: вместо карточек справки о врагах.
-        let memo = addText(
-            "Серых и рыжих ешь, зелёных не ешь, светящиеся дают силу",
-            x: 40,
-            y: 738,
-            size: 13,
-            align: .left
-        )
-        memo.numberOfLines = 2
-        memo.preferredMaxLayoutWidth = 460
-
-        // Главная кнопка: в бою — вернуться в партию, иначе — начать партию.
-        if SettingsOverlay.inRun(controller) {
-            addButton(
-                rect: LogicalRect(x: 150, y: 800, w: 240, h: 52),
-                title: "Вернуться в бой",
-                fontSize: 19
-            ) { controller in
-                controller.closeScreen()
+            if let old = game.profile.legacyRecord { text("Прежний рекорд · \(old)") }
+            back()
+        case .help:
+            text("Как играть", 28)
+            text("Ищи вещи среди обычной обстановки. Нажми на находку, чтобы узнать её название. Если долго искать, появится контур.")
+            text("Нажми на врага для прыжка. Клубок летит в отмеченных дальних врагов. Знак ! предупреждает о яде. Не подтверждай укус, дождись клубка.")
+            text("Мяу оглушает врагов рядом. Кот взрослеет с опытом и учится стрелять лазером автоматически.")
+            button("guidance", (game.settings.guidance ?? true) ? "Пропустить обучение" : "Повторить обучение") {
+                $0.game.toggleGuidance()
+                $0.rebuild()
             }
-        } else {
-            addButton(
-                rect: LogicalRect(x: 150, y: 800, w: 240, h: 52),
-                title: "Начать партию",
-                fontSize: 19
-            ) { controller in
-                controller.startNewGame()
+            back()
+        case .leave, .retry:
+            let retry = page == .retry
+            text(retry ? "Начать заново?" : "Выйти в меню?", 26)
+            text("Прогресс текущей партии будет потерян. Медали и открытые комнаты останутся.")
+            button("cancel", "Отмена", primary: true) { $0.navigate(.home) }
+            button("confirm", retry ? "Начать заново" : "Выйти") {
+                if retry { $0.game.startNewGame() }
+                else { $0.game.returnToMenu(); $0.navigate(.home) }
             }
+        case .score: break
         }
     }
 
-    override func handleTap(x: Double, y: Double, controller: GameController) -> Bool {
-        for item in items where item.rect.contains(x: x, y: y) {
-            item.action(controller)
-            // Значения настроек и профиля поменялись: экран собираем заново.
-            present(screen: .settings, controller: controller)
-            return true
+    private func controls() {
+        let next = DIFFICULTIES.next(game.settings.difficulty)
+        let medals = min(game.state.roomMedals, Campaign.medals(next))
+        let title = confirmingDifficulty
+            ? "Применить «\(DIFFICULTIES.name(next))»? Медали +\(medals)"
+            : "Сложность · \(DIFFICULTIES.name(game.settings.difficulty))"
+        button("difficulty", title) {
+            if $0.paused && !$0.confirmingDifficulty { $0.confirmingDifficulty = true }
+            else { $0.game.cycleDifficulty(); $0.confirmingDifficulty = false }
+            $0.rebuild()
         }
-        return false
-    }
-
-    /// Идёт ли партия: в бою главная кнопка — «Вернуться в бой».
-    private static func inRun(_ controller: GameController) -> Bool {
-        switch controller.state.phase {
-        case .intro, .fight, .upgrade: return true
-        case .menu, .won, .lost: return false
+        button("sound", game.settings.sound ? "Звук включён" : "Звук выключен") {
+            $0.game.toggleSound()
+            $0.rebuild()
         }
-    }
-
-    /// Добавляет кнопку и запоминает её прямоугольник для нажатий.
-    @discardableResult
-    private func addButton(
-        rect: LogicalRect,
-        title: String,
-        fontSize: CGFloat,
-        enabled: Bool = true,
-        action: @escaping (GameController) -> Void
-    ) -> GameButton {
-        let button = GameButton(rect: rect, title: title, fontSize: fontSize)
-        button.setEnabled(enabled)
-        addChild(button)
-        if enabled { items.append((rect, action)) }
-        return button
-    }
-
-    /// Добавляет заголовок.
-    private func addTitle(_ text: String, x: Double = 270, y: Double, size: CGFloat = 16) {
-        let label = makeLabel(
-            text,
-            size: size,
-            color: ScreenStyle.ink,
-            align: x == 270 ? .center : .left,
-            fontName: "AvenirNext-Bold"
-        )
-        placeLabel(label, x: x, y: y)
-        addChild(label)
-    }
-
-    /// Добавляет подпись.
-    @discardableResult
-    private func addText(
-        _ text: String,
-        x: Double,
-        y: Double,
-        size: CGFloat,
-        align: NSTextAlignment
-    ) -> SKLabelNode {
-        let label = makeLabel(text, size: size, color: ScreenStyle.ink, align: align)
-        placeLabel(label, x: x, y: y)
-        addChild(label)
-        return label
-    }
-}
-
-/**
- Экран выбора улучшения: три карточки из предложения ядра.
-
- Выбор карточки передаётся контроллеру: `chooseUpgrade(id:)`.
- */
-final class UpgradeOverlay: ScreenOverlayBase {
-    /// Карточки: прямоугольник и идентификатор улучшения.
-    private var cards: [(rect: LogicalRect, id: String)] = []
-
-    override func build(screen: ScreenId, controller: GameController) {
-        cards = []
-
-        panelRect = LogicalRect(x: 20, y: 120, w: 500, h: 720)
-        addChild(makePanel(rect: panelRect, color: ScreenStyle.inkBackground, radius: 16))
-
-        let title = makeLabel(
-            "Комната пройдена",
-            size: 26,
-            color: ScreenStyle.ink,
-            align: .center,
-            fontName: "AvenirNext-Bold"
-        )
-        placeLabel(title, x: 270, y: 162)
-        addChild(title)
-
-        let subtitle = makeLabel("Найдено 15/15 · выбери улучшение", size: 15, color: ScreenStyle.ink, align: .center)
-        placeLabel(subtitle, x: 270, y: 196)
-        addChild(subtitle)
-
-        if let reward = controller.rewards.last {
-            let note = makeLabel(controller.saveFailed ? "Ошибка сохранения" : reward.caption,
-                                 size: 16, color: ScreenStyle.ink, align: .center)
-            placeLabel(note, x: 270, y: 779)
-            addChild(note)
-        }
-        let offer = controller.state.roomOffer
-        for (index, id) in offer.prefix(3).enumerated() {
-            let cardRect = LogicalRect(x: 40, y: 230 + Double(index) * 160, w: 460, h: 140)
-            let def = upgradeDef(id)
-            let level = controller.state.upgrades[id] ?? 0
-
-            addChild(makePanel(rect: cardRect, color: ScreenStyle.cardBackground, radius: 12))
-
-            let name = makeLabel(
-                def?.name ?? id,
-                size: 19,
-                color: ScreenStyle.ink,
-                fontName: "AvenirNext-Bold"
-            )
-            placeLabel(name, x: cardRect.x + 18, y: cardRect.y + 30)
-            addChild(name)
-
-            let description = makeLabel(def?.description ?? "", size: 14, color: ScreenStyle.ink)
-            description.numberOfLines = 2
-            description.preferredMaxLayoutWidth = cardRect.w - 36
-            placeLabel(description, x: cardRect.x + 18, y: cardRect.y + 66)
-            addChild(description)
-
-            let levelText = makeLabel(
-                "Уровень \(level)/\(def?.maxLevel ?? 5)",
-                size: 13,
-                color: ScreenStyle.ink
-            )
-            placeLabel(levelText, x: cardRect.x + 18, y: cardRect.y + 110)
-            addChild(levelText)
-
-            cards.append((cardRect, id))
-        }
-
-        let hint = makeLabel("Нажми на улучшение", size: 13, color: ScreenStyle.ink, align: .center)
-        placeLabel(hint, x: 270, y: 726)
-        addChild(hint)
-    }
-
-    override func handleTap(x: Double, y: Double, controller: GameController) -> Bool {
-        for card in cards where card.rect.contains(x: x, y: y) {
-            controller.chooseUpgrade(id: card.id)
-            return true
-        }
-        return false
-    }
-}
-
-/**
- Экран итога партии: победа или поражение.
-
- Показывает итог по составляющим (`scoreBreakdown`), лучший результат и две
- кнопки: «Ещё раз» и «В меню».
- */
-final class ResultOverlay: ScreenOverlayBase {
-    /// Кнопки экрана.
-    private var items: [(rect: LogicalRect, action: (GameController) -> Void)] = []
-
-    override func build(screen: ScreenId, controller: GameController) {
-        items = []
-
-        let won = screen == .won
-        panelRect = LogicalRect(x: 20, y: 110, w: 500, h: 660)
-        addChild(makePanel(rect: panelRect, color: ScreenStyle.inkBackground, radius: 16))
-
-        let title = makeLabel(
-            won ? "Победа!" : "Поражение",
-            size: 30,
-            color: ScreenStyle.ink,
-            align: .center,
-            fontName: "AvenirNext-Bold"
-        )
-        placeLabel(title, x: 270, y: 154)
-        addChild(title)
-
-        let progress = roomProgress(controller.state)
-        let found = progress.foundInRun
-        let subtitleText = won
-            ? "Найдено \(found)/\(progress.totalInRun) вещей"
-            : "Найдено \(found)/\(progress.totalInRun) · \(waveRoomName(controller.state.wave.number))"
-        let subtitle = makeLabel(subtitleText, size: 15, color: ScreenStyle.ink, align: .center)
-        placeLabel(subtitle, x: 270, y: 190)
-        addChild(subtitle)
-
-        let breakdown = scoreBreakdown(controller.state)
-        let total = Int(breakdown.total.rounded())
-
-        let caption = makeLabel("Очки", size: 15, color: ScreenStyle.ink, align: .center)
-        placeLabel(caption, x: 270, y: 232)
-        addChild(caption)
-
-        let number = makeLabel(
-            "\(total)",
-            size: 46,
-            color: ScreenStyle.ink,
-            align: .center,
-            fontName: "AvenirNext-Bold"
-        )
-        placeLabel(number, x: 270, y: 276)
-        addChild(number)
-
-        // Разбивка: ровно те составляющие, из которых сложился итог.
-        var lines: [(String, Double)] = [
-            ("Враги", breakdown.enemies),
-            ("Предметы", breakdown.items),
-            ("Комнаты", breakdown.waves),
-            ("Бонусы", breakdown.bonus),
-        ]
-        if breakdown.penalty != 0 {
-            lines.append(("Штраф за яд", breakdown.penalty))
-        }
-
-        for (index, line) in lines.enumerated() {
-            let text = makeLabel(
-                "\(line.0): \(Int(line.1.rounded()))",
-                size: 16,
-                color: ScreenStyle.ink
-            )
-            placeLabel(text, x: 70, y: 330 + Double(index) * 30)
-            addChild(text)
-        }
-
-        // Рекорд обновляется в момент победы, поэтому «новый» знает сам
-        // контроллер: сравнивать счёт с текущим рекордом уже бессмысленно.
-        let recordText = controller.isNewRecord ? "Новый рекорд: \(total)" : "Рекорд: \(controller.record)"
-        let recordLabel = makeLabel(
-            recordText,
-            size: 18,
-            color: ScreenStyle.ink,
-            align: .center,
-            fontName: "AvenirNext-Bold"
-        )
-        placeLabel(recordLabel, x: 270, y: 540)
-        addChild(recordLabel)
-        let mode = controller.state.mixedDifficulty == true ? "Смешанная" : DIFFICULTIES.name(controller.state.difficulty)
-        let route = ROOM_NAMES.name(controller.state.startingRoom)
-        let summary = controller.saveFailed ? "Ошибка сохранения" : "Медали за партию +\(controller.rewards.reduce(0) { $0 + $1.medals })"
-        let historical = controller.profile.legacyRecord.map { " · Прежний рекорд \($0)" } ?? ""
-        for (y, line) in [(492.0, summary), (574.0, "\(route) · \(mode)" + historical)] {
-            let label = makeLabel(line, size: 15, color: ScreenStyle.ink, align: .center)
-            placeLabel(label, x: 270, y: y)
-            addChild(label)
-        }
-
-        addButton(
-            rect: LogicalRect(x: 45, y: 620, w: 200, h: 54),
-            title: "Ещё раз",
-            fontSize: 19
-        ) { controller in
-            controller.startNewGame()
-        }
-
-        addButton(
-            rect: LogicalRect(x: 295, y: 620, w: 200, h: 54),
-            title: "В меню",
-            fontSize: 19
-        ) { controller in
-            controller.openSettings()
+        button("effects", game.settings.quietEffects == true ? "Эффекты снижены" : "Обычные эффекты") {
+            $0.game.toggleEffects()
+            $0.rebuild()
         }
     }
 
-    override func handleTap(x: Double, y: Double, controller: GameController) -> Bool {
-        for item in items where item.rect.contains(x: x, y: y) {
-            item.action(controller)
-            return true
+    private func back() { button("back", "Назад") { $0.navigate(.home) } }
+
+    private func result() {
+        let s = game.state
+        let score = scoreBreakdown(s)
+        if page == .score {
+            text("Подсчёт очков", 27)
+            for (name, value) in [("Враги", score.enemies), ("Находки", score.items), ("Комнаты", score.waves),
+                                  ("Бонусы", score.bonus), ("Штраф за яд", score.penalty)] {
+                text("\(name) · \(Int(value))")
+            }
+            text("Всего · \(Int(score.total))", 25)
+            text("За врагов до 150 очков в комнате. После 3 секунд награда уменьшается, через 12 секунд она равна нулю.", 16)
+            back()
+            return
         }
-        return false
+        text(game.screen == .won ? "Победа!" : "Поражение", 33)
+        let progress = roomProgress(s)
+        text("\(ROOM_NAMES.name(s.wave.room)) · Найдено \(progress.foundInRun)/\(progress.totalInRun)")
+        if let cause = s.stats.deathCause {
+            let tip: String
+            switch cause {
+            case .poison: tip = "Дождись клубка и бей ядовитых издалека."
+            case .hunger: tip = "Лови обычных мышей, чтобы пополнить сытость."
+            case .bites: tip = "Нажимай на врагов, пока они не добрались до кота."
+            }
+            text("Причина — \(cause.rawValue). \(tip)", 16)
+        }
+        text("\(Int(score.total)) очков", 28)
+        text("Медали за партию +\(game.rewards.reduce(0) { $0 + $1.medals })")
+        let mode = s.mixedDifficulty == true ? "Смешанная" : DIFFICULTIES.name(s.difficulty)
+        text("\(ROOM_NAMES.name(s.startingRoom)) · \(mode)", 15)
+        text(game.isNewRecord ? "Новый рекорд · \(game.record)" : "Рекорд · \(game.record)")
+        button("again", "Ещё раз", primary: true) { $0.game.startNewGame() }
+        button("score", "Как начислены очки") { $0.navigate(.score) }
+        button("menu", "В меню") { $0.game.returnToMenu() }
     }
-
-    /// Добавляет кнопку и запоминает её прямоугольник для нажатий.
-    @discardableResult
-    private func addButton(
-        rect: LogicalRect,
-        title: String,
-        fontSize: CGFloat,
-        action: @escaping (GameController) -> Void
-    ) -> GameButton {
-        let button = GameButton(rect: rect, title: title, fontSize: fontSize)
-        addChild(button)
-        items.append((rect, action))
-        return button
-    }
-}
-
-/// Цвета экранов: светлая панель, тёмный текст.
-private enum ScreenStyle {
-    /// Фон панели экрана.
-    static var inkBackground: SKColor { SKColor(hex: PALETTE.hud.panel) }
-
-    /// Фон карточки улучшения.
-    static var cardBackground: SKColor { SKColor(hex: "#fffaf0") }
-
-    /// Цвет текста на светлой панели.
-    static var ink: SKColor { SKColor(hex: PALETTE.hud.text) }
 }

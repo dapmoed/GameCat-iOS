@@ -12,6 +12,7 @@
 		25820E45FA57DCF3CD674839 /* Effect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E32DE0AA41726D8318544C8 /* Effect.swift */; };
 		263927668541B949424995B0 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1CE567E939EDFB9D156A42 /* Store.swift */; };
 		3F5E3E9B450E84ABE44E1BD8 /* Screens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82808BAC3C364128D1ED63E8 /* Screens.swift */; };
+		48CF6A1D74EAE0459867C2DC /* GameCatUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A25E425296491C34C4563C0D /* GameCatUITests.swift */; };
 		5DC5352D5CE83F0AE2D04166 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42F296F0A99016142E044159 /* AppDelegate.swift */; };
 		658A41989220674520CB0EBD /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F84BBAA742D928AC3C338B52 /* GameScene.swift */; };
 		7035D2A3687C4D4CF8043CF7 /* EffectRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57604BE53C677FB03F55D89F /* EffectRenderer.swift */; };
@@ -31,6 +32,16 @@
 		FCEA7497A7C20BF9232E9A51 /* art in Resources */ = {isa = PBXBuildFile; fileRef = CF6AB55A744C0B3E2A09A5CD /* art */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		3CDA62DB48F067871AC19D56 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DF22758705A0D1055E8D9A02 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F07F76207BC8830D0C4F04EE;
+			remoteInfo = GameCat;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		02398D1236329DF29B954F1B /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		0D521503C45E0EC96782B7D1 /* GameCat-iOS */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "GameCat-iOS"; path = .; sourceTree = SOURCE_ROOT; };
@@ -49,6 +60,8 @@
 		7E32DE0AA41726D8318544C8 /* Effect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Effect.swift; sourceTree = "<group>"; };
 		82808BAC3C364128D1ED63E8 /* Screens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens.swift; sourceTree = "<group>"; };
 		863A36C97913CD9EA4BC201B /* GameController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameController.swift; sourceTree = "<group>"; };
+		9AACB2A57451C0E376F9710F /* GameCatUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GameCatUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A25E425296491C34C4563C0D /* GameCatUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCatUITests.swift; sourceTree = "<group>"; };
 		BB319FA8C753054DF579AB2F /* ScreenId.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenId.swift; sourceTree = "<group>"; };
 		CF6AB55A744C0B3E2A09A5CD /* art */ = {isa = PBXFileReference; lastKnownFileType = folder; name = art; path = GameCat/Resources/art; sourceTree = SOURCE_ROOT; };
 		E92FC43981BCFDC9C0429D4F /* sounds */ = {isa = PBXFileReference; lastKnownFileType = folder; name = sounds; path = GameCat/Resources/sounds; sourceTree = SOURCE_ROOT; };
@@ -74,8 +87,17 @@
 			children = (
 				E957F2EDE9FE4274BAF9AFD8 /* GameCat */,
 				461C0DD9581FCDA1ED1DF09F /* Packages */,
+				06256833A9C54500300A740D /* UITests */,
 				B3C1443A80CA61DE6BB026B6 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		06256833A9C54500300A740D /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				A25E425296491C34C4563C0D /* GameCatUITests.swift */,
+			);
+			path = UITests;
 			sourceTree = "<group>";
 		};
 		2542760005EB40C22EB267FA /* Render */ = {
@@ -129,6 +151,7 @@
 			isa = PBXGroup;
 			children = (
 				6011063E2CD9E65C07AEE1C0 /* GameCat.app */,
+				9AACB2A57451C0E376F9710F /* GameCatUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -189,6 +212,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		B2B31346A2C4349F7B831AE6 /* GameCatUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23AD002A9A667053211D9BAB /* Build configuration list for PBXNativeTarget "GameCatUITests" */;
+			buildPhases = (
+				22EC2FD8719BEB401D0C34E8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				734C41C99D3407E266404108 /* PBXTargetDependency */,
+			);
+			name = GameCatUITests;
+			packageProductDependencies = (
+			);
+			productName = GameCatUITests;
+			productReference = 9AACB2A57451C0E376F9710F /* GameCatUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		F07F76207BC8830D0C4F04EE /* GameCat */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6126EB4B3C01EEDA1D175E62 /* Build configuration list for PBXNativeTarget "GameCat" */;
@@ -218,6 +259,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					B2B31346A2C4349F7B831AE6 = {
+						TestTargetID = F07F76207BC8830D0C4F04EE;
+					};
 					F07F76207BC8830D0C4F04EE = {
 						DevelopmentTeam = 9Y5GPJPHJZ;
 						ProvisioningStyle = Automatic;
@@ -242,6 +286,7 @@
 			projectRoot = "";
 			targets = (
 				F07F76207BC8830D0C4F04EE /* GameCat */,
+				B2B31346A2C4349F7B831AE6 /* GameCatUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -259,6 +304,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		22EC2FD8719BEB401D0C34E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48CF6A1D74EAE0459867C2DC /* GameCatUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F5CB5928542E76DF69A568B3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -286,6 +339,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		734C41C99D3407E266404108 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F07F76207BC8830D0C4F04EE /* GameCat */;
+			targetProxy = 3CDA62DB48F067871AC19D56 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		1682A78AA38CA9165E9BD50C /* Debug */ = {
@@ -351,6 +412,24 @@
 			};
 			name = Debug;
 		};
+		221B2FB7D106336C06773DB1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.brikalov.gamecat.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GameCat;
+			};
+			name = Release;
+		};
 		3BE6278BE782E5CC37013C2F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -359,6 +438,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 9Y5GPJPHJZ;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GAMECAT_APP_ID = com.brikalov.gamecat;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -368,7 +448,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.brikalov.gamecat;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(GAMECAT_APP_ID)";
 				PRODUCT_NAME = GameCat;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
@@ -384,6 +464,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 9Y5GPJPHJZ;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GAMECAT_APP_ID = com.brikalov.gamecat;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -393,7 +474,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.brikalov.gamecat;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(GAMECAT_APP_ID)";
 				PRODUCT_NAME = GameCat;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
@@ -457,6 +538,24 @@
 			};
 			name = Release;
 		};
+		EC74287D8E7AE9ED067AD971 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.brikalov.gamecat.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GameCat;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -465,6 +564,15 @@
 			buildConfigurations = (
 				1682A78AA38CA9165E9BD50C /* Debug */,
 				6D24002409FEC608B96F6EC6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		23AD002A9A667053211D9BAB /* Build configuration list for PBXNativeTarget "GameCatUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC74287D8E7AE9ED067AD971 /* Debug */,
+				221B2FB7D106336C06773DB1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

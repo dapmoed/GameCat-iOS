@@ -16,6 +16,7 @@ struct Profile: Codable, Equatable {
     /// Уровни постоянных улучшений по идентификатору улучшения ядра.
     var permanentUpgrades: [String: Int]
 
+    var checkpoint: Data?
     var legacyRecord: Int?
     var records: [String: Int]?
 
@@ -93,5 +94,30 @@ struct RoomReward: Codable, Equatable {
     var caption: String {
         let extra = unlocked.map { " · Доступна комната «" + ROOM_NAMES.name($0) + "»" } ?? ""
         return "Медали +\(medals)" + extra
+    }
+}
+
+/// Хранится в той же записи, что медали. Один ID партии и не более одной выплаты за комнату.
+struct Checkpoint: Codable {
+    let version: Int
+    let id: UUID
+    let state: GameState
+    let rewards: [RoomReward]
+    let newRecord: Bool
+
+    static func pack(id: UUID, state: GameState, rewards: [RoomReward], newRecord: Bool) throws -> Data {
+        try JSONEncoder().encode(Checkpoint(version: 1, id: id, state: state, rewards: rewards, newRecord: newRecord))
+    }
+
+    static func read(_ data: Data) throws -> Checkpoint {
+        let save = try JSONDecoder().decode(Checkpoint.self, from: data)
+        let s = save.state
+        guard save.version == 1, s.phase != .menu,
+              s.phase != .upgrade || !s.roomOffer.isEmpty,
+              Set(save.rewards.map(\.room)).count == save.rewards.count,
+              s.stats.wavesCleared == save.rewards.count,
+              (0...Campaign.rule(s.wave.room).goal).contains(s.roomFound)
+        else { throw CocoaError(.fileReadCorruptFile) }
+        return save
     }
 }

@@ -11,7 +11,7 @@ prepare_scenarios() {
   xcodegen generate >/dev/null
   xcodebuild -scheme GameCat -destination "platform=iOS Simulator,name=$DEVICE" \
     -derivedDataPath "$DERIVED" PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE" \
-    INFOPLIST_KEY_CFBundleDisplayName="GameCat QA" build | tail -3
+    INFOPLIST_KEY_CFBundleDisplayName="GameCat QA" build | awk '/error:|warning:|BUILD (SUCCEEDED|FAILED)/'
   local app="$DERIVED/Build/Products/Debug-iphonesimulator/GameCat.app"
   [[ "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" == "$BUNDLE" ]]
   xcrun simctl bootstatus "$DEVICE" -b >/dev/null

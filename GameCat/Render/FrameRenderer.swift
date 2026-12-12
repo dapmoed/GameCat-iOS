@@ -211,34 +211,9 @@ final class FrameRenderer: SKNode {
 
     // MARK: - Прицелы
 
-    /**
-     Рисует прицелы: подсказку первой волны и метку броска.
-
-     Подсказка первой волны показывает игроку, что врагов можно нажимать, и
-     исчезает после первой съеденной мыши. Метка броска обводит дальних врагов,
-     в которых можно попасть клубком.
-     */
+    /// Метки ставим только на подходящие для клубка цели.
     private func drawTargets(_ state: GameState, time: Double) {
         targetLayer.removeAllChildren()
-
-        // Подсказка первой волны: метка вокруг каждого врага.
-        if state.stats.kills == 0, state.wave.number == 1 {
-            let pulse = 0.55 + 0.45 * sin(time * 4)
-            for enemy in state.enemies {
-                // Враг, который ещё не выбрался из-под мебели, метки не
-                // получает: под мебелью её всё равно не видно.
-                if let edge = enemy.edge, behindEdge(edge.axis == .x ? enemy.y : enemy.x, edge) {
-                    continue
-                }
-                let mark = makeTargetMark()
-                mark.position = scenePoint(x: enemy.x, y: enemy.y)
-                mark.alpha = CGFloat(pulse)
-                targetLayer.addChild(mark)
-            }
-        }
-
-        // Прицел броска: клубок летит во врага на расстоянии от 220 до 420 px
-        // от центра комнаты. Пока клубок готов, такие враги обведены.
         for enemy in state.enemies where canThrow(state, at: enemy) {
             let mark = makeBallMark()
             mark.position = scenePoint(x: enemy.x, y: enemy.y)
@@ -246,28 +221,6 @@ final class FrameRenderer: SKNode {
         }
     }
 
-    /// Метка цели: угловые скобки вокруг врага.
-    private func makeTargetMark() -> SKNode {
-        let box: CGFloat = 40
-        let arm: CGFloat = 12
-        let path = CGMutablePath()
-        for corner in [
-            CGPoint(x: -box / 2, y: -box / 2),
-            CGPoint(x: box / 2, y: -box / 2),
-            CGPoint(x: -box / 2, y: box / 2),
-            CGPoint(x: box / 2, y: box / 2),
-        ] {
-            let sx: CGFloat = corner.x < 0 ? 1 : -1
-            let sy: CGFloat = corner.y < 0 ? 1 : -1
-            path.move(to: corner)
-            path.addLine(to: CGPoint(x: corner.x + sx * arm, y: corner.y))
-            path.move(to: corner)
-            path.addLine(to: CGPoint(x: corner.x, y: corner.y + sy * arm))
-        }
-        return makeMark(path: path, color: SKColor.white)
-    }
-
-    /// Метка броска: четыре коротких штриха по диагонали.
     private func makeBallMark() -> SKNode {
         let box: CGFloat = 32
         let length: CGFloat = 4
