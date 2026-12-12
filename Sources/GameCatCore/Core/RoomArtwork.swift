@@ -23,8 +23,8 @@ public struct RoomArtwork: Sendable {
     public let exits: [FurnitureEdge]
     private let hit, cover: Data
 
-    private init?(room: RoomId) {
-        guard let url = Bundle.module.resourceURL?.appendingPathComponent("Scenes/" + room.rawValue) else { return nil }
+    private init?(room: RoomId, folder: String? = nil) {
+        guard let url = Bundle.module.resourceURL?.appendingPathComponent("Scenes/" + (folder ?? room.rawValue)) else { return nil }
         guard let data = try? Data(contentsOf: url.appendingPathComponent("scene.json")),
               let layout = try? JSONDecoder().decode(Layout.self, from: data),
               layout.items.count >= Campaign.rule(room).goal, layout.lanes.count == 3,
@@ -48,7 +48,12 @@ public struct RoomArtwork: Sendable {
         RoomArtwork(room: room).map { (room, $0) }
     })
 
-    public static func load(_ room: RoomId) -> RoomArtwork? { catalog[room] }
+    private static let kitchenB = RoomArtwork(room: .kitchen, folder: "kitchenB")
+
+    public static func load(_ room: RoomId, alternate: Bool = false) -> RoomArtwork? {
+        if alternate && room == .kitchen { return kitchenB }
+        return catalog[room]
+    }
 
     private func offset(_ x: Double, _ y: Double) -> Int? {
         guard x >= 0, y >= 192, x < 540, y < 960 else { return nil }
@@ -69,8 +74,8 @@ public struct RoomArtwork: Sendable {
 
 extension GameState {
     public var artwork: RoomArtwork? {
-        guard sceneVersion == 1 || !Campaign.legacyRooms.contains(wave.room) else { return nil }
-        return RoomArtwork.load(wave.room)
+        guard (sceneVersion ?? 0) >= 1 || !Campaign.legacyRooms.contains(wave.room) else { return nil }
+        return RoomArtwork.load(wave.room, alternate: sceneVersion == 2 && seed.isMultiple(of: 2))
     }
 }
 

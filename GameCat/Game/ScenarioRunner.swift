@@ -31,7 +31,7 @@ final class ScenarioRunner {
         case lockedRoom
         case unlockKitchen
         case resumePantry
-        case touches, layout, search, hint, shotPantry, shotAttic
+        case touches, layout, replay, search, hint, shotPantry, shotAttic
         case bothChapters, resumeAnnex, shotLibrary, shotWorkshop, shotGreenhouse
         case shotMenu
         case combat, saveFight, resumeFight, resumeVictory
@@ -60,7 +60,7 @@ final class ScenarioRunner {
         /// Нажать в логической точке поля.
         case tap(x: Double, y: Double)
         case press(String)
-        case interrupt, acceptCard, burst
+        case interrupt, acceptCard, burst, compareInput
         /// Проверить состояние партии.
         case check(String, (GameController) -> Bool)
         /// Запомнить значение, чтобы потом проверить, что оно изменилось.
@@ -173,6 +173,7 @@ final class ScenarioRunner {
         index += 1
 
         switch action {
+        case .compareInput: replay(controller, scene)
         case .prepareCombat:
             let state = controller.state
             state.enemies = []
@@ -243,6 +244,47 @@ final class ScenarioRunner {
         case .finish:
             finish(controller: controller, message: "сценарий закончился")
         }
+    }
+
+    /// Один и тот же поток воспроизводится в контроллере и в независимом состоянии ядра.
+    private func replay(_ game: GameController, _ scene: GameScene) {
+        game.startNewGame()
+        let live = game.state
+        let core = newRun(seed: live.seed, difficulty: live.difficulty, room: live.startingRoom,
+                          permanentUpgrades: game.profile.coreUpgradeLevels)
+        report.append("TRACE seed=\(core.seed) start=\(core.startingRoom) difficulty=\(core.difficulty) profile=\(game.profile.coreUpgradeLevels) medals=\(game.profile.medals)")
+        func signature(_ s: GameState) -> String {
+            let ids = s.items.map(\.id)
+            let enemies = s.enemies.map { "\($0.id)/\($0.hp)/\($0.x)/\($0.y)" }
+            return "\(s.phase) \(s.time) \(s.rng) \(s.cat.health) \(s.cat.hunger) \(s.cat.xp) \(ids) \(enemies) \(s.roomOffer) \(liveScore(s))"
+        }
+        let points = [Vec(x: 270, y: 207)] + core.items.map { Vec(x: $0.x, y: $0.y) }
+        var tick = 0
+        for point in points {
+            for _ in 0..<(tick == 0 ? 100 : 18) {
+                game.step(dt: STEP)
+                step(core, STEP)
+                tick += 1
+                guard signature(live) == signature(core) else {
+                    report.append("FAIL: до касания, шаг \(tick)")
+                    return
+                }
+            }
+            let target = targetAt(core, point.x, point.y)
+            scene.tap(logicalX: point.x, logicalY: point.y)
+            switch target {
+            case .item(let id): _ = applyItem(core, id)
+            case .enemy(let id):
+                if !useBall(core, id) { _ = requestTarget(core, id) }
+            case nil: break
+            }
+            report.append("TRACE tick=\(tick) x=\(point.x) y=\(point.y) target=\(String(describing: target)) found=\(live.roomFound) phase=\(live.phase)")
+            guard signature(live) == signature(core) else {
+                report.append("FAIL: после касания, шаг \(tick)")
+                return
+            }
+        }
+        report.append(live.phase == .upgrade ? "OK: совпали все шаги и касания" : "FAIL: маршрут не завершён")
     }
 
     /// Пишет отчёт и печатает его в журнал.
@@ -590,6 +632,7 @@ final class ScenarioRunner {
                 scenario == .hint ? .waitUntil("контур", timeout: 18, { $0.state.hintItemId != nil }) : .wait(0.1),
                 .holdFrame,
             ]
+        case .replay: return [.compareInput, .finish]
         case .touches: return [.finish]
         case .shotMenu:
             return [.wait(0.2), .check("меню", { $0.screen == .settings }), .holdFrame]

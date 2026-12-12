@@ -381,11 +381,23 @@ final class FrameRenderer: SKNode {
             badge.addChild(label)
             node.addChild(badge)
         }
+        if enemy.kind == WAVES.boss.kind {
+            let bar = SKNode()
+            bar.xScale = node.xScale
+            bar.position = CGPoint(x: 0, y: ENEMIES.def(enemy.kind).radius + 14)
+            for i in 0..<bossHits() {
+                let pip = SKSpriteNode(color: SKColor(hex: i < enemy.hp ? "#ffc55a" : "#4c382d"),
+                                       size: CGSize(width: 11, height: 7))
+                pip.position.x = CGFloat(i-2) * 13
+                bar.addChild(pip)
+            }
+            node.addChild(bar)
+        }
         if stunned, let stars = library.texture(ExtraAsset.stunStars.rawValue) {
             let star = SKSpriteNode(texture: stars)
             star.size = library.size(ExtraAsset.stunStars.rawValue)
             star.anchorPoint = CGPoint(x: 0.5, y: 0.5)
-            star.position = CGPoint(x: 0, y: ENEMIES.def(enemy.kind).radius + 10)
+            star.position = CGPoint(x: 0, y: ENEMIES.def(enemy.kind).radius + (enemy.kind == .rat ? 32 : 10))
             node.addChild(star)
         }
     }

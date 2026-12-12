@@ -104,7 +104,7 @@ public func chooseRoomUpgrade(_ state: GameState, _ id: String) -> Bool {
 
 /// Общий вход для игры и моделирования. Неподдерживаемые уровни не применяются.
 public func newRun(seed: UInt32, difficulty: DifficultyId, room: RoomId,
-                   permanentUpgrades: [String: Int] = [:], sceneVersion: Int = 1) -> GameState {
+                   permanentUpgrades: [String: Int] = [:], sceneVersion: Int = 2) -> GameState {
     let state = createGameState(seed: seed, difficulty: difficulty)
     state.sceneVersion = sceneVersion
     for id in PermanentUpgrades.ids {

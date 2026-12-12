@@ -139,6 +139,9 @@ final class HudLayer: UIView {
             else if state.stats.itemsUsed == 1 { notice = "Нажми на обычного врага, чтобы защитить кота" }
             else { notice = model.hint }
         }
+        if let boss = bossState(state), notice?.isEmpty != false {
+            notice = "Крыса · \(boss.hp)/\(bossHits()) · Побеждать её необязательно"
+        }
         if state.phase == .intro { notice = "Приготовься · \(Int(ceil(state.wave.introTimer)))" }
         message.text = notice ?? ""
         message.accessibilityValue = notice

@@ -164,7 +164,7 @@ public func runGame(
     difficulty: DifficultyId = DEFAULT_DIFFICULTY.id,
     room: RoomId? = nil,
     permanentUpgrades: [String: Int] = [:],
-    sceneVersion: Int = 1
+    sceneVersion: Int = 2
 ) -> RunResult {
     let state = newRun(seed: seed, difficulty: difficulty, room: room ?? .kitchen,
                        permanentUpgrades: permanentUpgrades, sceneVersion: sceneVersion)

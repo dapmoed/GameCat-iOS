@@ -4,7 +4,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEVICE="${1:-iPhone 16 Pro}"
 BUNDLE=com.brikalov.gamecat.scenarios
 DERIVED="$ROOT/.dd-scenarios"
-SEED=1
+SEED="${GAMECAT_SEED:-1}"
 
 prepare_scenarios() {
   cd "$ROOT"

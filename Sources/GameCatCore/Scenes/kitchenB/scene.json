@@ -1,0 +1,528 @@
+{
+  "items": [
+    {
+      "key": "obj00",
+      "name": "Пейзаж",
+      "parent": "wall",
+      "x": 256,
+      "y": 258,
+      "left": 198,
+      "top": 31
+    },
+    {
+      "key": "obj01",
+      "name": "Часы",
+      "parent": "wall",
+      "x": 346,
+      "y": 255,
+      "left": 318,
+      "top": 34
+    },
+    {
+      "key": "obj02",
+      "name": "Шляпа",
+      "parent": "wall",
+      "x": 417,
+      "y": 260,
+      "left": 386,
+      "top": 29
+    },
+    {
+      "key": "obj03",
+      "name": "Корзина на шкафу",
+      "parent": "wall",
+      "x": 149,
+      "y": 253,
+      "left": 121,
+      "top": 30
+    },
+    {
+      "key": "obj04",
+      "name": "Сковорода",
+      "parent": "chimney",
+      "x": 67,
+      "y": 376,
+      "left": 47,
+      "top": 120
+    },
+    {
+      "key": "obj05",
+      "name": "Чеснок",
+      "parent": "chimney",
+      "x": 100,
+      "y": 362,
+      "left": 88,
+      "top": 126
+    },
+    {
+      "key": "obj06",
+      "name": "Лаванда",
+      "parent": "wall",
+      "x": 344,
+      "y": 350,
+      "left": 330,
+      "top": 120
+    },
+    {
+      "key": "obj07",
+      "name": "Лук",
+      "parent": "wall",
+      "x": 435,
+      "y": 352,
+      "left": 422,
+      "top": 114
+    },
+    {
+      "key": "obj08",
+      "name": "Фартук",
+      "parent": "chair",
+      "x": 356,
+      "y": 441,
+      "left": 329,
+      "top": 174
+    },
+    {
+      "key": "obj09",
+      "name": "Буханка",
+      "parent": "cabinet",
+      "x": 179,
+      "y": 448,
+      "left": 155,
+      "top": 237
+    },
+    {
+      "key": "obj10",
+      "name": "Фрукты в миске",
+      "parent": "dresser",
+      "x": 225,
+      "y": 447,
+      "left": 204,
+      "top": 237
+    },
+    {
+      "key": "obj11",
+      "name": "Скалка",
+      "parent": "dresser",
+      "x": 275,
+      "y": 450,
+      "left": 239,
+      "top": 247
+    },
+    {
+      "key": "obj12",
+      "name": "Медный кувшин",
+      "parent": "dresser",
+      "x": 304,
+      "y": 429,
+      "left": 283,
+      "top": 208
+    },
+    {
+      "key": "obj13",
+      "name": "Чайник",
+      "parent": "stove",
+      "x": 71,
+      "y": 471,
+      "left": 47,
+      "top": 240
+    },
+    {
+      "key": "obj14",
+      "name": "Кастрюля",
+      "parent": "cabinet",
+      "x": 109,
+      "y": 466,
+      "left": 90,
+      "top": 245
+    },
+    {
+      "key": "obj15",
+      "name": "Полотенце духовки",
+      "parent": "cabinet",
+      "x": 117,
+      "y": 547,
+      "left": 96,
+      "top": 318
+    },
+    {
+      "key": "obj16",
+      "name": "Веник",
+      "parent": "floor",
+      "x": 159,
+      "y": 558,
+      "left": 135,
+      "top": 223
+    },
+    {
+      "key": "obj17",
+      "name": "Салфетка в клетку",
+      "parent": "dresser",
+      "x": 258,
+      "y": 476,
+      "left": 238,
+      "top": 264
+    },
+    {
+      "key": "obj18",
+      "name": "Корзина с бельём",
+      "parent": "dresser",
+      "x": 281,
+      "y": 543,
+      "left": 249,
+      "top": 307
+    },
+    {
+      "key": "obj19",
+      "name": "Бидон",
+      "parent": "wall",
+      "x": 340,
+      "y": 522,
+      "left": 318,
+      "top": 290
+    },
+    {
+      "key": "obj20",
+      "name": "Домик",
+      "parent": "wall",
+      "x": 337,
+      "y": 554,
+      "left": 320,
+      "top": 345
+    },
+    {
+      "key": "obj21",
+      "name": "Мяч",
+      "parent": "chair",
+      "x": 363,
+      "y": 559,
+      "left": 349,
+      "top": 352
+    },
+    {
+      "key": "obj22",
+      "name": "Зайчик",
+      "parent": "chair",
+      "x": 392,
+      "y": 475,
+      "left": 374,
+      "top": 254
+    },
+    {
+      "key": "obj23",
+      "name": "Книги у окна",
+      "parent": "chair",
+      "x": 432,
+      "y": 438,
+      "left": 412,
+      "top": 218
+    },
+    {
+      "key": "obj24",
+      "name": "Фонарь",
+      "parent": "wall",
+      "x": 462,
+      "y": 418,
+      "left": 444,
+      "top": 185
+    },
+    {
+      "key": "obj25",
+      "name": "Яйца",
+      "parent": "sink",
+      "x": 464,
+      "y": 580,
+      "left": 442,
+      "top": 373
+    },
+    {
+      "key": "obj26",
+      "name": "Миска",
+      "parent": "sink",
+      "x": 502,
+      "y": 573,
+      "left": 474,
+      "top": 357
+    },
+    {
+      "key": "obj27",
+      "name": "Зонт",
+      "parent": "fridge",
+      "x": 25,
+      "y": 672,
+      "left": 0,
+      "top": 427
+    },
+    {
+      "key": "obj28",
+      "name": "Яблоки в корзине",
+      "parent": "floor",
+      "x": 49,
+      "y": 786,
+      "left": 0,
+      "top": 552
+    },
+    {
+      "key": "obj29",
+      "name": "Юла",
+      "parent": "floor",
+      "x": 124,
+      "y": 830,
+      "left": 99,
+      "top": 612
+    },
+    {
+      "key": "obj30",
+      "name": "Ложка",
+      "parent": "floor",
+      "x": 160,
+      "y": 868,
+      "left": 126,
+      "top": 653
+    },
+    {
+      "key": "obj31",
+      "name": "Паровозик",
+      "parent": "floor",
+      "x": 258,
+      "y": 856,
+      "left": 224,
+      "top": 633
+    },
+    {
+      "key": "obj32",
+      "name": "Кубики",
+      "parent": "floor",
+      "x": 311,
+      "y": 887,
+      "left": 289,
+      "top": 676
+    },
+    {
+      "key": "obj33",
+      "name": "Апельсин",
+      "parent": "floor",
+      "x": 383,
+      "y": 882,
+      "left": 356,
+      "top": 669
+    },
+    {
+      "key": "obj34",
+      "name": "Лейка",
+      "parent": "floor",
+      "x": 439,
+      "y": 858,
+      "left": 383,
+      "top": 578
+    }
+  ],
+  "parts": [
+    {
+      "key": "part-wall",
+      "x": 49,
+      "y": 0
+    },
+    {
+      "key": "part-fridge",
+      "x": 0,
+      "y": 214
+    },
+    {
+      "key": "part-chimney",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "key": "part-stove",
+      "x": 46,
+      "y": 244
+    },
+    {
+      "key": "part-cabinet",
+      "x": 107,
+      "y": 90
+    },
+    {
+      "key": "part-dresser",
+      "x": 195,
+      "y": 127
+    },
+    {
+      "key": "part-window",
+      "x": 470,
+      "y": 25
+    },
+    {
+      "key": "part-chair",
+      "x": 352,
+      "y": 235
+    },
+    {
+      "key": "part-sink",
+      "x": 382,
+      "y": 335
+    },
+    {
+      "key": "part-plant",
+      "x": 0,
+      "y": 601
+    }
+  ],
+  "decor": [
+    {
+      "key": "decor-plant1",
+      "x": 5,
+      "y": 9
+    },
+    {
+      "key": "decor-ivy",
+      "x": 155,
+      "y": 62
+    },
+    {
+      "key": "decor-pitcher",
+      "x": 96,
+      "y": 45
+    },
+    {
+      "key": "decor-ornament",
+      "x": 204,
+      "y": 109
+    },
+    {
+      "key": "decor-books",
+      "x": 198,
+      "y": 149
+    },
+    {
+      "key": "decor-tray",
+      "x": 250,
+      "y": 147
+    },
+    {
+      "key": "decor-china",
+      "x": 225,
+      "y": 219
+    },
+    {
+      "key": "decor-teapot",
+      "x": 226,
+      "y": 182
+    },
+    {
+      "key": "decor-plates",
+      "x": 272,
+      "y": 181
+    },
+    {
+      "key": "decor-jar1",
+      "x": 145,
+      "y": 142
+    },
+    {
+      "key": "decor-jar2",
+      "x": 146,
+      "y": 178
+    },
+    {
+      "key": "decor-jar3",
+      "x": 161,
+      "y": 204
+    },
+    {
+      "key": "decor-jar4",
+      "x": 370,
+      "y": 120
+    },
+    {
+      "key": "decor-tin",
+      "x": 390,
+      "y": 145
+    },
+    {
+      "key": "decor-frame",
+      "x": 10,
+      "y": 254
+    },
+    {
+      "key": "decor-picture",
+      "x": 10,
+      "y": 302
+    },
+    {
+      "key": "decor-photo",
+      "x": 37,
+      "y": 279
+    },
+    {
+      "key": "decor-rack",
+      "x": 237,
+      "y": 129
+    },
+    {
+      "key": "decor-pan-bottom",
+      "x": 205,
+      "y": 342
+    },
+    {
+      "key": "decor-plant2",
+      "x": 380,
+      "y": 199
+    },
+    {
+      "key": "decor-curtain",
+      "x": 463,
+      "y": 12
+    },
+    {
+      "key": "decor-flowers",
+      "x": 489,
+      "y": 191
+    },
+    {
+      "key": "decor-rosemary",
+      "x": 426,
+      "y": 268
+    },
+    {
+      "key": "decor-tap",
+      "x": 480,
+      "y": 263
+    },
+    {
+      "key": "decor-colander",
+      "x": 434,
+      "y": 342
+    },
+    {
+      "key": "decor-plate2",
+      "x": 463,
+      "y": 320
+    },
+    {
+      "key": "decor-bluecloth",
+      "x": 439,
+      "y": 405
+    },
+    {
+      "key": "decor-jar5",
+      "x": 450,
+      "y": 510
+    },
+    {
+      "key": "decor-pink",
+      "x": 12,
+      "y": 626
+    },
+    {
+      "key": "decor-leaves",
+      "x": 503,
+      "y": 540
+    }
+  ],
+  "lanes": [
+    112,
+    418,
+    684
+  ]
+}

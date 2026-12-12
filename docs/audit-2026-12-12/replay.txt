@@ -1,0 +1,18 @@
+TRACE seed=1 start=kitchen difficulty=normal profile=[:] medals=0
+TRACE tick=100 x=270.0 y=207.0 target=nil found=0 phase=fight
+TRACE tick=118 x=146.0 y=420.0 target=Optional(GameCatCore.FieldTarget.item(id: 1)) found=1 phase=fight
+TRACE tick=136 x=249.0 y=268.0 target=Optional(GameCatCore.FieldTarget.item(id: 2)) found=2 phase=fight
+TRACE tick=154 x=351.0 y=581.0 target=Optional(GameCatCore.FieldTarget.item(id: 3)) found=3 phase=fight
+TRACE tick=172 x=417.0 y=586.0 target=Optional(GameCatCore.FieldTarget.item(id: 4)) found=4 phase=fight
+TRACE tick=190 x=386.0 y=896.0 target=Optional(GameCatCore.FieldTarget.item(id: 5)) found=5 phase=fight
+TRACE tick=208 x=209.0 y=277.0 target=Optional(GameCatCore.FieldTarget.item(id: 6)) found=6 phase=fight
+TRACE tick=226 x=295.0 y=418.0 target=Optional(GameCatCore.FieldTarget.item(id: 7)) found=7 phase=fight
+TRACE tick=244 x=42.0 y=734.0 target=Optional(GameCatCore.FieldTarget.item(id: 8)) found=8 phase=fight
+TRACE tick=262 x=466.0 y=217.0 target=Optional(GameCatCore.FieldTarget.item(id: 9)) found=9 phase=fight
+TRACE tick=280 x=44.0 y=642.0 target=Optional(GameCatCore.FieldTarget.item(id: 10)) found=10 phase=fight
+TRACE tick=298 x=471.0 y=674.0 target=Optional(GameCatCore.FieldTarget.item(id: 11)) found=11 phase=fight
+TRACE tick=316 x=365.0 y=500.0 target=Optional(GameCatCore.FieldTarget.item(id: 12)) found=12 phase=fight
+TRACE tick=334 x=364.0 y=372.0 target=Optional(GameCatCore.FieldTarget.item(id: 13)) found=13 phase=fight
+TRACE tick=352 x=133.0 y=810.0 target=Optional(GameCatCore.FieldTarget.item(id: 14)) found=14 phase=fight
+TRACE tick=370 x=505.0 y=211.0 target=Optional(GameCatCore.FieldTarget.item(id: 15)) found=15 phase=upgrade
+OK: совпали все шаги и касания

@@ -91,19 +91,20 @@ extension SceneTests {
 
 extension SceneTests {
     func testListOnDifferentSeeds() throws {
-        let art = try XCTUnwrap(RoomArtwork.load(.kitchen))
+        var pools = [URL: Set<String>]()
         var previous: Set<String>?
-        var visited = Set<String>()
+
         for seed in 1...100 {
             let s = newRun(seed: UInt32(seed), difficulty: .normal, room: .kitchen)
             s.phase = .fight
+            let art = try XCTUnwrap(s.artwork)
             let goals = s.searchGoals
             let ids = Set(goals.map(\.key))
             XCTAssertEqual(ids.count, 15)
             XCTAssertEqual(Set(goals.map(\.name)).count, 15)
             XCTAssertNotEqual(previous, ids)
             previous = ids
-            visited.formUnion(ids)
+            pools[art.directory, default: []].formUnion(ids)
             for obj in art.items {
                 let item = tapItem(s,Double(obj.x),Double(obj.y))
                 XCTAssertEqual(item != nil, ids.contains(obj.key))
@@ -117,7 +118,10 @@ extension SceneTests {
             XCTAssertEqual(copy.searchGoals,s.searchGoals)
             XCTAssertEqual(copy.searchGoals.map(\.key),goals.map(\.key))
         }
-        XCTAssertEqual(visited.count,art.items.count)
+        for alternate in [false,true] {
+            let art = try XCTUnwrap(RoomArtwork.load(.kitchen, alternate: alternate))
+            XCTAssertEqual(pools[art.directory]?.count,art.items.count)
+        }
     }
 }
 
