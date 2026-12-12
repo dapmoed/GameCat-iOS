@@ -90,6 +90,39 @@ bash scripts/screenshots.sh "iPhone SE (3rd generation)"
 заканчивается, когда все враги появились и ушли с экрана (см. Д11 в
 `docs/decisions.md`).
 
+## Прогон на настоящем телефоне
+
+Приложение проверено и на физическом устройстве: iPhone 16 Pro, iOS 27.2.1,
+режим разработчика включён, телефон доверен.
+
+```bash
+xcodebuild -scheme GameCat -destination 'id=00008140-001C308C0AD8801C' \
+  -derivedDataPath .dd-device -allowProvisioningUpdates build
+xcrun devicectl device install app --device 00008140-001C308C0AD8801C \
+  .dd-device/Build/Products/Debug-iphoneos/GameCat.app
+xcrun devicectl device process launch --device 00008140-001C308C0AD8801C \
+  com.brikalov.gamecat -- -scenario fullGame -seed 1
+```
+
+Отчёт сценария читается с телефона:
+
+```bash
+xcrun devicectl device copy from --device 00008140-001C308C0AD8801C \
+  --domain-type appDataContainer --domain-identifier com.brikalov.gamecat \
+  --source Documents/scenario-results.txt --destination /tmp/device-report.txt
+```
+
+Результат на телефоне совпал с симулятором:
+
+```
+время партии: 10,6 с
+итог: волна 11, комнат 3, вещей 45, убито 2, очки 2870
+исход: won
+```
+
+Экран победы на устройстве показывает «Найдено 45/45 вещей», счёт 2870 и
+«Новый рекорд». Подробности подписи — Д16 в `docs/decisions.md`.
+
 ## Производительность
 
 Шаг ядра — 0,0013 мс при пороге 0,2 мс (`PerformanceTests` в

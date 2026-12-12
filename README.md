@@ -40,7 +40,7 @@ xcrun simctl boot 'iPhone 16 Pro' 2>/dev/null || true
 xcodebuild -scheme GameCat -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
   -derivedDataPath .dd build
 xcrun simctl install booted .dd/Build/Products/Debug-iphonesimulator/GameCat.app
-xcrun simctl launch booted com.gamecat.ios
+xcrun simctl launch booted com.brikalov.gamecat
 ```
 
 Снимок экрана:
@@ -48,6 +48,34 @@ xcrun simctl launch booted com.gamecat.ios
 ```bash
 xcrun simctl io booted screenshot /tmp/gamecat.png
 ```
+
+## Установка на телефон
+
+Идентификатор приложения — `com.brikalov.gamecat`, подпись — личная команда
+`9Y5GPJPHJZ` (Personal Team). Проект подписывается автоматически, профиль
+создаётся при первом запуске сборки для устройства.
+
+```bash
+# Собрать для телефона и поставить
+xcodebuild -scheme GameCat \
+  -destination 'id=<UDID-телефона>' \
+  -derivedDataPath .dd-device \
+  -allowProvisioningUpdates build
+xcrun devicectl device install app --device <UDID-телефона> \
+  .dd-device/Build/Products/Debug-iphoneos/GameCat.app
+xcrun devicectl device process launch --device <UDID-телефона> com.brikalov.gamecat
+
+# Узнать UDID телефона
+xcrun devicectl list devices
+```
+
+Телефон должен быть в режиме разработчика (Настройки → Основные → Режим
+разработчика) и доверенным для этого компьютера.
+
+**Срок профиля.** У личной команды профиль бесплатный и живёт 7 дней: сейчас
+он до 2026-12-19. После этого профиль нужно пересоздать — тот же `xcodebuild`
+с `-allowProvisioningUpdates` сделает это сам, и приложение надо поставить
+заново.
 
 ## Структура
 
