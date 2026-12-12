@@ -42,11 +42,11 @@ public func hasAbility(_ state: GameState, _ kind: AbilityKind) -> Bool {
 
 /// Можно ли применить способность сейчас: есть возраст и нет перезарядки.
 public func canUseAbility(_ state: GameState, _ kind: AbilityKind) -> Bool {
-    if !hasAbility(state, kind) { return false }
+    if state.phase != .fight || !hasAbility(state, kind) { return false }
     switch kind {
     case .yell: return state.cat.yellCooldown <= timerEps
     case .laser: return state.cat.laserCooldown <= timerEps
-    case .ball: return state.cat.ballCooldown <= timerEps
+    case .ball: return state.projectiles.isEmpty && state.cat.ballCooldown <= timerEps
     }
 }
 
@@ -84,17 +84,15 @@ public func useYell(_ state: GameState) -> Bool {
  попадание, не давая сытости, яда и опыта. Бросается только по цели,
  которая дальше 220 px и не дальше 420 px от центра комнаты.
  */
+public func canThrow(_ state: GameState, at enemy: EnemyState) -> Bool {
+    guard canUseAbility(state, .ball) else { return false }
+    let distance = jsHypot(enemy.x - SCREEN.catX, enemy.y - SCREEN.catY)
+    return distance > ABILITIES.ball.minRange && distance <= effectiveBallRange(state)
+}
+
 public func useBall(_ state: GameState, _ enemyId: Int) -> Bool {
-    if !hasAbility(state, .ball) { return false }
-    if !state.projectiles.isEmpty { return false }
-    if state.cat.ballCooldown > timerEps { return false }
-
-    guard let enemy = state.enemies.first(where: { $0.id == enemyId }) else { return false }
-
-    let fromCenter = distance(enemy.x, enemy.y, SCREEN.catX, SCREEN.catY)
-    if fromCenter <= ABILITIES.ball.minRange { return false }
-    if fromCenter > effectiveBallRange(state) { return false }
-
+    guard let enemy = state.enemies.first(where: { $0.id == enemyId }),
+          canThrow(state, at: enemy) else { return false }
     let dx = enemy.x - state.cat.x
     let dy = enemy.y - state.cat.y
     let length = jsHypot(dx, dy)
@@ -123,7 +121,7 @@ public func useLaser(_ state: GameState) -> Bool {
 
     guard let target = laserTarget(state) else { return false }
 
-    damageWithoutEating(state, target)
+    damageWithoutEating(state, target, .laser)
     state.cat.laserCooldown = effectiveLaserPeriod(state)
     state.cat.laserTarget = Vec(x: target.x, y: target.y)
     return true
@@ -163,7 +161,7 @@ private func updateProjectiles(_ state: GameState, _ dt: Double) {
             projectile.dirY = dy / lengthSafe
             let reach = ENEMIES.def(target.kind).radius + ballReach
             if length <= reach + travel {
-                damageWithoutEating(state, target)
+                damageWithoutEating(state, target, .ball)
                 continue
             }
         }
@@ -206,8 +204,9 @@ private func laserTarget(_ state: GameState) -> EnemyState? {
 }
 
 /// Одно попадание без съедения: клубок и лазер не дают сытости, яда и опыта.
-private func damageWithoutEating(_ state: GameState, _ enemy: EnemyState) {
+private func damageWithoutEating(_ state: GameState, _ enemy: EnemyState, _ method: HitMethod) {
     enemy.hp -= 1
+    state.register(enemy, method: method)
     if enemy.hp <= 0 { killEnemy(state, enemy) }
 }
 

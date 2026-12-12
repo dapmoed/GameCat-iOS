@@ -109,7 +109,7 @@ final class GameScene: SKScene {
         // Порядок слоёв задаём явно: `ignoresSiblingOrder` оставляет сортировку
         // по zPosition, и без неё экран может оказаться под картинкой комнаты.
         renderer.zPosition = 0
-        effectRenderer.zPosition = 5
+        effectRenderer.zPosition = 9
         hudLayer.zPosition = 10
         dim.zPosition = 15
         screenLayer.zPosition = 20

@@ -3,7 +3,7 @@
 /**
  Видимая под курсором цель: вещь или враг.
 
- Порядок выбора задан ядром: сначала враг, потом вещь.
+ Приоритет слоёв: нападающий, находка, видимый враг вне мебели.
  */
 public enum FieldTarget: Sendable, Equatable {
     /// Находка на мебели.
@@ -14,26 +14,16 @@ public enum FieldTarget: Sendable, Equatable {
 
 /// Что находится под точкой нажатия: враг или вещь.
 public func targetAt(_ state: GameState, _ x: Double, _ y: Double) -> FieldTarget? {
-    let item = tapItem(state, x, y)
-    let behindFurniture = item != nil && FURNITURE.rects(state.wave.room).contains { rect in
-        x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h
+    guard state.phase == .fight else { return nil }
+    func covers(_ enemy: EnemyState) -> Bool {
+        jsHypot(enemy.x - x, enemy.y - y) <= ENEMIES.def(enemy.kind).radius + 12
     }
-    for enemy in state.enemies {
-        if behindFurniture {
-            let catDx = enemy.x - state.cat.x
-            let catDy = enemy.y - state.cat.y
-            let catDistance = jsHypot(catDx, catDy)
-            if catDistance > SCREEN.biteRadius { continue }
-        }
-        let dx = enemy.x - x
-        let dy = enemy.y - y
-        let distance = jsHypot(dx, dy)
-        if distance <= ENEMIES.def(enemy.kind).radius + 12 {
-            return .enemy(id: enemy.id)
-        }
+    if let front = state.enemies.last(where: { inContact(state, $0) && covers($0) }) {
+        return .enemy(id: front.id)
     }
-    if let item {
-        return .item(id: item.id)
-    }
-    return nil
+    if let item = tapItem(state, x, y) { return .item(id: item.id) }
+    if FURNITURE.rects(state.wave.room).contains(where: {
+        x >= $0.x && x <= $0.x + $0.w && y >= $0.y && y <= $0.y + $0.h
+    }) { return nil }
+    return state.enemies.last(where: covers).map { .enemy(id: $0.id) }
 }

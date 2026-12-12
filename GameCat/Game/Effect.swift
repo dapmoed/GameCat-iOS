@@ -45,7 +45,7 @@ func addEffect(
     text: String? = nil
 ) {
     let until = now + effectDuration(kind)
-    let separatePickup = kind == .pickup || kind == .itemBuff
+    let separatePickup = kind == .pickup || kind == .itemBuff || kind == .bite
     if let index = effects.firstIndex(where: { $0.kind == kind }), !separatePickup {
         effects[index].until = max(effects[index].until, until)
         if let x { effects[index].x = x }

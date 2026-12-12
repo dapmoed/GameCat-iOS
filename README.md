@@ -120,6 +120,7 @@ cd ../GameCat
 /opt/homebrew/bin/node scripts/golden-export.mjs ../GameCat-iOS/Fixtures/golden/runs.json
 ```
 
+Для боевых изменений iOS отдельно проверяются [ожидаемые отличия от веб-версии](docs/audit-2026-12-12/contact.md).
 Формат файла описан в `docs/golden-format.md`. Если правила веб-версии
 изменились, эталон перегенерируется, а расхождения разбираются по
 `docs/decisions.md`.
@@ -144,7 +145,7 @@ cd ../GameCat
 ## Проверка на симуляторе
 
 - `swift test` — ядро, golden-тест, тесты правил, баланс старта с комнат,
-  сериализация состояния и полнота арт-пакета (258 тестов).
+  сериализация состояния и полнота арт-пакета (включая тесты хранилища).
 - Приложение на симуляторе: `xcodebuild ... build`, установка и запуск
   (см. «Сборка и запуск»).
 - Сценарии: приложение проверяет само себя — нажатия идут через тот же путь,
@@ -157,7 +158,7 @@ cd ../GameCat
   имя сценария, seed и версию начальных данных. Снимки ждут подтверждения кадра.
 
 ```bash
-bash scripts/scenarios.sh "iPhone 16 Pro"          # 8 сценариев, 9 запусков
+bash scripts/scenarios.sh "iPhone 16 Pro"          # 9 сценариев, 10 запусков
 bash scripts/scenarios.sh "iPhone SE (3rd generation)"
 bash scripts/scenarios.sh "iPhone 16 Pro" lockedRoom unlock  # только проверки доступа
 bash scripts/screenshots.sh "iPhone 16 Pro"        # меню, бой, улучшение, победа, поражение

@@ -18,12 +18,15 @@ public func step(_ state: GameState, _ dt: Double) {
     // Партия, которая кончилась, больше не живёт.
     guard state.phase == .intro || state.phase == .fight else { return }
 
+    state.stepHits?.removeAll(keepingCapacity: true)
+    state.damageSource = nil
     state.time += dt
     updateCat(state, dt)
     updateEnemies(state, dt)
     // Смерть фиксируется до взросления: лечение при смене возраста не оживляет кота.
     if checkOutcome(state) == .lost { return }
     updateLunge(state, dt)
+    if isDead(state) { _ = checkOutcome(state); return }
     updateAge(state)
     updateAbilities(state, dt)
     updateWaves(state, dt)

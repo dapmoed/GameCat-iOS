@@ -300,6 +300,8 @@ public final class GameStats: Codable {
 public final class GameState: Codable {
     /// Зерно генератора.
     public var seed: UInt32
+    var stepHits: [CombatHit]?
+    public internal(set) var damageSource: DeathCause?
     public internal(set) var routeStart: RoomId?
     public internal(set) var lowestDifficulty: DifficultyId?
     public internal(set) var mixedDifficulty: Bool?
@@ -394,4 +396,23 @@ public func gameRng(_ state: GameState) -> BoundRng {
  */
 public func createGameState(seed: UInt32, difficulty: DifficultyId = DEFAULT_DIFFICULTY.id) -> GameState {
     GameState(seed: seed, difficulty: difficulty)
+}
+
+public enum HitMethod: String, Codable { case bite, ball, laser }
+
+public struct CombatHit: Codable {
+    public let method: HitMethod
+    public let id: Int
+    public let x: Double
+    public let y: Double
+    public let remaining: Int
+}
+
+extension GameState {
+    public var hits: [CombatHit] { stepHits ?? [] }
+
+    func register(_ target: EnemyState, method: HitMethod) {
+        if stepHits == nil { stepHits = [] }
+        stepHits?.append(CombatHit(method: method, id: target.id, x: target.x, y: target.y, remaining: target.hp))
+    }
 }

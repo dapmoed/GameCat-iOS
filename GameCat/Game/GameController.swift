@@ -24,6 +24,9 @@ final class GameController {
     var record: Int { profile.records?[state.recordKey] ?? 0 }
     private(set) var rewards: [RoomReward] = []
     private(set) var saveFailed = false
+    private var pendingPoison: (id: Int, until: Double)?
+    private var lastHungerSignal: Double?
+    private(set) var hungerSignals = 0
     private var lastPurchase: TimeInterval?
     /// Побит ли рекорд в последней партии: экран итога пишет об этом.
     private(set) var isNewRecord: Bool = false
@@ -89,6 +92,9 @@ final class GameController {
                        permanentUpgrades: profile.coreUpgradeLevels)
         effects = []
         rewards = []
+        lastHungerSignal = nil
+        hungerSignals = 0
+        pendingPoison = nil
         screen = .none
         isNewRecord = false
         checkedDecor = []
@@ -106,16 +112,23 @@ final class GameController {
         guard screen == .none else { return }
         guard state.phase == .intro || state.phase == .fight else { return }
 
-        let before = takeSnapshot(state)
         let age = state.cat.age
         let room = state.wave.room
-
         let count = Int((dt / STEP).rounded(.down))
-        for _ in 0..<count { advance(state, STEP) }
-
-        for event in detectEvents(before, state) {
-            play(event)
-            showEvent(event, before, state)
+        for _ in 0..<count {
+            let before = takeSnapshot(state)
+            advance(state, STEP)
+            for hit in state.hits {
+                if hit.method == .bite { play(.bite) }
+                if hit.method != .laser {
+                    addEffect(&effects, .bite, state.time, x: hit.x, y: hit.y)
+                }
+            }
+            for event in detectEvents(before, state) {
+                play(event)
+                showEvent(event, state)
+            }
+            if state.phase != .intro && state.phase != .fight { break }
         }
 
         if state.cat.age != age {
@@ -179,14 +192,32 @@ final class GameController {
     private func tapEnemy(_ id: Int) {
         guard let enemy = state.enemies.first(where: { $0.id == id }) else { return }
         if useBall(state, enemy.id) {
+            pendingPoison = nil
             SoundPlayer.shared.play(.throwBall)
             return
         }
+        if state.cat.currentTarget == id || state.cat.targetQueue.contains(id) {
+            addEffect(&effects, .room, state.time, text: "Цель уже выбрана")
+            return
+        }
+        guard state.cat.targetQueue.count < CAT.queueSize else {
+            addEffect(&effects, .room, state.time, text: "Очередь заполнена")
+            return
+        }
+        if ENEMIES.def(enemy.kind).poison != nil,
+           pendingPoison?.id != id || (pendingPoison?.until ?? 0) < state.time {
+            pendingPoison = (id, state.time + 2)
+            addEffect(&effects, .room, state.time, text: "Яд! Нажми ещё раз, чтобы укусить")
+            return
+        }
+        pendingPoison = nil
+        effects.removeAll { $0.kind == .room }
         _ = requestTarget(state, enemy.id)
     }
 
     /// Нажатие на вещь: подбор и разбор награды.
     private func tapItem(_ id: Int) {
+        pendingPoison = nil
         guard let item = state.items.first(where: { $0.id == id }) else { return }
         let before = takeSnapshot(state)
         let hunger = state.cat.hunger
@@ -207,7 +238,7 @@ final class GameController {
             // Волна закончилась или партия выиграна: это тоже событие со звуком.
             if event == .waveEnd || event == .win {
                 play(event)
-                showEvent(event, before, state)
+                showEvent(event, state)
             }
         }
 
@@ -228,7 +259,7 @@ final class GameController {
 
     /// Крик кота: оглушает врагов рядом.
     func yell() {
-        guard useYell(state) else { return }
+        guard screen == .none, useYell(state) else { return }
         SoundPlayer.shared.play(.yell)
         addEffect(&effects, .yell, state.time, x: state.cat.x, y: state.cat.y)
     }
@@ -321,6 +352,7 @@ final class GameController {
     func chooseUpgrade(id: String) {
         guard state.phase == .upgrade else { return }
         guard chooseRoomUpgrade(state, id) else { return }
+        pendingPoison = nil
         effects = []
         updateScreen()
     }
@@ -433,43 +465,32 @@ final class GameController {
     /// Снимок состояния перед шагом.
     private struct Snapshot {
         var phase: Phase
-        var health: Double
         var poisonUntil: Double
-        var kills: Int
-        var itemsUsed: Int
         var buffs: Int
         var lungePhase: LungePhase
-        var ballCooldown: Double
         var laserCooldown: Double
-        var enemies: [Int: Vec]
     }
 
-    /// Снимок состояния партии.
     private func takeSnapshot(_ state: GameState) -> Snapshot {
-        var places: [Int: Vec] = [:]
-        for enemy in state.enemies {
-            places[enemy.id] = Vec(x: enemy.x, y: enemy.y)
-        }
-        return Snapshot(
-            phase: state.phase,
-            health: state.cat.health,
-            poisonUntil: state.cat.poisonUntil,
-            kills: state.stats.kills,
-            itemsUsed: state.stats.itemsUsed,
-            buffs: state.cat.buffs.count,
-            lungePhase: state.cat.lungePhase,
-            ballCooldown: state.cat.ballCooldown,
-            laserCooldown: state.cat.laserCooldown,
-            enemies: places
-        )
+        Snapshot(phase: state.phase, poisonUntil: state.cat.poisonUntil,
+                 buffs: state.cat.buffs.count, lungePhase: state.cat.lungePhase,
+                 laserCooldown: state.cat.laserCooldown)
     }
 
     /// Какие события произошли между снимком и текущим состоянием.
     private func detectEvents(_ before: Snapshot, _ state: GameState) -> [GameEvent] {
         var events: [GameEvent] = []
         if before.lungePhase == .idle && state.cat.lungePhase == .toTarget { events.append(.pounce) }
-        if state.stats.kills > before.kills { events.append(.bite) }
-        if state.cat.health < before.health { events.append(.hurt) }
+        if state.cat.hunger > 0 { lastHungerSignal = nil }
+        if state.damageSource == .hunger {
+            if state.time - (lastHungerSignal ?? -3) >= 3 {
+                lastHungerSignal = state.time
+                hungerSignals += 1
+                events.append(.hurt)
+            }
+        } else if state.damageSource != nil {
+            events.append(.hurt)
+        }
         if state.cat.buffs.count > before.buffs { events.append(.buff) }
         if state.cat.poisonUntil > state.time && before.poisonUntil <= state.time { events.append(.poison) }
         if state.cat.laserCooldown > before.laserCooldown { events.append(.laser) }
@@ -498,11 +519,8 @@ final class GameController {
     }
 
     /// Показывает эффект по событию партии.
-    private func showEvent(_ event: GameEvent, _ before: Snapshot, _ state: GameState) {
+    private func showEvent(_ event: GameEvent, _ state: GameState) {
         switch event {
-        case .bite:
-            let place = eatenPlace(before, state) ?? Vec(x: state.cat.x, y: state.cat.y)
-            addEffect(&effects, .bite, state.time, x: place.x, y: place.y)
         case .hurt:
             addEffect(&effects, .hurt, state.time, x: state.cat.x, y: state.cat.y)
         case .poison:
@@ -511,13 +529,9 @@ final class GameController {
             if let target = state.cat.laserTarget {
                 addEffect(&effects, .laser, state.time, x: target.x, y: target.y)
             }
-        case .pounce:
-            // У прыжка нет своего вида эффекта: всплеск в точке кота.
-            addEffect(&effects, .miss, state.time, x: state.cat.x, y: state.cat.y)
         case .buff:
             addEffect(&effects, .itemBuff, state.time, x: state.cat.x, y: state.cat.y, text: "Бафф")
         case .waveEnd:
-            addEffect(&effects, .room, state.time, text: waveRoomName(state.wave.number + 1))
             rewardRoom(state.wave.room)
         case .win:
             addEffect(&effects, .room, state.time, text: "Победа!")
@@ -527,14 +541,6 @@ final class GameController {
         default:
             break
         }
-    }
-
-    /// Где был враг, которого кот съел или убил.
-    private func eatenPlace(_ before: Snapshot, _ state: GameState) -> Vec? {
-        for (id, place) in before.enemies where !state.enemies.contains(where: { $0.id == id }) {
-            return place
-        }
-        return nil
     }
 
     // MARK: - Мелкие правила

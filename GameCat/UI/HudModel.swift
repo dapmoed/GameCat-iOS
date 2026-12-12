@@ -114,7 +114,7 @@ func hudModel(state: GameState) -> HudModel {
         waveKilled: state.wave.killed,
         waveTotal: state.wave.total,
         score: Int(liveScore(state).rounded()),
-        hint: state.roomFound == 0 ? "Найди 15 спрятанных вещей" : ""
+        hint: state.phase == .intro ? "Приготовься к поиску…" : (state.roomFound == 0 ? "Найди 15 спрятанных вещей" : "")
     )
 }
 

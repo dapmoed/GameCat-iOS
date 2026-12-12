@@ -35,6 +35,7 @@ public func isLunging(_ state: GameState) -> Bool {
 /// Наносит врагу одно попадание. Враг с последним попаданием исчезает.
 public func hitEnemy(_ state: GameState, _ enemy: EnemyState) {
     enemy.hp -= 1
+    state.register(enemy, method: .bite)
     if enemy.hp <= 0 {
         eatEnemy(state, enemy)
         killEnemy(state, enemy)
@@ -102,6 +103,7 @@ public func updateLunge(_ state: GameState, _ dt: Double) {
         let dy = SCREEN.catY - cat.y
         let length = jsHypot(dx, dy)
         if length <= 1 {
+            cat.currentTarget = nil
             cat.x = SCREEN.catX
             cat.y = SCREEN.catY
             cat.lungePhase = .idle

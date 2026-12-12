@@ -150,6 +150,5 @@ private func upgradeBonus(_ state: GameState, _ effect: (UpgradeEffect) -> Doubl
 private func rescale(_ value: Double, _ oldMax: Double, _ newMax: Double) -> Double {
     if oldMax <= 0 { return max(0, min(value, newMax)) }
     let scaled = (value / oldMax) * newMax
-    // Math.round в TS — это floor(x + 0.5).
-    return (max(0, min(newMax, scaled)) + 0.5).rounded(.down)
+    return max(0, min(newMax, scaled))
 }

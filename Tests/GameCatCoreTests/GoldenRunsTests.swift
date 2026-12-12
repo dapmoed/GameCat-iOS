@@ -60,6 +60,9 @@ final class GoldenRunsTests: XCTestCase {
         XCTAssertEqual(golden.version, 1)
         XCTAssertFalse(golden.runs.isEmpty, "Эталон пуст: перегенерируй runs.json")
 
+        let url = goldenURL.deletingLastPathComponent().appendingPathComponent("ios-contact-v1.json")
+        let approved = try JSONDecoder().decode([String: [String: [String]]].self, from: Data(contentsOf: url))
+        var differences: [String: [String: [String]]] = [:]
         var failures: [String] = []
 
         for expected in golden.runs {
@@ -77,12 +80,13 @@ final class GoldenRunsTests: XCTestCase {
                 difficulty: difficulty
             )
 
+            let key = "\(expected.seed)/\(expected.difficulty)/\(expected.strategy)"
             func compare(_ name: String, _ expectedValue: String, _ actualValue: String) {
-                if expectedValue != actualValue {
-                    failures.append(
-                        "seed=\(expected.seed) difficulty=\(expected.difficulty) strategy=\(expected.strategy): "
-                            + "\(name): эталон \(expectedValue), факт \(actualValue)"
-                    )
+                guard expectedValue != actualValue else { return }
+                let pair = [expectedValue, actualValue]
+                differences[key, default: [:]][name] = pair
+                if approved[key]?[name] != pair {
+                    failures.append("\(key) \(name): эталон \(expectedValue), факт \(actualValue)")
                 }
             }
 
@@ -111,10 +115,7 @@ final class GoldenRunsTests: XCTestCase {
                 compare("upgrades.\(id)", "\(level)", "\(actualUpgrades[id] ?? 0)")
             }
             for (id, level) in actualUpgrades where expectedUpgrades[id] == nil {
-                failures.append(
-                    "seed=\(expected.seed) difficulty=\(expected.difficulty) strategy=\(expected.strategy): "
-                        + "upgrades.\(id): эталон 0, факт \(level)"
-                )
+                compare("upgrades.\(id)", "0", "\(level)")
             }
 
             // Волны смены возраста.
@@ -125,6 +126,12 @@ final class GoldenRunsTests: XCTestCase {
             }
         }
 
+        // Если отличие исчезло, его тоже нужно разобрать и удалить из версии.
+        for (key, fields) in approved {
+            for field in fields.keys where differences[key]?[field] == nil {
+                failures.append("Исчезло отличие \(key) \(field)")
+            }
+        }
         if !failures.isEmpty {
             let head = failures.prefix(40).joined(separator: "\n")
             XCTFail("Эталон разошёлся в \(failures.count) полях:\n\(head)")

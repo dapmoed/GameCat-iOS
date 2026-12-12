@@ -239,13 +239,7 @@ final class FrameRenderer: SKNode {
 
         // Прицел броска: клубок летит во врага на расстоянии от 220 до 420 px
         // от центра комнаты. Пока клубок готов, такие враги обведены.
-        guard hasAbility(state, .ball), state.cat.ballCooldown <= 0 else { return }
-        let maxRange = effectiveBallRange(state)
-        for enemy in state.enemies {
-            let dx = enemy.x - SCREEN.catX
-            let dy = enemy.y - SCREEN.catY
-            let distance = (dx * dx + dy * dy).squareRoot()
-            guard distance >= ABILITIES.ball.minRange, distance <= maxRange else { continue }
+        for enemy in state.enemies where canThrow(state, at: enemy) {
             let mark = makeBallMark()
             mark.position = scenePoint(x: enemy.x, y: enemy.y)
             targetLayer.addChild(mark)
@@ -318,7 +312,7 @@ final class FrameRenderer: SKNode {
     /// Рисует врагов, кроме тех, кто сейчас кусает кота.
     private func drawEnemies(_ state: GameState, time: Double) {
         enemyPool.begin()
-        for enemy in state.enemies where !isAttacker(enemy, state) {
+        for enemy in state.enemies where !inContact(state, enemy) {
             let node = enemyPool.next()
             fill(node, with: enemy, state: state, time: time)
         }
@@ -329,18 +323,11 @@ final class FrameRenderer: SKNode {
     /// прячется за картинкой кота и его не видно.
     private func drawAttackers(_ state: GameState, time: Double) {
         attackerPool.begin()
-        for enemy in state.enemies where isAttacker(enemy, state) {
+        for enemy in state.enemies where inContact(state, enemy) {
             let node = attackerPool.next()
             fill(node, with: enemy, state: state, time: time)
         }
         attackerPool.finish()
-    }
-
-    /// Враг рядом с котом: он кусает.
-    private func isAttacker(_ enemy: EnemyState, _ state: GameState) -> Bool {
-        let dx = enemy.x - state.cat.x
-        let dy = enemy.y - state.cat.y
-        return (dx * dx + dy * dy).squareRoot() <= SCREEN.biteRadius
     }
 
     /// Спрайт врага: по виду и состоянию, с оглушением и звёздочками.
@@ -362,14 +349,30 @@ final class FrameRenderer: SKNode {
 
         // Оглушение: звёздочки над головой врага.
         node.removeAllChildren()
+        // Последняя цель в массиве видна поверх предыдущих, как в targetAt.
+        node.zPosition = CGFloat(state.enemies.firstIndex { $0.id == enemy.id } ?? 0) * 0.01
+        let queued = state.cat.targetQueue.firstIndex(of: enemy.id)
+        let active = state.cat.currentTarget == enemy.id && state.cat.lungePhase != .return
+        let dangerous = ENEMIES.def(enemy.kind).poison != nil
+        if active || queued != nil || dangerous {
+            let badge = SKNode()
+            badge.xScale = node.xScale
+            badge.position = CGPoint(x: 0, y: -ENEMIES.def(enemy.kind).radius - 10)
+            let disk = SKShapeNode(circleOfRadius: 13)
+            disk.fillColor = SKColor(hex: dangerous ? "#8f2632" : "#332419")
+            disk.strokeColor = .white
+            badge.addChild(disk)
+            let mark = active ? "◎" : queued.map { String($0 + 1) } ?? "!"
+            let label = makeLabel(mark, size: 18, color: .white, align: .center, fontName: "AvenirNext-Bold")
+            label.zPosition = 0.001
+            badge.addChild(label)
+            node.addChild(badge)
+        }
         if stunned, let stars = library.texture(ExtraAsset.stunStars.rawValue) {
             let star = SKSpriteNode(texture: stars)
             star.size = library.size(ExtraAsset.stunStars.rawValue)
             star.anchorPoint = CGPoint(x: 0.5, y: 0.5)
-            star.position = scenePoint(
-                x: enemy.x,
-                y: enemy.y - ENEMIES.def(enemy.kind).radius - 10
-            )
+            star.position = CGPoint(x: 0, y: ENEMIES.def(enemy.kind).radius + 10)
             node.addChild(star)
         }
     }

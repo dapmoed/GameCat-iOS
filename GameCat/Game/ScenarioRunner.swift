@@ -32,6 +32,7 @@ final class ScenarioRunner {
         case unlockKitchen
         case resumePantry
         case shotMenu
+        case combat
         /// Кнопка «Ещё раз» на экране итога.
         case restart
         /// Экран поражения.
@@ -53,6 +54,7 @@ final class ScenarioRunner {
         case snapshotPause
         case verifyPause
         case holdFrame
+        case prepareCombat
         /// Нажать в логической точке поля.
         case tap(x: Double, y: Double)
         /// Проверить состояние партии.
@@ -167,6 +169,18 @@ final class ScenarioRunner {
         index += 1
 
         switch action {
+        case .prepareCombat:
+            let state = controller.state
+            state.enemies = []
+            state.wave.nextSpawnIn = 60
+            state.cat.hunger = 0
+            let enemy = spawnEnemy(state, .poisonMouse, 270, 480)
+            enemy.stunUntil = state.time + 10
+            for x in [145.0, 390] {
+                let mouse = spawnEnemy(state, .mouse, x, 500)
+                mouse.dirX = x < 270 ? -1 : 1
+                mouse.stunUntil = state.time + 10
+            }
         case .snapshotPause:
             pausedState = snapshot(controller.state)
         case .verifyPause:
@@ -425,6 +439,26 @@ final class ScenarioRunner {
                 .finish,
             ]
 
+        case .combat:
+            return [
+                .tap(x: 270, y: 214),
+                .tap(x: 270, y: 826),
+                .waitUntil("бой", timeout: 10, { $0.state.phase == .fight }),
+                .prepareCombat,
+                .wait(2),
+                .check("один сигнал голода при выключенном звуке", {
+                    !$0.settings.sound && !SoundPlayer.shared.enabled && $0.hungerSignals == 1
+                }),
+                .tap(x: 270, y: 480),
+                .check("предупреждение без укуса", {
+                    $0.state.cat.targetQueue.isEmpty && $0.state.cat.currentTarget == nil
+                        && $0.effects.contains { $0.text?.contains("Яд!") == true }
+                }),
+                .tap(x: 270, y: 480),
+                .waitUntil("подтверждённый укус", timeout: 5, { $0.state.stats.poisonEaten == 1 }),
+                .check("активно отравление", { isPoisoned($0.state) }),
+                .holdFrame,
+            ]
         case .shotMenu:
             return [.wait(0.2), .check("меню", { $0.screen == .settings }), .holdFrame]
         case .shotBattle:

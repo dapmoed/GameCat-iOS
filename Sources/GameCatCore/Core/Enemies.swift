@@ -79,7 +79,7 @@ public func spawnEnemy(
 
 /// Враг у кота: в радиусе укуса.
 public func enemiesAtCat(_ state: GameState) -> [EnemyState] {
-    state.enemies.filter { distanceToCat($0) <= SCREEN.biteRadius }
+    state.enemies.filter { inContact(state, $0) }
 }
 
 /**
@@ -91,6 +91,7 @@ public func enemiesAtCat(_ state: GameState) -> [EnemyState] {
 public func killEnemy(_ state: GameState, _ enemy: EnemyState) {
     guard let index = state.enemies.firstIndex(where: { $0 === enemy }) else { return }
     state.enemies.remove(at: index)
+    state.cat.targetQueue.removeAll { $0 == enemy.id }
     state.wave.eaten += 1
     state.wave.killed += 1
     state.stats.kills += 1
@@ -115,6 +116,7 @@ public func updateEnemies(_ state: GameState, _ dt: Double) {
         if isOffScreen(enemy) {
             // Ушедший враг не считается съеденным, но волна должна закончиться:
             // её «съедено» считается по числу появившихся и ушедших.
+            state.cat.targetQueue.removeAll { $0 == enemy.id }
             state.wave.eaten += 1
             continue
         }
@@ -193,7 +195,7 @@ private func moveEnemy(_ enemy: EnemyState, _ dt: Double, _ multiplier: Double) 
 /// Враг у кота кусает или ворует сытость.
 private func actOnCat(_ state: GameState, _ enemy: EnemyState, _ dt: Double) {
     let def = ENEMIES.def(enemy.kind)
-    if distanceToCat(enemy) > SCREEN.biteRadius { return }
+    guard inContact(state, enemy) else { return }
 
     if let bite = def.bite {
         enemy.biteTimer -= dt
@@ -217,10 +219,8 @@ private func actOnCat(_ state: GameState, _ enemy: EnemyState, _ dt: Double) {
 }
 
 /// Расстояние от врага до кота.
-private func distanceToCat(_ enemy: EnemyState) -> Double {
-    let dx = enemy.x - SCREEN.catX
-    let dy = enemy.y - SCREEN.catY
-    return jsHypot(dx, dy)
+public func inContact(_ state: GameState, _ enemy: EnemyState) -> Bool {
+    jsHypot(enemy.x - state.cat.x, enemy.y - state.cat.y) <= SCREEN.biteRadius
 }
 
 /// Враг ушёл за край экрана.

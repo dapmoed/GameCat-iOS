@@ -29,7 +29,7 @@ public func eatEnemy(_ state: GameState, _ enemy: EnemyState) {
     if let poison = def.poison {
         state.stats.poisonEaten += 1
         state.stats.poisonEatenInWave += 1
-        damageCat(state, effectivePoisonDamage(state, poison.damage))
+        damageCat(state, effectivePoisonDamage(state, poison.damage), source: .poison)
         // Яд обновляет срок: отравление не накапливается.
         state.cat.poisonUntil = max(
             state.cat.poisonUntil,

@@ -29,6 +29,9 @@ final class HudLayer: SKNode {
     private let scorePlate: SKShapeNode
     private let scoreLabel: SKLabelNode
     private let counterLabel: SKLabelNode
+    private let statusLabel = makeLabel("", size: 17, color: .white, align: .center, fontName: "AvenirNext-Bold")
+    private let statusPlate = makePanel(rect: LogicalRect(x: 50, y: 170, w: 440, h: 30),
+                                        color: SKColor(hex: "#2a1f18"), radius: 8)
     private let hintPanel: SKShapeNode
     private let hintLabel: SKLabelNode
     private let pauseButton: GameButton
@@ -69,6 +72,9 @@ final class HudLayer: SKNode {
 
         super.init()
 
+        addChild(statusPlate)
+        addChild(statusLabel)
+        placeLabel(statusLabel, x: 270, y: 185)
         addChild(healthBar)
         addChild(hungerBar)
         addChild(xpBar)
@@ -168,6 +174,15 @@ final class HudLayer: SKNode {
         // Кнопка крика появляется, когда кот уже может кричать.
         yellButton.isHidden = model.yellLocked
         yellButton.setEnabled(model.yellReady)
+        let cooldown = Int(ceil(state.cat.yellCooldown))
+        yellButton.setTitle(cooldown > 0 ? "Мяу через \(cooldown) с" : "Мяу!")
+        var statuses = state.cat.buffs.filter { $0.until > state.time }.map { buff in
+            let name = buff.kind == .haste ? "Разгон" : buff.kind == .full ? "Еда" : "Опыт"
+            return "\(name) \(Int(ceil(buff.until - state.time)))"
+        }
+        if isPoisoned(state) { statuses.insert("Яд \(Int(ceil(state.cat.poisonUntil - state.time)))", at: 0) }
+        statusLabel.text = statuses.joined(separator: " · ")
+        statusPlate.isHidden = statuses.isEmpty
 
         // Панель клубка — только когда бросок открыт.
         ballPanel.isHidden = model.ballLocked
@@ -189,11 +204,14 @@ final class HudLayer: SKNode {
 
     /// Подписи панели клубка.
     private func setBallTexts(ready: Bool, cooldown: Double) {
-        if ready {
+        if !ready && cooldown <= 0 {
+            ballTitle.text = "Клубок"
+            ballCaption.text = "ожидание"
+        } else if ready {
             ballTitle.text = "Клубок готов"
             ballCaption.text = "нажми на далёкого врага"
         } else {
-            ballTitle.text = "Клубок: \(Int((cooldown + 0.5).rounded(.down))) с"
+            ballTitle.text = "Клубок: \(Int(ceil(cooldown))) с"
             ballCaption.text = "перезарядка"
         }
         placeLabel(ballTitle, x: HUD.ball.x + HUD.ball.w / 2, y: HUD.ball.y + 13)

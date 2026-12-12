@@ -83,7 +83,7 @@ final class EffectRenderer: SKNode {
                 position: scenePoint(x: state.cat.x, y: state.cat.y)
             )
         case .yell:
-            return makeYell(state: state, alpha: remaining / EFFECTS.yell)
+            return makeYell(effect, state: state, alpha: remaining / EFFECTS.yell)
         case .laser:
             return makeLaser(effect, state: state, alpha: remaining / EFFECTS.laser)
         case .poison:
@@ -119,14 +119,14 @@ final class EffectRenderer: SKNode {
     }
 
     /// Крик: два концентрических кольца вокруг кота.
-    private func makeYell(state: GameState, alpha: Double) -> SKNode {
+    private func makeYell(_ effect: Effect, state: GameState, alpha: Double) -> SKNode {
         let group = SKNode()
-        for radius in [CGFloat(60), CGFloat(39)] {
+        for radius in [CGFloat(effectiveYellRadius(state)), CGFloat(39)] {
             let ring = SKShapeNode(circleOfRadius: radius)
             ring.strokeColor = frameColor(PALETTE.effects.buff)
             ring.lineWidth = 2
             ring.fillColor = .clear
-            ring.position = scenePoint(x: state.cat.x, y: state.cat.y)
+            ring.position = scenePoint(x: effect.x, y: effect.y)
             group.addChild(ring)
         }
         group.alpha = CGFloat(min(1, alpha))
@@ -188,7 +188,7 @@ final class EffectRenderer: SKNode {
         )
         veil.fillColor = frameColor(PALETTE.effects.poison, alpha: 40.0 / 255.0)
         veil.strokeColor = .clear
-        veil.position = scenePoint(x: SCREEN.width / 2, y: SCREEN.height / 2)
+        veil.position = .zero
         return veil
     }
 
