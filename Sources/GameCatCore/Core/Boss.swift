@@ -1,9 +1,6 @@
 /**
- Крыса-босс и исход партии. Раздел дизайна 6.5, 6.8.
-
- Крыса появляется в пятнадцатой волне, когда появилось 60 % её врагов, и не
- входит в формулу числа врагов. Победа — когда волна зачищена, включая
- крысу; поражение — когда здоровье кота упало до нуля.
+ Крыса появляется на чердаке после десятой находки.
+ Пятнадцатая находка даёт победу, даже если крыса ещё жива.
  */
 import Foundation
 
@@ -24,10 +21,7 @@ public func bossState(_ state: GameState) -> EnemyState? {
     state.enemies.first { $0.kind == WAVES.boss.kind }
 }
 
-/**
- Пора ли выпускать крысу: волна нужна нужная и её враги уже появились
- на нужную долю.
- */
+/// Крыса появляется не более одного раза за комнату.
 public func shouldSpawnBoss(_ state: GameState) -> Bool {
     if state.wave.room != .attic { return false }
     if state.wave.bossSpawned { return false }
@@ -50,10 +44,7 @@ public func spawnBoss(_ state: GameState) -> EnemyState {
     return boss
 }
 
-/**
- Исход партии: поражение при нулевом здоровье, победа — когда зачищена
- пятнадцатая волна вместе с крысой.
- */
+/// Фиксирует гибель кота или возвращает исход, установленный при подборе вещи.
 public func checkOutcome(_ state: GameState) -> Outcome {
     if isDead(state) {
         state.phase = .lost

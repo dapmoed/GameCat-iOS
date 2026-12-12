@@ -185,6 +185,7 @@ final class GameScene: SKScene {
     // MARK: - Цикл
 
     override func update(_ currentTime: TimeInterval) {
+        if scenario?.holdingFrame == true { return }
         let delta = lastTime == 0 ? 0 : min(0.25, currentTime - lastTime)
         lastTime = currentTime
 

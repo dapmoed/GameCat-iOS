@@ -154,7 +154,7 @@ final class SettingsOverlay: ScreenOverlayBase {
                 fontSize: 14,
                 enabled: opened
             ) { controller in
-                controller.startRoom = room
+                controller.selectStartRoom(room)
             }
         }
         addText(
@@ -255,7 +255,7 @@ final class SettingsOverlay: ScreenOverlayBase {
         let button = GameButton(rect: rect, title: title, fontSize: fontSize)
         button.setEnabled(enabled)
         addChild(button)
-        items.append((rect, action))
+        if enabled { items.append((rect, action)) }
         return button
     }
 

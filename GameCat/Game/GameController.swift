@@ -26,7 +26,7 @@ final class GameController {
     private(set) var isNewRecord: Bool = false
 
     /// Комната, с которой игрок начинает партию.
-    var startRoom: RoomId = .kitchen
+    private(set) var startRoom: RoomId = .kitchen
 
     /// Шаг симуляции, с.
     static let step: Double = 1.0 / 60.0
@@ -81,7 +81,7 @@ final class GameController {
        - room: комната, с которой начинаем.
        - seed: зерно партии.
      */
-    func start(difficulty: DifficultyId, room: RoomId, seed: UInt32) {
+    private func start(difficulty: DifficultyId, room: RoomId, seed: UInt32) {
         state = createGameState(seed: seed, difficulty: difficulty)
         effects = []
         screen = .none
@@ -331,8 +331,14 @@ final class GameController {
         updateScreen()
     }
 
+    func selectStartRoom(_ room: RoomId) {
+        guard profile.isOpened(room) else { return }
+        startRoom = room
+    }
+
     /// Начинает новую партию с текущими настройками.
     func startNewGame() {
+        if !profile.isOpened(startRoom) { startRoom = .kitchen }
         let seed = GameController.seedByLaunch ?? UInt32.random(in: 1...UInt32.max)
         start(difficulty: settings.difficulty, room: startRoom, seed: seed)
     }

@@ -29,6 +29,9 @@ final class ScenarioRunner {
         case profile
         /// Закрытая комната не выбирается.
         case lockedRoom
+        case unlockKitchen
+        case resumePantry
+        case shotMenu
         /// Кнопка «Ещё раз» на экране итога.
         case restart
         /// Экран поражения.
@@ -47,6 +50,9 @@ final class ScenarioRunner {
     private enum Action {
         /// Подождать указанное время, с.
         case wait(Double)
+        case snapshotPause
+        case verifyPause
+        case holdFrame
         /// Нажать в логической точке поля.
         case tap(x: Double, y: Double)
         /// Проверить состояние партии.
@@ -73,6 +79,7 @@ final class ScenarioRunner {
 
     /// Сценарий по флагам запуска или окружению.
     static func scenarioByLaunch() -> Scenario? {
+        guard Bundle.main.bundleIdentifier == "com.brikalov.gamecat.scenarios" else { return nil }
         let arguments = ProcessInfo.processInfo.arguments
         if let index = arguments.firstIndex(of: "-scenario"),
            index + 1 < arguments.count,
@@ -84,6 +91,23 @@ final class ScenarioRunner {
             return scenario
         }
         return nil
+    }
+
+    /// Только отдельная установка QA. Два запуска unlock составляют один тест.
+    static func prepareFixture() {
+        guard let scenario = scenarioByLaunch(), scenario != .resumePantry else { return }
+        Store.saveSettings(.default)
+        Store.clearRecord()
+        Store.saveProfile(.empty)
+    }
+
+    private(set) var holdingFrame = false
+    private var pausedState: Data?
+
+    private func snapshot(_ state: GameState) -> Data? {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        return try? encoder.encode(state)
     }
 
     /// Сценарий, который выполняется.
@@ -144,6 +168,15 @@ final class ScenarioRunner {
         index += 1
 
         switch action {
+        case .snapshotPause:
+            pausedState = snapshot(controller.state)
+        case .verifyPause:
+            let frozen = pausedState != nil && pausedState == snapshot(controller.state)
+            report.append(frozen ? "OK: состояние заморожено" : "FAIL: игра изменилась на паузе")
+        case .holdFrame:
+            holdingFrame = true
+            scene.setAutopilot(false)
+            finish(controller: controller, message: "сценарий закончился")
         case let .wait(seconds):
             waitLeft = seconds
         case let .tap(x, y):
@@ -183,9 +216,11 @@ final class ScenarioRunner {
         guard !finished else { return }
         finished = true
 
+        let token = ProcessInfo.processInfo.environment["GAMECAT_RUN_ID"] ?? "manual"
+        let header = "\(token) \(scenario.rawValue) seed=\(controller.state.seed) fixture=1"
         let failures = report.filter { $0.hasPrefix("FAIL") }
         let status = failures.isEmpty ? "OK" : "FAIL"
-        let lines = ["сценарий \(scenario.rawValue): \(status) (\(message))"] + report
+        let lines = [header, "сценарий \(scenario.rawValue): \(status) (\(message))"] + report
         let text = lines.joined(separator: "\n") + "\n"
 
         print("GAMECAT-SCENARIO \(text)")
@@ -238,8 +273,13 @@ final class ScenarioRunner {
                         + "очки \(Int(scoreBreakdown($0.state).total))"
                 }),
                 .note("исход", { $0.state.phase.rawValue }),
-                .check("экран итога показан", { $0.screen == .won || $0.screen == .lost }),
-                .check("вещи собираются", { $0.state.stats.itemsUsed > 0 }),
+                .check("победа", { $0.screen == .won && $0.state.phase == .won }),
+                .check("45 находок", { $0.state.stats.itemsUsed == 45 }),
+                .check("по 15 в каждой комнате", {
+                    $0.state.itemsByRoom == [.kitchen: 15, .pantry: 15, .attic: 15]
+                }),
+                .check("начислено ровно 6 медалей", { $0.profile.medals == 6 }),
+                .check("открыты все комнаты", { RoomId.allCases.allSatisfy($0.profile.isOpened) }),
                 .check("очки считаются", { scoreBreakdown($0.state).total > 0 }),
                 .check("комнаты пройдены", { $0.state.stats.wavesCleared == 3 }),
                 .autopilot(false),
@@ -251,7 +291,11 @@ final class ScenarioRunner {
                 .tap(x: 270, y: 826),
                 .wait(0.5),
                 .check("партия началась", { $0.state.phase != .menu }),
+                .waitUntil("бой с врагом", timeout: 15, { !$0.state.enemies.isEmpty }),
                 .tap(x: 497, y: 29),
+                .snapshotPause,
+                .wait(3),
+                .verifyPause,
                 .wait(0.5),
                 .check("пауза открыла меню", { $0.screen == .settings }),
                 .check("партия на паузе", { $0.state.phase == .intro || $0.state.phase == .fight }),
@@ -286,6 +330,19 @@ final class ScenarioRunner {
 
         case .lockedRoom:
             return [
+                .check("пустой профиль", { $0.profile == .empty }),
+                .tap(x: 270, y: 299),
+                .check("кладовая не выбрана", { $0.startRoom == .kitchen }),
+                .tap(x: 425, y: 299),
+                .check("чердак не выбран", { $0.startRoom == .kitchen }),
+                .tap(x: 440, y: 439),
+                .tap(x: 440, y: 501),
+                .tap(x: 440, y: 563),
+                .tap(x: 440, y: 625),
+                .tap(x: 440, y: 687),
+                .check("покупки без медалей недоступны", { $0.profile == .empty }),
+                .tap(x: 270, y: 826),
+                .check("запущена кухня", { $0.state.phase == .intro && $0.state.wave.room == .kitchen }),
                 .check("кухня открыта", { $0.profile.isOpened(.kitchen) }),
                 .check("стартовая комната открыта", { $0.profile.isOpened($0.startRoom) }),
                 .check("уровни улучшений не выше максимума", {
@@ -297,6 +354,36 @@ final class ScenarioRunner {
                 .finish,
             ]
 
+        case .unlockKitchen:
+            return [
+                .tap(x: 270, y: 826),
+                .autoChooseUpgrades(false),
+                .autopilot(true),
+                .waitUntil("кухня пройдена", timeout: 60, { $0.screen == .upgrade }),
+                .autopilot(false),
+                .check("открыта только кладовая после кухни", {
+                    $0.state.roomFound == 15 && $0.profile.isOpened(.pantry)
+                        && !$0.profile.isOpened(.attic) && $0.profile.medals == 2
+                }),
+                .finish,
+            ]
+        case .resumePantry:
+            return [
+                .check("прогресс пережил перезапуск", {
+                    $0.profile.medals == 2 && $0.profile.isOpened(.pantry) && !$0.profile.isOpened(.attic)
+                }),
+                .tap(x: 270, y: 299),
+                .tap(x: 425, y: 299),
+                .check("закрытый чердак не меняет выбор", { $0.startRoom == .pantry }),
+                .tap(x: 270, y: 826),
+                .check("запущена кладовая", { $0.state.wave.room == .pantry && $0.state.phase == .intro }),
+                .autoChooseUpgrades(false),
+                .autopilot(true),
+                .waitUntil("кладовая пройдена", timeout: 60, { $0.screen == .upgrade }),
+                .autopilot(false),
+                .check("теперь открыт чердак", { $0.profile.isOpened(.attic) && $0.profile.medals == 4 }),
+                .finish,
+            ]
         case .restart:
             return [
                 .tap(x: 270, y: 826),
@@ -333,45 +420,26 @@ final class ScenarioRunner {
                 .finish,
             ]
 
+        case .shotMenu:
+            return [.wait(0.2), .check("меню", { $0.screen == .settings }), .holdFrame]
         case .shotBattle:
             return [
                 .tap(x: 270, y: 826),
-                .wait(0.5),
                 .autopilot(true),
-                .wait(3),
-                .wait(120),
-                .finish,
+                .waitUntil("сбор начался", timeout: 30, { $0.state.roomFound >= 4 }),
+                .autopilot(false),
+                .check("бой", { $0.state.phase == .fight && $0.screen == .none }),
+                .holdFrame,
             ]
-
-        case .shotUpgrade:
+        case .shotUpgrade, .shotVictory, .shotDefeat:
+            let target: ScreenId = scenario == .shotUpgrade ? .upgrade : (scenario == .shotVictory ? .won : .lost)
             return [
                 .tap(x: 270, y: 826),
-                .wait(0.5),
-                .autoChooseUpgrades(false),
-                .autopilot(true),
-                .waitUntil("комната пройдена", timeout: 200, { $0.state.phase == .upgrade }),
-                .wait(120),
-                .finish,
-            ]
-
-        case .shotVictory:
-            return [
-                .tap(x: 270, y: 826),
-                .wait(0.5),
-                .autopilot(true),
-                .waitUntil("победа", timeout: 200, { $0.state.phase == .won }),
-                .wait(120),
-                .finish,
-            ]
-
-        case .shotDefeat:
-            return [
-                .tap(x: 270, y: 826),
-                .wait(0.5),
-                .exhaustCat,
-                .waitUntil("поражение", timeout: 30, { $0.state.phase == .lost }),
-                .wait(120),
-                .finish,
+                .autoChooseUpgrades(target == .won),
+                target == .lost ? .exhaustCat : .autopilot(true),
+                .waitUntil("экран показан", timeout: 200, { $0.screen == target }),
+                .autopilot(false),
+                .holdFrame,
             ]
         }
     }

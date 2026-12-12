@@ -21,6 +21,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         root.view = view
         window.rootViewController = root
 
+        ScenarioRunner.prepareFixture()
         let gameScene = GameScene(size: GameScene.logicalSize)
         gameScene.scaleMode = .resizeFill
         view.presentScene(gameScene)

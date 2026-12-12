@@ -1,10 +1,7 @@
 /**
- Волны: расписание, конец волны, смена комнаты. Раздел дизайна 6.5, 6.8.
-
- Всего 15 волн: кухня (1–5), кладовая (6–10), чердак (11–15). Число врагов
- в волне — 6 + 3n, интервал появления падает с 2,4 с до 0,8 с, скорость
- растёт на 5 % за волну. Волна закончена, когда все её враги появились и
- съедены, убиты или убежали.
+ Комнаты используют номера волн 1, 6 и 11 для настройки противников.
+ Состав повторяется до сбора 15 вещей. После выбора улучшения начинается
+ следующая комната. Зачистка врагов для перехода не требуется.
  */
 import Foundation
 
@@ -115,7 +112,7 @@ public func startNextWave(_ state: GameState) {
     startWave(state, state.wave.room == .kitchen ? 6 : 11)
 }
 
-/// Волна закончена: все враги появились и съедены, убиты или убежали.
+/// Проверка зачистки исходного состава. Переход комнаты определяет applyItem.
 public func waveFinished(_ state: GameState) -> Bool {
     if state.wave.spawned < state.wave.total { return false }
     if state.wave.eaten < state.wave.total { return false }
@@ -123,7 +120,7 @@ public func waveFinished(_ state: GameState) -> Bool {
     return !bossAlive(state)
 }
 
-/// Обновляет волну: объявление, появление врагов, конец волны.
+/// Обновляет вступление и появление врагов.
 public func updateWaves(_ state: GameState, _ dt: Double) {
     if state.phase == .intro {
         state.wave.introTimer -= dt
