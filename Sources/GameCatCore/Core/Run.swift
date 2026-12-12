@@ -161,10 +161,23 @@ public func runGame(
     seed: UInt32,
     maxSeconds: Double,
     strategy: BotStrategy = .careful,
-    difficulty: DifficultyId = DEFAULT_DIFFICULTY.id
+    difficulty: DifficultyId = DEFAULT_DIFFICULTY.id,
+    room: RoomId? = nil,
+    permanentUpgrades: [String: Int] = [:]
 ) -> RunResult {
     let state = createGameState(seed: seed, difficulty: difficulty)
-    startWave(state, 1)
+
+    // Постоянные улучшения профиля пишутся в партию теми же полями, что и
+    // партийные: они занимают место в лимите уровней.
+    for (id, level) in permanentUpgrades where level > 0 {
+        state.upgrades[id] = level
+    }
+
+    if let room {
+        startRoomWithAge(state, room)
+    } else {
+        startWave(state, 1)
+    }
 
     let rng = gameRng(state)
     let maxSteps = Int((maxSeconds / STEP).rounded(.down))

@@ -33,6 +33,37 @@ public func startRoom(_ state: GameState, _ room: RoomId) {
     startWave(state, roomFirstWave(room))
 }
 
+/// Возраст кота при старте с комнаты.
+public func startAge(for room: RoomId) -> CatAge {
+    switch room {
+    case .kitchen: return .kitten
+    case .pantry: return .teen
+    case .attic: return .adult
+    }
+}
+
+/// Опыт кота при старте с комнаты: равен порогу его возраста.
+public func startExperience(for room: RoomId) -> Double {
+    switch startAge(for: room) {
+    case .kitten: return 0
+    case .teen: return CAT.xpThresholds.teen
+    case .adult: return CAT.xpThresholds.adult
+    case .senior: return CAT.xpThresholds.senior
+    }
+}
+
+/**
+ Начинает комнату с нужным возрастом кота.
+
+ Старт с открытой комнаты — это новое в iOS-версии: кот получает возраст по
+ комнате, опыт равен порогу этого возраста, улучшений на старте нет.
+ */
+public func startRoomWithAge(_ state: GameState, _ room: RoomId) {
+    state.cat.age = startAge(for: room)
+    state.cat.xp = startExperience(for: room)
+    startWave(state, roomFirstWave(room))
+}
+
 /// Поднимает вещь по её номеру.
 public func collectRoomItem(_ state: GameState, _ id: Int) -> ItemPickup? {
     applyItem(state, id)
