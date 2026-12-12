@@ -1,0 +1,134 @@
+# GameCat для iOS
+
+Игра про кота, который ищет спрятанные вещи и отбивается от врагов: iOS-версия
+на Swift 6 и SpriteKit. Правила игры — в пакете `GameCatCore`, экранный слой —
+в приложении `GameCat`.
+
+Подробный план разработки: `docs/2026-12-11-gamecat-ios-plan.md`.
+
+## Что нужно
+
+- Xcode 27.2 с SDK iOS 27 (симулятор iPhone 16 Pro и iPhone SE).
+- Swift 6 (входит в Xcode) — ядро собирается и проверяется без Xcode.
+- `xcodegen` — проект приложения генерируется из `project.yml`.
+
+Активный каталог Xcode должен быть настроен на полную установку:
+
+```bash
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+```
+
+Пока это не сделано, в командах сборки указывайте
+`DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
+
+## Сборка и запуск
+
+```bash
+# Проект приложения
+xcodegen generate
+xcodebuild -scheme GameCat -destination 'platform=iOS Simulator,name=iPhone 16 Pro' build
+
+# Ядро и тесты (без Xcode)
+swift build
+swift test
+```
+
+Запуск на симуляторе:
+
+```bash
+xcrun simctl boot 'iPhone 16 Pro' 2>/dev/null || true
+xcodebuild -scheme GameCat -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
+  -derivedDataPath .dd build
+xcrun simctl install booted .dd/Build/Products/Debug-iphonesimulator/GameCat.app
+xcrun simctl launch booted com.gamecat.ios
+```
+
+Снимок экрана:
+
+```bash
+xcrun simctl io booted screenshot /tmp/gamecat.png
+```
+
+## Структура
+
+```
+GameCat-iOS/
+  Package.swift              пакет GameCatCore и его тесты
+  project.yml                описание проекта приложения для xcodegen
+  Sources/GameCatCore/
+    Config/                  порт src/config: таблицы чисел
+    Core/                    порт src/core: правила игры
+  Tests/GameCatCoreTests/    golden-тест, тесты правил, баланс
+  Fixtures/golden/runs.json  эталонные итоги партий из веб-ядра
+  GameCat/
+    App/                     точка входа
+    Game/                    контроллер партии, события, эффекты, автопилот
+    Scene/                   сцена SpriteKit, загрузчик картинок
+    UI/                      шкалы, экраны, общие примитивы
+    Render/                  отрисовка кадра
+    Storage/                 настройки, рекорд, профиль
+    Audio/                   проигрыватель звуков
+    Resources/               арт-пакет и звуки
+  docs/                      план, контракт порта, формат эталона, журнал решений,
+                             архитектура приложения, отчёт о проверке на симуляторе
+```
+
+## Ядро и экранный слой
+
+`GameCatCore` не импортирует UIKit и SpriteKit: в нём только правила. Поэтому
+его можно проверять на macOS командой `swift test` и сравнивать с веб-версией.
+
+Экранный слой — SpriteKit. Поле игры — 540 × 960 логических точек, арт
+нарисован на сетке 270 × 480 и растягивается вдвое, фильтр — ближайший сосед.
+
+## Эталон и его обновление
+
+Эталонные итоги партий лежат в `Fixtures/golden/runs.json`. Их снимает скрипт
+веб-репозитория:
+
+```bash
+cd ../GameCat
+/opt/homebrew/bin/node scripts/golden-export.mjs ../GameCat-iOS/Fixtures/golden/runs.json
+```
+
+Формат файла описан в `docs/golden-format.md`. Если правила веб-версии
+изменились, эталон перегенерируется, а расхождения разбираются по
+`docs/decisions.md`.
+
+## Ресурсы и их обновление
+
+Картинки лежат в `GameCat/Resources/art` (арт-пакет `art/redesign` из
+веб-репозитория), звуки — в `GameCat/Resources/sounds` (WAV, 16 бит, 44,1 кГц).
+
+Звуки печатаются из кода веб-версии:
+
+```bash
+cd ../GameCat
+/opt/homebrew/bin/node scripts/sound-export.mjs ../GameCat-iOS/GameCat/Resources/sounds
+```
+
+Картинки обновляются копированием `art/redesign/sprites`, `art/redesign/rooms`
+и `art/redesign/manifest.json` в `GameCat/Resources/art`. Манифест читается
+приложением при запуске (`AssetLibrary`), поэтому новый спрайт подхватывается
+без правок кода.
+
+## Проверка на симуляторе
+
+- `swift test` — ядро, golden-тест, тесты правил, баланс старта с комнат.
+- Приложение на симуляторе: `xcodebuild ... build`, установка и запуск
+  (см. «Сборка и запуск»).
+- Сценарии: приложение проверяет само себя — нажатия идут через тот же путь,
+  что и касание игрока, отчёт пишется в контейнер приложения.
+
+```bash
+bash scripts/scenarios.sh "iPhone 16 Pro"          # 7 сценариев
+bash scripts/scenarios.sh "iPhone SE (3rd generation)"
+bash scripts/screenshots.sh "iPhone 16 Pro"        # меню, бой, улучшение, победа, поражение
+```
+
+- Автопилот: приложение умеет играть само — тем же ботом, что и веб-версия.
+  Он включается аргументом запуска `-autopilot` и нужен для UI-тестов.
+- Зерно партии задаётся флагом `-seed N`: проверка повторяется.
+
+Результаты проверок и сверка с веб-версией — в
+`docs/simulator-checks.md`.
