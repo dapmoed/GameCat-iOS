@@ -13,6 +13,8 @@ let package = Package(
             path: "Sources/GameCatCore",
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
+        .target(name: "GameCatStorage", dependencies: ["GameCatCore"], path: "GameCat/Storage"),
+        .testTarget(name: "StorageTests", dependencies: ["GameCatStorage", "GameCatCore"]),
         .testTarget(
             name: "GameCatCoreTests",
             dependencies: ["GameCatCore"],

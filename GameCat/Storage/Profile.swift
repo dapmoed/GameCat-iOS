@@ -16,11 +16,14 @@ struct Profile: Codable, Equatable {
     /// Уровни постоянных улучшений по идентификатору улучшения ядра.
     var permanentUpgrades: [String: Int]
 
+    var legacyRecord: Int?
+    var records: [String: Int]?
+
     /// Постоянные улучшения, доступные котёнку: пять штук.
-    static let permanentUpgradeIDs = ["health", "stomach", "paws", "hide", "sense"]
+    static let permanentUpgradeIDs = PermanentUpgrades.ids
 
     /// Максимальный уровень постоянного улучшения.
-    static let maxPermanentLevel = 3
+    static func limit(_ id: String) -> Int { PermanentUpgrades.limit(id) }
 
     /// Цена уровня: первый — 2 медали, второй — 4, третий — 6.
     static func price(forLevel level: Int) -> Int {
@@ -47,7 +50,7 @@ struct Profile: Codable, Equatable {
     /// Можно ли купить следующий уровень улучшения.
     func canBuy(_ id: String) -> Bool {
         let level = level(of: id)
-        guard level < Profile.maxPermanentLevel else { return false }
+        guard level < Profile.limit(id) else { return false }
         return medals >= Profile.price(forLevel: level)
     }
 
@@ -68,7 +71,7 @@ struct Profile: Codable, Equatable {
 
     /// Начисляет медали за пройденную комнату.
     mutating func addMedals(_ count: Int) {
-        medals += max(0, count)
+        medals += min(Int.max - medals, max(0, count))
     }
 
     /// Уровни постоянных улучшений в виде словаря ядра: они пишутся прямо в партию.
@@ -79,5 +82,16 @@ struct Profile: Codable, Equatable {
             if level > 0 { levels[id] = level }
         }
         return levels
+    }
+}
+
+struct RoomReward: Codable, Equatable {
+    let room: RoomId
+    let medals: Int
+    let unlocked: RoomId?
+
+    var caption: String {
+        let extra = unlocked.map { " · Доступна комната «" + ROOM_NAMES.name($0) + "»" } ?? ""
+        return "Медали +\(medals)" + extra
     }
 }

@@ -30,16 +30,12 @@ public typealias ItemPickup = FindDef
 
 /// Начинает комнату: это первая волна комнаты.
 public func startRoom(_ state: GameState, _ room: RoomId) {
-    startWave(state, roomFirstWave(room))
+    startWave(state, Campaign.rule(room).wave)
 }
 
 /// Возраст кота при старте с комнаты.
 public func startAge(for room: RoomId) -> CatAge {
-    switch room {
-    case .kitchen: return .kitten
-    case .pantry: return .teen
-    case .attic: return .adult
-    }
+    Campaign.rule(room).age
 }
 
 /// Опыт кота при старте с комнаты: равен порогу его возраста.
@@ -61,7 +57,7 @@ public func startExperience(for room: RoomId) -> Double {
 public func startRoomWithAge(_ state: GameState, _ room: RoomId) {
     state.cat.age = startAge(for: room)
     state.cat.xp = startExperience(for: room)
-    startWave(state, roomFirstWave(room))
+    startWave(state, Campaign.rule(room).wave)
 }
 
 /// Поднимает вещь по её номеру.
@@ -74,9 +70,9 @@ public func roomProgress(_ state: GameState) -> RoomProgress {
     RoomProgress(
         room: state.wave.room,
         found: state.roomFound,
-        total: 15,
+        total: Campaign.rule(state.wave.room).goal,
         foundInRun: state.stats.itemsUsed,
-        totalInRun: 45
+        totalInRun: Campaign.route(from: state.startingRoom).reduce(0) { $0 + $1.goal }
     )
 }
 
@@ -102,11 +98,29 @@ public func chooseRoomUpgrade(_ state: GameState, _ id: String) -> Bool {
     return true
 }
 
-/// Первая волна комнаты: кухня — 1, кладовая — 6, чердак — 11.
-private func roomFirstWave(_ room: RoomId) -> Int {
-    switch room {
-    case .kitchen: return 1
-    case .pantry: return 6
-    case .attic: return 11
+/// Общий вход для игры и моделирования. Неподдерживаемые уровни не применяются.
+public func newRun(seed: UInt32, difficulty: DifficultyId, room: RoomId,
+                   permanentUpgrades: [String: Int] = [:]) -> GameState {
+    let state = createGameState(seed: seed, difficulty: difficulty)
+    for id in PermanentUpgrades.ids {
+        let count = max(0, min(PermanentUpgrades.limit(id), permanentUpgrades[id] ?? 0))
+        for _ in 0..<count { applyUpgrade(state, id) }
+    }
+    startRoomWithAge(state, room)
+    return state
+}
+
+extension GameState {
+    /// Старые снимки не содержат точки старта. Первая посещённая комната её определяет.
+    public var startingRoom: RoomId {
+        routeStart ?? RoomId.allCases.first { itemsByRoom[$0, default: 0] > 0 } ?? wave.room
+    }
+
+    public var recordKey: String {
+        startingRoom.rawValue + "." + (mixedDifficulty == true ? "mixed" : difficulty.rawValue)
+    }
+
+    public var roomMedals: Int {
+        Campaign.medals(lowestDifficulty ?? difficulty)
     }
 }

@@ -300,6 +300,9 @@ public final class GameStats: Codable {
 public final class GameState: Codable {
     /// Зерно генератора.
     public var seed: UInt32
+    public internal(set) var routeStart: RoomId?
+    public internal(set) var lowestDifficulty: DifficultyId?
+    public internal(set) var mixedDifficulty: Bool?
     /// Сложность партии: выбрана до старта и действует всю партию.
     public var difficulty: DifficultyId
     /// Состояние генератора: сохраняется, чтобы партию можно было повторить.

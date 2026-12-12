@@ -165,19 +165,8 @@ public func runGame(
     room: RoomId? = nil,
     permanentUpgrades: [String: Int] = [:]
 ) -> RunResult {
-    let state = createGameState(seed: seed, difficulty: difficulty)
-
-    // Постоянные улучшения профиля пишутся в партию теми же полями, что и
-    // партийные: они занимают место в лимите уровней.
-    for (id, level) in permanentUpgrades where level > 0 {
-        state.upgrades[id] = level
-    }
-
-    if let room {
-        startRoomWithAge(state, room)
-    } else {
-        startWave(state, 1)
-    }
+    let state = newRun(seed: seed, difficulty: difficulty, room: room ?? .kitchen,
+                       permanentUpgrades: permanentUpgrades)
 
     let rng = gameRng(state)
     let maxSteps = Int((maxSeconds / STEP).rounded(.down))

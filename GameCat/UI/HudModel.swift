@@ -88,11 +88,12 @@ func hudModel(state: GameState) -> HudModel {
     let health = cat.maxHealth > 0 ? cat.health / cat.maxHealth : 0
     let hunger = cat.maxHunger > 0 ? cat.hunger / cat.maxHunger : 0
 
+    let progress = roomProgress(state)
     return HudModel(
         found: state.roomFound,
-        total: 15,
+        total: progress.total,
         foundInRun: state.stats.itemsUsed,
-        totalInRun: 45,
+        totalInRun: progress.totalInRun,
         health: clamp01(health),
         healthText: "\(max(0, Int((cat.health + 0.5).rounded(.down))))",
         hunger: clamp01(hunger),

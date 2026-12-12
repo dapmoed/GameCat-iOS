@@ -48,52 +48,94 @@ enum Store {
         UserDefaults.standard.set(data, forKey: settingsKey)
     }
 
-    /// Читает рекорд. Испорченное значение считается отсутствием рекорда.
-    static func loadRecord() -> Int {
-        let value = UserDefaults.standard.integer(forKey: recordKey)
-        return value > 0 ? value : 0
+    static let progressKey = "gamecat.progress"
+    private static let backupKey = "gamecat.progress.backup"
+    private static let candidateKey = "gamecat.progress.candidate"
+
+    private struct Save: Codable {
+        let version: Int
+        let profile: Profile
     }
 
-    /// Записывает рекорд.
-    static func saveRecord(_ record: Int) {
-        UserDefaults.standard.set(max(0, record), forKey: recordKey)
+    private struct Header: Decodable { let version: Int }
+
+    private enum Read {
+        case valid(Profile)
+        case damaged
+        case unsupported
     }
 
-    /// Обнуляет рекорд.
-    static func clearRecord() {
-        UserDefaults.standard.removeObject(forKey: recordKey)
+    private static func read(_ db: UserDefaults, _ key: String) -> Read {
+        guard let data = db.data(forKey: key) else { return .damaged }
+        let decoder = JSONDecoder()
+        guard let header = try? decoder.decode(Header.self, from: data) else { return .damaged }
+        guard header.version == 1 else { return .unsupported }
+        guard let save = try? decoder.decode(Save.self, from: data) else { return .damaged }
+        return .valid(repaired(save.profile))
     }
 
-    /// Читает профиль. Испорченный профиль заменяется пустым.
-    static func loadProfile() -> Profile {
-        guard let data = UserDefaults.standard.data(forKey: profileKey),
-              let profile = try? JSONDecoder().decode(Profile.self, from: data)
-        else {
+    private static func legacy(_ db: UserDefaults) -> Profile? {
+        var result = Profile.empty
+        if db.object(forKey: profileKey) != nil {
+            guard let data = db.data(forKey: profileKey),
+                  (try? JSONDecoder().decode(Header.self, from: data)) == nil,
+                  let old = try? JSONDecoder().decode(Profile.self, from: data) else { return nil }
+            result = repaired(old)
+            if old.level(of: "sense") == 3 { result.addMedals(Profile.price(forLevel: 2)) }
+        }
+        let record = db.integer(forKey: recordKey)
+        if record > 0 { result.legacyRecord = record }
+        return result
+    }
+
+    /// Неизвестный формат оставляем нетронутым даже при наличии старой копии.
+    static func loadProfile(_ db: UserDefaults = .standard) -> Profile {
+        if db.object(forKey: progressKey) == nil && db.object(forKey: backupKey) == nil {
+            guard let migrated = legacy(db) else { return .empty }
+            saveProfile(migrated, db)
+            return migrated
+        }
+        switch read(db, progressKey) {
+        case .valid(let profile): return profile
+        case .unsupported: return .empty
+        case .damaged:
+            if case .valid(let backup) = read(db, backupKey) { return backup }
             return .empty
         }
-        return repaired(profile)
     }
 
-    /// Записывает профиль.
-    static func saveProfile(_ profile: Profile) {
-        guard let data = try? JSONEncoder().encode(profile) else { return }
-        UserDefaults.standard.set(data, forKey: profileKey)
+    @discardableResult
+    static func saveProfile(_ profile: Profile, _ db: UserDefaults = .standard) -> Bool {
+        let previous: Data?
+        switch read(db, progressKey) {
+        case .unsupported: return false
+        case .valid: previous = db.data(forKey: progressKey)
+        case .damaged:
+            previous = nil
+            if db.object(forKey: progressKey) != nil || db.object(forKey: backupKey) != nil {
+                guard case .valid = read(db, backupKey) else { return false }
+            } else if legacy(db) == nil { return false }
+        }
+        guard let data = try? JSONEncoder().encode(Save(version: 1, profile: profile)) else { return false }
+        db.set(data, forKey: candidateKey)
+        defer { db.removeObject(forKey: candidateKey) }
+        guard case .valid(let verified) = read(db, candidateKey), verified == profile else { return false }
+        if let previous { db.set(previous, forKey: backupKey) }
+        else if db.object(forKey: backupKey) == nil { db.set(data, forKey: backupKey) }
+        guard case .valid = read(db, backupKey) else { return false }
+        db.set(data, forKey: progressKey)
+        return db.data(forKey: progressKey) == data
     }
 
-    /// Приводит профиль к допустимому виду: кухня открыта всегда, лишние комнаты и уровни — нет.
     private static func repaired(_ profile: Profile) -> Profile {
         var result = profile
         result.medals = max(0, profile.medals)
-        var rooms = Set(profile.openedRooms)
-        rooms.insert(RoomId.kitchen.rawValue)
-        result.openedRooms = Array(rooms).sorted()
-
-        var upgrades: [String: Int] = [:]
+        if !result.isOpened(.kitchen) { result.unlock(.kitchen) }
+        result.permanentUpgrades = [:]
         for id in Profile.permanentUpgradeIDs {
-            let level = min(Profile.maxPermanentLevel, max(0, profile.permanentUpgrades[id] ?? 0))
-            if level > 0 { upgrades[id] = level }
+            let level = min(Profile.limit(id), profile.level(of: id))
+            if level > 0 { result.permanentUpgrades[id] = level }
         }
-        result.permanentUpgrades = upgrades
         return result
     }
 }

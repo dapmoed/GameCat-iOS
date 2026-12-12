@@ -97,7 +97,6 @@ final class ScenarioRunner {
     static func prepareFixture() {
         guard let scenario = scenarioByLaunch(), scenario != .resumePantry else { return }
         Store.saveSettings(.default)
-        Store.clearRecord()
         Store.saveProfile(.empty)
     }
 
@@ -302,6 +301,8 @@ final class ScenarioRunner {
                 .remember(key: "difficulty", { $0.state.difficulty.rawValue }),
                 .tap(x: 270, y: 162),
                 .wait(0.3),
+                .check("ожидание подтверждения", { $0.state.difficulty == .normal }),
+                .tap(x: 270, y: 162),
                 .checkChanged("сложность сменилась на ходу", key: "difficulty", { $0.state.difficulty.rawValue }),
                 .tap(x: 270, y: 826),
                 .wait(0.5),
@@ -319,6 +320,10 @@ final class ScenarioRunner {
                 .remember(key: "level", { "\($0.profile.level(of: "health"))" }),
                 .remember(key: "medals", { "\($0.profile.medals)" }),
                 .tap(x: 440, y: 439),
+                .tap(x: 440, y: 439),
+                .check("двойное касание списывает один раз", {
+                    $0.profile.medals == 8 && $0.profile.level(of: "health") == 1
+                }),
                 .wait(0.3),
                 .checkChanged("улучшение куплено", key: "level", { "\($0.profile.level(of: "health"))" }),
                 .checkChanged("медали потрачены", key: "medals", { "\($0.profile.medals)" }),
@@ -346,7 +351,7 @@ final class ScenarioRunner {
                 .check("кухня открыта", { $0.profile.isOpened(.kitchen) }),
                 .check("стартовая комната открыта", { $0.profile.isOpened($0.startRoom) }),
                 .check("уровни улучшений не выше максимума", {
-                    $0.profile.permanentUpgrades.values.allSatisfy { $0 <= Profile.maxPermanentLevel }
+                    $0.profile.permanentUpgrades.allSatisfy { $0.value <= Profile.limit($0.key) }
                 }),
                 .check("улучшения профиля — из разрешённого списка", {
                     $0.profile.permanentUpgrades.keys.allSatisfy { Profile.permanentUpgradeIDs.contains($0) }

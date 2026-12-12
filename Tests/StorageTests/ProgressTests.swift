@@ -1,0 +1,95 @@
+import XCTest
+import GameCatCore
+@testable import GameCatStorage
+
+final class ProgressTests: XCTestCase {
+    let suite = "GameCatTests." + UUID().uuidString
+    var db: UserDefaults { UserDefaults(suiteName: suite)! }
+    override func tearDown() { db.removePersistentDomain(forName: suite) }
+
+    func testEmptyAndComplete() throws {
+        XCTAssertEqual(Store.loadProfile(db), .empty)
+        var profile = Profile.empty
+        profile.medals = 100
+        for room in RoomId.allCases { profile.unlock(room) }
+        for id in Profile.permanentUpgradeIDs { while profile.buy(id) {} }
+        XCTAssertEqual(profile.level(of: "sense"), 2)
+        XCTAssertEqual(profile.medals, 46)
+        XCTAssertFalse(profile.buy("unknown"))
+        XCTAssertTrue(Store.saveProfile(profile, db))
+        XCTAssertEqual(Store.loadProfile(db), profile)
+    }
+
+    func testLegacyRefundAndRecord() throws {
+        let old = Data(#"{"medals":4,"openedRooms":["kitchen","pantry"],"permanentUpgrades":{"sense":3,"health":3}}"#.utf8)
+        db.set(old, forKey: Store.profileKey)
+        db.set(1234, forKey: Store.recordKey)
+        for _ in 0..<3 {
+            let profile = Store.loadProfile(db)
+            XCTAssertEqual(profile.medals, 10)
+            XCTAssertEqual(profile.level(of: "sense"), 2)
+            XCTAssertEqual(profile.level(of: "health"), 3)
+            XCTAssertEqual(profile.legacyRecord, 1234)
+            XCTAssertTrue(profile.isOpened(.pantry))
+            XCTAssertTrue(Store.saveProfile(profile, db))
+        }
+        XCTAssertEqual(db.data(forKey: Store.profileKey), old)
+    }
+
+    func testCorruptionAndFutureVersion() throws {
+        for bytes in ["{", #"{"version":99,"profile":{}}"#] {
+            let data = Data(bytes.utf8)
+            db.set(data, forKey: Store.progressKey)
+            XCTAssertEqual(Store.loadProfile(db), .empty)
+            XCTAssertFalse(Store.saveProfile(.empty, db))
+            XCTAssertEqual(db.data(forKey: Store.progressKey), data)
+        }
+    }
+
+    func testBackupAndUnknownVersionWithBackup() {
+        var p = Profile.empty
+        p.medals = 9
+        XCTAssertTrue(Store.saveProfile(p, db))
+        p.medals = 10
+        XCTAssertTrue(Store.saveProfile(p, db))
+        db.set(Data("{".utf8), forKey: Store.progressKey)
+        XCTAssertEqual(Store.loadProfile(db).medals, 9)
+        db.set(Data(#"{"version":23}"#.utf8), forKey: Store.progressKey)
+        XCTAssertFalse(Store.saveProfile(p, db))
+    }
+
+    func testOldBrokenDataIsPreserved() {
+        let data = Data("broken".utf8)
+        db.set(data, forKey: Store.profileKey)
+        XCTAssertEqual(Store.loadProfile(db), .empty)
+        XCTAssertFalse(Store.saveProfile(.empty, db))
+        XCTAssertEqual(db.data(forKey: Store.profileKey), data)
+    }
+
+    func testInterruptedMigrationAndIndependentRecords() throws {
+        db.set(Data(#"{"medals":4,"openedRooms":["kitchen"],"permanentUpgrades":{"sense":3}}"#.utf8),
+               forKey: Store.profileKey)
+        var profile = Store.loadProfile(db)
+        XCTAssertEqual(profile.medals, 10)
+        // Прерывание после записи копии, до переключения активного ключа.
+        db.removeObject(forKey: Store.progressKey)
+        profile = Store.loadProfile(db)
+        XCTAssertEqual(profile.medals, 10)
+        profile.records = ["kitchen.easy": 2345, "attic.mixed": 600]
+        XCTAssertTrue(Store.saveProfile(profile, db))
+        XCTAssertEqual(Store.loadProfile(db), profile)
+        XCTAssertEqual(Store.loadProfile(db).level(of: "sense"), 2)
+    }
+
+    func testInsufficientMedalsAndFinalLevel() {
+        var p = Profile.empty
+        p.addMedals(1)
+        XCTAssertFalse(p.buy("sense"))
+        XCTAssertEqual(p.medals, 1)
+        p.addMedals(11)
+        XCTAssertTrue(p.buy("sense"))
+        XCTAssertTrue(p.buy("sense"))
+        XCTAssertFalse(p.buy("sense"))
+        XCTAssertEqual(p.medals, 6)
+    }
+}

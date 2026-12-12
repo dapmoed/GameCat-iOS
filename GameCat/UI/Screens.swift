@@ -105,6 +105,7 @@ class ScreenOverlayBase: SKNode, ScreenOverlay {
  кнопки «Начать партию» стоит «Вернуться в бой».
  */
 final class SettingsOverlay: ScreenOverlayBase {
+    private var confirmingDifficulty = false
     /// Кнопки экрана: прямоугольник и действие.
     private var items: [(rect: LogicalRect, action: (GameController) -> Void)] = []
 
@@ -123,13 +124,23 @@ final class SettingsOverlay: ScreenOverlayBase {
             align: .left
         )
 
-        // Сложность: переключается по кругу.
+        let next = DIFFICULTIES.next(controller.settings.difficulty)
+        let nextMedals = min(controller.state.roomMedals, Campaign.medals(next))
+        let difficultyTitle = confirmingDifficulty
+            ? "Применить «\(DIFFICULTIES.name(next))»? Медали +\(nextMedals)"
+            : "Сложность: \(DIFFICULTIES.name(controller.settings.difficulty))"
         addButton(
             rect: LogicalRect(x: 40, y: 140, w: 460, h: 44),
-            title: "Сложность: \(DIFFICULTIES.name(controller.settings.difficulty))",
+            title: difficultyTitle,
             fontSize: 17
-        ) { controller in
-            controller.cycleDifficulty()
+        ) { [weak self] controller in
+            guard let self else { return }
+            if Self.inRun(controller) && !self.confirmingDifficulty {
+                self.confirmingDifficulty = true
+            } else {
+                self.confirmingDifficulty = false
+                controller.cycleDifficulty()
+            }
         }
 
         // Звук: включается и выключается.
@@ -169,19 +180,26 @@ final class SettingsOverlay: ScreenOverlayBase {
         addTitle("Профиль", x: 40, y: 372, size: 16)
         addText("Медали: \(controller.profile.medals)", x: 40, y: 398, size: 15, align: .left)
 
+        let effects = ["health": "+20 к здоровью", "stomach": "+20 к сытости", "paws": "+15% к скорости прыжка",
+                       "hide": "−12% урона от укусов", "sense": "Подсказка на 3 с раньше"]
+        addText(controller.saveFailed ? "Не удалось сохранить" : "Со следующей партии",
+                x: 230, y: 398, size: 14, align: .left)
         for (index, id) in Profile.permanentUpgradeIDs.enumerated() {
             let rowY = 418 + Double(index) * 62
             let level = controller.profile.level(of: id)
             let name = upgradeDef(id)?.name ?? id
             addText(
-                "\(name) · ур. \(level)/\(Profile.maxPermanentLevel)",
+                "\(name) · ур. \(level)/\(Profile.limit(id))",
                 x: 40,
-                y: rowY + 21,
+                y: rowY + 10,
                 size: 14,
                 align: .left
             )
 
-            let maxed = level >= Profile.maxPermanentLevel
+            let maxed = level >= Profile.limit(id)
+            if !maxed {
+                addText(effects[id] ?? "", x: 40, y: rowY + 32, size: 14, align: .left)
+            }
             let price = Profile.price(forLevel: level)
             let title = maxed ? "Максимум" : "Купить · \(price)"
             addButton(
@@ -317,6 +335,12 @@ final class UpgradeOverlay: ScreenOverlayBase {
         placeLabel(subtitle, x: 270, y: 196)
         addChild(subtitle)
 
+        if let reward = controller.rewards.last {
+            let note = makeLabel(controller.saveFailed ? "Ошибка сохранения" : reward.caption,
+                                 size: 16, color: ScreenStyle.ink, align: .center)
+            placeLabel(note, x: 270, y: 779)
+            addChild(note)
+        }
         let offer = controller.state.roomOffer
         for (index, id) in offer.prefix(3).enumerated() {
             let cardRect = LogicalRect(x: 40, y: 230 + Double(index) * 160, w: 460, h: 140)
@@ -392,10 +416,11 @@ final class ResultOverlay: ScreenOverlayBase {
         placeLabel(title, x: 270, y: 154)
         addChild(title)
 
-        let found = controller.state.stats.itemsUsed
+        let progress = roomProgress(controller.state)
+        let found = progress.foundInRun
         let subtitleText = won
-            ? "Найдено \(found)/45 вещей"
-            : "Найдено \(found)/45 · \(waveRoomName(controller.state.wave.number))"
+            ? "Найдено \(found)/\(progress.totalInRun) вещей"
+            : "Найдено \(found)/\(progress.totalInRun) · \(waveRoomName(controller.state.wave.number))"
         let subtitle = makeLabel(subtitleText, size: 15, color: ScreenStyle.ink, align: .center)
         placeLabel(subtitle, x: 270, y: 190)
         addChild(subtitle)
@@ -450,6 +475,15 @@ final class ResultOverlay: ScreenOverlayBase {
         )
         placeLabel(recordLabel, x: 270, y: 540)
         addChild(recordLabel)
+        let mode = controller.state.mixedDifficulty == true ? "Смешанная" : DIFFICULTIES.name(controller.state.difficulty)
+        let route = ROOM_NAMES.name(controller.state.startingRoom)
+        let summary = controller.saveFailed ? "Ошибка сохранения" : "Медали за партию +\(controller.rewards.reduce(0) { $0 + $1.medals })"
+        let historical = controller.profile.legacyRecord.map { " · Прежний рекорд \($0)" } ?? ""
+        for (y, line) in [(492.0, summary), (574.0, "\(route) · \(mode)" + historical)] {
+            let label = makeLabel(line, size: 15, color: ScreenStyle.ink, align: .center)
+            placeLabel(label, x: 270, y: y)
+            addChild(label)
+        }
 
         addButton(
             rect: LogicalRect(x: 45, y: 620, w: 200, h: 54),

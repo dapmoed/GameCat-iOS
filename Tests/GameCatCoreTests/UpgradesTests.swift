@@ -188,7 +188,7 @@ final class UpgradesTests: XCTestCase {
                 || effect.ballRangeMul != nil || effect.yellRadiusMul != nil
                 || effect.yellCooldown != nil || effect.laserPeriod != nil
             XCTAssertTrue(hasEffect, "У улучшения \(upgrade.id) нет эффекта")
-            XCTAssertEqual(upgrade.maxLevel, 5)
+            XCTAssertEqual(upgrade.maxLevel, upgrade.id == "sense" ? 2 : 5)
         }
     }
 }

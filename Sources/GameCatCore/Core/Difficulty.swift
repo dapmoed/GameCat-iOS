@@ -108,6 +108,9 @@ public func setDifficulty(_ state: GameState, _ id: DifficultyId) {
     let oldMaxHealth = state.cat.maxHealth
     let oldMaxHunger = state.cat.maxHunger
 
+    state.mixedDifficulty = true
+    let previous = state.lowestDifficulty ?? state.difficulty
+    state.lowestDifficulty = Campaign.medals(previous) < Campaign.medals(id) ? previous : id
     state.difficulty = id
 
     // Запас кота — это база по сложности плюс то, что дали улучшения. Бонусы

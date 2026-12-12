@@ -85,6 +85,10 @@ public func waveComposition(_ state: GameState, _ wave: Int) -> [EnemyKind] {
 
 /// Начинает волну: объявление, потом бой.
 public func startWave(_ state: GameState, _ wave: Int) {
+    if state.routeStart == nil {
+        state.routeStart = state.stats.itemsUsed == 0 ? waveRoom(wave) : state.startingRoom
+    }
+    state.lowestDifficulty = state.difficulty
     state.roomEnemyScore = 0
     state.enemies = []
     state.projectiles = []

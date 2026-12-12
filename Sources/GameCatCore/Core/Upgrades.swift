@@ -161,3 +161,11 @@ public func effectiveBuffShare(_ state: GameState) -> Double {
 public func hintInterval(_ state: GameState) -> Double {
     max(6, 12 - 3 * Double(upgradeLevel(state, "sense")))
 }
+
+public enum PermanentUpgrades {
+    public static let ids = ["health", "stomach", "paws", "hide", "sense"]
+
+    public static func limit(_ id: String) -> Int {
+        ids.contains(id) ? min(3, upgradeDef(id)?.maxLevel ?? 0) : 0
+    }
+}

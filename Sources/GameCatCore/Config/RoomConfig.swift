@@ -337,3 +337,42 @@ public enum FLOOR_PATTERN {
         byRoom[room] ?? FloorPattern(kind: .plain, tile: 0)
     }
 }
+
+/// Порядок внутри главы задаёт маршрут, награды и момент победы.
+public struct RoomRule: Sendable {
+    public let id: RoomId
+    public let wave: Int
+    public let age: CatAge
+    public let interval: Double
+    public let enemyLimit: Int
+    public let bossAfter: Int?
+    public var goal: Int { FINDS.roomFinds[id]?.count ?? 0 }
+}
+
+public enum Campaign {
+    public static let home = [
+        RoomRule(id: .kitchen, wave: 1, age: .kitten, interval: 3, enemyLimit: 3, bossAfter: nil),
+        RoomRule(id: .pantry, wave: 6, age: .teen, interval: 2.5, enemyLimit: 4, bossAfter: nil),
+        RoomRule(id: .attic, wave: 11, age: .adult, interval: 2, enemyLimit: 5, bossAfter: 10),
+    ]
+
+    public static func route(from room: RoomId) -> [RoomRule] {
+        Array(home.drop { $0.id != room })
+    }
+
+    public static func rule(_ room: RoomId) -> RoomRule {
+        home.first { $0.id == room }!
+    }
+
+    public static func next(_ room: RoomId) -> RoomId? {
+        route(from: room).dropFirst().first?.id
+    }
+
+    public static func medals(_ difficulty: DifficultyId) -> Int {
+        switch difficulty {
+        case .easy: 1
+        case .normal: 2
+        case .hard: 3
+        }
+    }
+}

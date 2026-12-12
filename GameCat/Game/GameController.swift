@@ -21,7 +21,10 @@ final class GameController {
     /// Профиль игрока.
     private(set) var profile: Profile
     /// Лучший результат.
-    private(set) var record: Int
+    var record: Int { profile.records?[state.recordKey] ?? 0 }
+    private(set) var rewards: [RoomReward] = []
+    private(set) var saveFailed = false
+    private var lastPurchase: TimeInterval?
     /// Побит ли рекорд в последней партии: экран итога пишет об этом.
     private(set) var isNewRecord: Bool = false
 
@@ -61,7 +64,7 @@ final class GameController {
     init() {
         settings = Store.loadSettings()
         profile = Store.loadProfile()
-        record = Store.loadRecord()
+
         state = createGameState(seed: 1, difficulty: settings.difficulty)
         SoundPlayer.shared.enabled = settings.sound
     }
@@ -82,23 +85,14 @@ final class GameController {
        - seed: зерно партии.
      */
     private func start(difficulty: DifficultyId, room: RoomId, seed: UInt32) {
-        state = createGameState(seed: seed, difficulty: difficulty)
+        state = newRun(seed: seed, difficulty: difficulty, room: room,
+                       permanentUpgrades: profile.coreUpgradeLevels)
         effects = []
+        rewards = []
         screen = .none
         isNewRecord = false
         checkedDecor = []
         itemFailures = [:]
-
-        // Постоянные улучшения профиля: уровень за уровнем, как в партии.
-        for id in Profile.permanentUpgradeIDs {
-            let level = profile.level(of: id)
-            for _ in 0..<level { applyUpgrade(state, id) }
-        }
-
-        // Ядро начинает комнату: кухня — волна 1, кладовая — 6, чердак — 11,
-        // и выставляет коту возраст с опытом по этой комнате.
-        // Имя свойства перекрывает функцию ядра, поэтому вызываем её по имени модуля.
-        GameCatCore.startRoomWithAge(state, room)
     }
 
     /**
@@ -372,8 +366,14 @@ final class GameController {
 
     /// Покупает уровень постоянного улучшения за медали.
     func buyPermanentUpgrade(id: String) {
-        guard profile.buy(id) else { return }
-        Store.saveProfile(profile)
+        let now = ProcessInfo.processInfo.systemUptime
+        if let lastPurchase, now - lastPurchase < 0.4 { return }
+        var candidate = profile
+        guard candidate.buy(id) else { return }
+        saveFailed = !Store.saveProfile(candidate)
+        guard !saveFailed else { return }
+        lastPurchase = now
+        profile = candidate
     }
 
     /// Какой экран показывать: экран решает сам контроллер.
@@ -398,30 +398,18 @@ final class GameController {
         let total = scoreBreakdown(state).total
         guard total > Double(record) else { return }
         isNewRecord = true
-        record = Int(total)
-        Store.saveRecord(record)
+        profile.records = (profile.records ?? [:]).merging([state.recordKey: Int(total)]) { _, new in new }
+        saveFailed = !Store.saveProfile(profile)
     }
 
-    /// Пройденная комната открывает следующую и даёт медали.
     private func rewardRoom(_ room: RoomId) {
-        let next: RoomId?
-        switch room {
-        case .kitchen: next = .pantry
-        case .pantry: next = .attic
-        case .attic: next = nil
-        }
-        if let next { profile.unlock(next) }
-        profile.addMedals(GameController.medals(for: state.difficulty))
-        Store.saveProfile(profile)
-    }
-
-    /// Сколько медали даёт пройденная комната.
-    private static func medals(for difficulty: DifficultyId) -> Int {
-        switch difficulty {
-        case .easy: return 1
-        case .normal: return 2
-        case .hard: return 3
-        }
+        guard !rewards.contains(where: { $0.room == room }) else { return }
+        let unlocked = Campaign.next(room).flatMap { profile.isOpened($0) ? nil : $0 }
+        if let unlocked { profile.unlock(unlocked) }
+        let reward = RoomReward(room: room, medals: state.roomMedals, unlocked: unlocked)
+        rewards.append(reward)
+        profile.addMedals(reward.medals)
+        saveFailed = !Store.saveProfile(profile)
     }
 
     // MARK: - События

@@ -149,7 +149,7 @@ public enum UPGRADES {
             id: "sense",
             name: "Чутьё",
             description: "подсказка появляется на 3 с раньше (минимум 6 с)",
-            maxLevel: 5,
+            maxLevel: 2,
             minAge: .kitten,
             effect: UpgradeEffect(hintIntervalReduction: 3)
         ),
