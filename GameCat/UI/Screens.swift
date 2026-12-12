@@ -261,8 +261,13 @@ final class SettingsOverlay: ScreenOverlayBase {
 
     /// Добавляет заголовок.
     private func addTitle(_ text: String, x: Double = 270, y: Double, size: CGFloat = 16) {
-        let label = makeLabel(text, size: size, color: ScreenStyle.ink, align: x == 270 ? .center : .left)
-        label.fontName = "AvenirNext-Bold"
+        let label = makeLabel(
+            text,
+            size: size,
+            color: ScreenStyle.ink,
+            align: x == 270 ? .center : .left,
+            fontName: "AvenirNext-Bold"
+        )
         placeLabel(label, x: x, y: y)
         addChild(label)
     }
@@ -298,8 +303,13 @@ final class UpgradeOverlay: ScreenOverlayBase {
         panelRect = LogicalRect(x: 20, y: 120, w: 500, h: 720)
         addChild(makePanel(rect: panelRect, color: ScreenStyle.inkBackground, radius: 16))
 
-        let title = makeLabel("Комната пройдена", size: 26, color: ScreenStyle.ink, align: .center)
-        title.fontName = "AvenirNext-Bold"
+        let title = makeLabel(
+            "Комната пройдена",
+            size: 26,
+            color: ScreenStyle.ink,
+            align: .center,
+            fontName: "AvenirNext-Bold"
+        )
         placeLabel(title, x: 270, y: 162)
         addChild(title)
 
@@ -315,8 +325,12 @@ final class UpgradeOverlay: ScreenOverlayBase {
 
             addChild(makePanel(rect: cardRect, color: ScreenStyle.cardBackground, radius: 12))
 
-            let name = makeLabel(def?.name ?? id, size: 19, color: ScreenStyle.ink)
-            name.fontName = "AvenirNext-Bold"
+            let name = makeLabel(
+                def?.name ?? id,
+                size: 19,
+                color: ScreenStyle.ink,
+                fontName: "AvenirNext-Bold"
+            )
             placeLabel(name, x: cardRect.x + 18, y: cardRect.y + 30)
             addChild(name)
 
@@ -368,8 +382,13 @@ final class ResultOverlay: ScreenOverlayBase {
         panelRect = LogicalRect(x: 20, y: 110, w: 500, h: 660)
         addChild(makePanel(rect: panelRect, color: ScreenStyle.inkBackground, radius: 16))
 
-        let title = makeLabel(won ? "Победа!" : "Поражение", size: 30, color: ScreenStyle.ink, align: .center)
-        title.fontName = "AvenirNext-Bold"
+        let title = makeLabel(
+            won ? "Победа!" : "Поражение",
+            size: 30,
+            color: ScreenStyle.ink,
+            align: .center,
+            fontName: "AvenirNext-Bold"
+        )
         placeLabel(title, x: 270, y: 154)
         addChild(title)
 
@@ -388,8 +407,13 @@ final class ResultOverlay: ScreenOverlayBase {
         placeLabel(caption, x: 270, y: 232)
         addChild(caption)
 
-        let number = makeLabel("\(total)", size: 46, color: ScreenStyle.ink, align: .center)
-        number.fontName = "AvenirNext-Bold"
+        let number = makeLabel(
+            "\(total)",
+            size: 46,
+            color: ScreenStyle.ink,
+            align: .center,
+            fontName: "AvenirNext-Bold"
+        )
         placeLabel(number, x: 270, y: 276)
         addChild(number)
 
@@ -417,8 +441,13 @@ final class ResultOverlay: ScreenOverlayBase {
         // Рекорд обновляется в момент победы, поэтому «новый» знает сам
         // контроллер: сравнивать счёт с текущим рекордом уже бессмысленно.
         let recordText = controller.isNewRecord ? "Новый рекорд: \(total)" : "Рекорд: \(controller.record)"
-        let recordLabel = makeLabel(recordText, size: 18, color: ScreenStyle.ink, align: .center)
-        recordLabel.fontName = "AvenirNext-Bold"
+        let recordLabel = makeLabel(
+            recordText,
+            size: 18,
+            color: ScreenStyle.ink,
+            align: .center,
+            fontName: "AvenirNext-Bold"
+        )
         placeLabel(recordLabel, x: 270, y: 540)
         addChild(recordLabel)
 

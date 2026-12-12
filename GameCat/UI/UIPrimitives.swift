@@ -92,9 +92,12 @@ final class GameButton: SKNode {
         shape.lineWidth = 2
         shape.position = .zero
 
-        label = SKLabelNode(text: title)
+        // Шрифт задаётся до текста: иначе ширина подписи считается по
+        // предыдущему шрифту и текст вылезает из кнопки.
+        label = SKLabelNode()
         label.fontName = "AvenirNext-Bold"
         label.fontSize = fontSize
+        label.text = title
         label.fontColor = SKColor(hex: "#f6e7d2")
         label.verticalAlignmentMode = .center
         label.horizontalAlignmentMode = .center
@@ -137,6 +140,7 @@ final class GameButton: SKNode {
 }
 
 /// Панель: скруглённый прямоугольник без подписи.
+@MainActor
 func makePanel(rect: LogicalRect, color: SKColor, radius: CGFloat = 12) -> SKShapeNode {
     let shape = SKShapeNode(
         rect: CGRect(x: -rect.w / 2, y: -rect.h / 2, width: rect.w, height: rect.h),
@@ -150,15 +154,21 @@ func makePanel(rect: LogicalRect, color: SKColor, radius: CGFloat = 12) -> SKSha
 }
 
 /// Подпись с системным шрифтом.
+@MainActor
 func makeLabel(
     _ text: String,
     size: CGFloat,
     color: SKColor = SKColor(hex: "#f6e7d2"),
-    align: NSTextAlignment = .left
+    align: NSTextAlignment = .left,
+    fontName: String = "AvenirNext-Medium"
 ) -> SKLabelNode {
-    let label = SKLabelNode(text: text)
-    label.fontName = "AvenirNext-Medium"
+    // Шрифт и размер задаются до текста: SpriteKit считает ширину подписи по
+    // текущему шрифту, и смена шрифта после текста ширину не пересчитывает —
+    // жирный текст вылезал за подложку и за края поля.
+    let label = SKLabelNode()
+    label.fontName = fontName
     label.fontSize = size
+    label.text = text
     label.fontColor = color
     label.horizontalAlignmentMode = align == .center ? .center : (align == .right ? .right : .left)
     label.verticalAlignmentMode = .center
@@ -166,6 +176,7 @@ func makeLabel(
 }
 
 /// Подпись на месте: ставит её в логическую точку.
+@MainActor
 func placeLabel(_ label: SKLabelNode, x: Double, y: Double) {
     label.position = scenePoint(x: x, y: y)
 }

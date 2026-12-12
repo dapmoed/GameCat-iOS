@@ -276,7 +276,6 @@ final class FrameRenderer: SKNode {
     /// Метка броска: четыре коротких штриха по диагонали.
     private func makeBallMark() -> SKNode {
         let box: CGFloat = 32
-        let offset: CGFloat = 4
         let length: CGFloat = 4
         let path = CGMutablePath()
         let corners = [
@@ -525,11 +524,13 @@ final class FrameSpritePool {
     }
 
     /// Начинает новый кадр.
+    @MainActor
     func begin() {
         used = 0
     }
 
     /// Следующий спрайт кадра: новый или переиспользованный.
+    @MainActor
     func next() -> SKSpriteNode {
         if used < nodes.count {
             let node = nodes[used]
@@ -545,6 +546,7 @@ final class FrameSpritePool {
     }
 
     /// Прячет лишние спрайты: их больше нет в кадре.
+    @MainActor
     func finish() {
         for index in used..<nodes.count {
             nodes[index].isHidden = true

@@ -209,8 +209,13 @@ final class EffectRenderer: SKNode {
             textWidth = EffectRenderer.textWidth(text, fontName: fontName, size: fontSize)
         }
 
-        let label = makeLabel(text, size: fontSize, color: frameColor(PALETTE.hud.text), align: .center)
-        label.fontName = fontName
+        let label = makeLabel(
+            text,
+            size: fontSize,
+            color: frameColor(PALETTE.hud.text),
+            align: .center,
+            fontName: fontName
+        )
         label.position = scenePoint(x: SCREEN.width / 2, y: 220)
         label.alpha = CGFloat(min(1, alpha))
         return label
@@ -247,9 +252,9 @@ final class EffectRenderer: SKNode {
             color: effect.kind == .itemBuff
                 ? frameColor(PALETTE.effects.buff)
                 : frameColor(PALETTE.hud.panel),
-            align: .center
+            align: .center,
+            fontName: fontName
         )
-        label.fontName = fontName
 
         let halfWidth = ceil(textWidth / 2) + 10
         let x = max(Double(halfWidth) + 6, min(SCREEN.width - Double(halfWidth) - 6, effect.x))

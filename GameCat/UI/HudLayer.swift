@@ -42,8 +42,7 @@ final class HudLayer: SKNode {
         hungerBar = BarView(rect: LogicalRect(HUD.hunger), color: SKColor(hex: PALETTE.hud.hunger), showsText: true)
         xpBar = BarView(rect: LogicalRect(HUD.xp), color: SKColor(hex: PALETTE.hud.xp), showsText: false)
 
-        waveLabel = makeLabel("", size: 20, color: HudLayer.panelText, align: .center)
-        waveLabel.fontName = "AvenirNext-Bold"
+        waveLabel = makeLabel("", size: 20, color: HudLayer.panelText, align: .center, fontName: "AvenirNext-Bold")
 
         roomLabel = makeLabel("", size: 15, color: HudLayer.panelText)
         roomPlate = SKShapeNode(rect: CGRect(x: 0, y: 0, width: 1, height: 22), cornerRadius: 6)
@@ -51,8 +50,7 @@ final class HudLayer: SKNode {
         roomPlate.strokeColor = .clear
         roomPlate.position = .zero
 
-        scoreLabel = makeLabel("", size: 15, color: HudLayer.panelText, align: .right)
-        scoreLabel.fontName = "AvenirNext-Bold"
+        scoreLabel = makeLabel("", size: 15, color: HudLayer.panelText, align: .right, fontName: "AvenirNext-Bold")
         scorePlate = SKShapeNode(rect: CGRect(x: 0, y: 0, width: 1, height: 22), cornerRadius: 6)
         scorePlate.fillColor = HudLayer.panelFill
         scorePlate.strokeColor = .clear
@@ -66,8 +64,7 @@ final class HudLayer: SKNode {
         yellButton = GameButton(rect: LogicalRect(HUD.yell), title: "Мяу!", fontSize: 17)
 
         ballPanel = makePanel(rect: LogicalRect(HUD.ball), color: HudLayer.panelFill, radius: 8)
-        ballTitle = makeLabel("", size: 15, color: HudLayer.panelText, align: .center)
-        ballTitle.fontName = "AvenirNext-Bold"
+        ballTitle = makeLabel("", size: 15, color: HudLayer.panelText, align: .center, fontName: "AvenirNext-Bold")
         ballCaption = makeLabel("", size: 12, color: HudLayer.panelText, align: .center)
 
         super.init()
@@ -244,8 +241,7 @@ private final class BarView: SKNode {
         fill.strokeColor = .clear
         fill.position = .zero
 
-        label = makeLabel("", size: 13, color: .white)
-        label.fontName = "AvenirNext-Bold"
+        label = makeLabel("", size: 13, color: .white, fontName: "AvenirNext-Bold")
 
         super.init()
 
