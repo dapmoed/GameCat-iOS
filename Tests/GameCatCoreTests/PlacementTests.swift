@@ -16,14 +16,14 @@ final class PlacementTests: XCTestCase {
 
     /// В каждой комнате есть выходы из-под мебели.
     func test_в_каждой_комнате_есть_выходы_из_под_мебели() {
-        for room in RoomId.allCases {
+        for room in Campaign.legacyRooms {
             XCTAssertGreaterThan(FURNITURE.exits(room).count, 0)
         }
     }
 
     /// Выход лежит на границе мебели и пола.
     func test_выход_лежит_на_границе_мебели_и_пола() {
-        for room in RoomId.allCases {
+        for room in Campaign.legacyRooms {
             for edge in FURNITURE.exits(room) {
                 let middle = (edge.from + edge.to) / 2
                 let out = outwardDirection(edge)
@@ -41,7 +41,7 @@ final class PlacementTests: XCTestCase {
 
     /// Выходы не на краю экрана.
     func test_выходы_не_на_краю_экрана() {
-        for room in RoomId.allCases {
+        for room in Campaign.legacyRooms {
             for edge in FURNITURE.exits(room) {
                 XCTAssertGreaterThan(edge.line, 0)
                 XCTAssertLessThan(
@@ -60,7 +60,7 @@ final class PlacementTests: XCTestCase {
     /// Враг появляется за кромкой мебели.
     func test_враг_появляется_за_кромкой_мебели() {
         let rng = Rng(seed: 7)
-        for room in RoomId.allCases {
+        for room in Campaign.legacyRooms {
             for _ in 0..<20 {
                 guard let place = randomSpawnPlace(rng, room, .mouse) else {
                     XCTFail("Место появления не найдено")
@@ -75,7 +75,7 @@ final class PlacementTests: XCTestCase {
     /// Враг появляется далеко от кота.
     func test_враг_появляется_далеко_от_кота() {
         let rng = Rng(seed: 11)
-        for room in RoomId.allCases {
+        for room in Campaign.legacyRooms {
             for _ in 0..<20 {
                 guard let place = randomSpawnPlace(rng, room, .mouse) else {
                     XCTFail("Место появления не найдено")
@@ -130,7 +130,7 @@ final class PlacementTests: XCTestCase {
 
     /// Рельс бега проходит за силуэтом врага.
     func test_рельс_бега_проходит_за_силуэтом_врага() throws {
-        for room in RoomId.allCases {
+        for room in Campaign.legacyRooms {
             for kind in [EnemyKind.mouse, .rat] {
                 let rng = Rng(seed: 3)
                 for _ in 0..<10 {
@@ -169,7 +169,7 @@ final class PlacementTests: XCTestCase {
 
     /// Враг, бегущий вдоль мебели, не попадает под неё.
     func test_враг_бегущий_вдоль_мебели_не_попадает_под_неё() throws {
-        for room in RoomId.allCases {
+        for room in Campaign.legacyRooms {
             for kind in [EnemyKind.mouse, .cockroach, .rat] {
                 let half = ENEMIES.def(kind).spriteHalf
                 let rng = Rng(seed: 17)

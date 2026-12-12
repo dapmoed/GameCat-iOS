@@ -62,7 +62,7 @@ final class ProgressionTests: XCTestCase {
         let keys = RoomId.allCases.flatMap { room in
             DIFFICULTIES.order.map { newRun(seed: 7, difficulty: $0, room: room).recordKey }
         }
-        XCTAssertEqual(Set(keys).count, 9)
+        XCTAssertEqual(Set(keys).count, 18)
     }
 
     func testEarlyDefeat() {

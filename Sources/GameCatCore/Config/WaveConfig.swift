@@ -62,6 +62,9 @@ public enum WAVES {
         WaveRoom(id: .kitchen, from: 1, to: 5),
         WaveRoom(id: .pantry, from: 6, to: 10),
         WaveRoom(id: .attic, from: 11, to: 15),
+        WaveRoom(id: .library, from: 16, to: 20),
+        WaveRoom(id: .workshop, from: 21, to: 25),
+        WaveRoom(id: .greenhouse, from: 26, to: 30),
     ]
 
     /// Доли обычной мыши, таракана и ядовитых, в процентах.
@@ -69,6 +72,9 @@ public enum WAVES {
         .kitchen: WaveMix(mouse: 70, cockroach: 20, poison: 10),
         .pantry: WaveMix(mouse: 45, cockroach: 30, poison: 25),
         .attic: WaveMix(mouse: 35, cockroach: 35, poison: 30),
+        .library: WaveMix(mouse: 60, cockroach: 25, poison: 15),
+        .workshop: WaveMix(mouse: 50, cockroach: 30, poison: 20),
+        .greenhouse: WaveMix(mouse: 40, cockroach: 35, poison: 25),
     ]
 
     /// С какой волны появляются ядовитые.

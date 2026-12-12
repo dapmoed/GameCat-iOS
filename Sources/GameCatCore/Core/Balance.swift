@@ -161,15 +161,13 @@ public func balanceText(_ reports: [BalanceReport]) -> String {
     }
 
     lines.append("")
-    lines.append("победы / поражения / таймауты · средние секунды · находки кухня / кладовая / чердак:")
+    lines.append("победы / поражения / таймауты · средние секунды · находки " + RoomId.allCases.map { ROOM_NAMES.name($0) }.joined(separator: " / "))
     for report in reports {
         lines.append(
             "\(DIFFICULTIES.name(report.difficulty)), \(STRATEGY_NAMES[report.strategy] ?? report.strategy.rawValue): "
                 + "\(report.wins)/\(report.losses)/\(report.timeouts) · "
                 + "\(fixed(report.averageSeconds, 1)) с · "
-                + "\(fixed(report.averageItemsByRoom[.kitchen] ?? 0, 1))/"
-                + "\(fixed(report.averageItemsByRoom[.pantry] ?? 0, 1))/"
-                + "\(fixed(report.averageItemsByRoom[.attic] ?? 0, 1))"
+                + RoomId.allCases.map { fixed(report.averageItemsByRoom[$0] ?? 0, 1) }.joined(separator: "/")
         )
     }
     lines.append("")

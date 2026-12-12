@@ -1,0 +1,402 @@
+{
+  "items": [
+    {
+      "key": "obj00",
+      "name": "Большое бра",
+      "parent": "wall",
+      "x": 50,
+      "y": 262,
+      "left": 9,
+      "top": 5
+    },
+    {
+      "key": "obj01",
+      "name": "Бра у окна",
+      "parent": "window",
+      "x": 190,
+      "y": 328,
+      "left": 164,
+      "top": 80
+    },
+    {
+      "key": "obj02",
+      "name": "Замок на картине",
+      "parent": "wall",
+      "x": 105,
+      "y": 342,
+      "left": 63,
+      "top": 81
+    },
+    {
+      "key": "obj03",
+      "name": "Овальная рама",
+      "parent": "wall",
+      "x": 40,
+      "y": 384,
+      "left": 9,
+      "top": 139
+    },
+    {
+      "key": "obj04",
+      "name": "Пейзаж",
+      "parent": "wall",
+      "x": 86,
+      "y": 418,
+      "left": 69,
+      "top": 204
+    },
+    {
+      "key": "obj05",
+      "name": "Ключ",
+      "parent": "wall",
+      "x": 28,
+      "y": 467,
+      "left": 9,
+      "top": 241
+    },
+    {
+      "key": "obj06",
+      "name": "Часы",
+      "parent": "wall",
+      "x": 117,
+      "y": 472,
+      "left": 74,
+      "top": 245
+    },
+    {
+      "key": "obj07",
+      "name": "Синие цветы",
+      "parent": "wall",
+      "x": 152,
+      "y": 442,
+      "left": 116,
+      "top": 213
+    },
+    {
+      "key": "obj08",
+      "name": "Золотая сфера",
+      "parent": "wall",
+      "x": 366,
+      "y": 317,
+      "left": 328,
+      "top": 85
+    },
+    {
+      "key": "obj09",
+      "name": "Песочные часы",
+      "parent": "shelf",
+      "x": 382,
+      "y": 439,
+      "left": 363,
+      "top": 221
+    },
+    {
+      "key": "obj10",
+      "name": "Лестница",
+      "parent": "shelf",
+      "x": 445,
+      "y": 431,
+      "left": 392,
+      "top": 32
+    },
+    {
+      "key": "obj11",
+      "name": "Шляпа",
+      "parent": "shelf",
+      "x": 512,
+      "y": 477,
+      "left": 476,
+      "top": 244
+    },
+    {
+      "key": "obj12",
+      "name": "Глобус",
+      "parent": "window",
+      "x": 247,
+      "y": 515,
+      "left": 201,
+      "top": 271
+    },
+    {
+      "key": "obj13",
+      "name": "Чашка",
+      "parent": "wall",
+      "x": 281,
+      "y": 578,
+      "left": 252,
+      "top": 369
+    },
+    {
+      "key": "obj14",
+      "name": "Полосатая подушка",
+      "parent": "chair",
+      "x": 353,
+      "y": 583,
+      "left": 312,
+      "top": 355
+    },
+    {
+      "key": "obj15",
+      "name": "Плед",
+      "parent": "chair",
+      "x": 396,
+      "y": 605,
+      "left": 365,
+      "top": 387
+    },
+    {
+      "key": "obj16",
+      "name": "Книги у кресла",
+      "parent": "chair",
+      "x": 404,
+      "y": 666,
+      "left": 368,
+      "top": 450
+    },
+    {
+      "key": "obj17",
+      "name": "Свеча",
+      "parent": "fire",
+      "x": 62,
+      "y": 681,
+      "left": 40,
+      "top": 441
+    },
+    {
+      "key": "obj18",
+      "name": "Чернильница",
+      "parent": "desk",
+      "x": 105,
+      "y": 724,
+      "left": 83,
+      "top": 509
+    },
+    {
+      "key": "obj19",
+      "name": "Перо",
+      "parent": "fire",
+      "x": 125,
+      "y": 673,
+      "left": 93,
+      "top": 434
+    },
+    {
+      "key": "obj20",
+      "name": "Шахматы",
+      "parent": "desk",
+      "x": 170,
+      "y": 723,
+      "left": 126,
+      "top": 505
+    },
+    {
+      "key": "obj21",
+      "name": "Свиток",
+      "parent": "desk",
+      "x": 66,
+      "y": 768,
+      "left": 14,
+      "top": 543
+    },
+    {
+      "key": "obj22",
+      "name": "Лупа",
+      "parent": "desk",
+      "x": 132,
+      "y": 765,
+      "left": 105,
+      "top": 556
+    },
+    {
+      "key": "obj23",
+      "name": "Очки",
+      "parent": "desk",
+      "x": 93,
+      "y": 791,
+      "left": 54,
+      "top": 580
+    },
+    {
+      "key": "obj24",
+      "name": "Письма",
+      "parent": "floor",
+      "x": 252,
+      "y": 865,
+      "left": 214,
+      "top": 627
+    },
+    {
+      "key": "obj25",
+      "name": "Книги на сундуке",
+      "parent": "floor",
+      "x": 511,
+      "y": 852,
+      "left": 471,
+      "top": 612
+    }
+  ],
+  "parts": [
+    {
+      "key": "part-wall",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "key": "part-fire",
+      "x": 0,
+      "y": 299
+    },
+    {
+      "key": "part-window",
+      "x": 163,
+      "y": 0
+    },
+    {
+      "key": "part-shelf",
+      "x": 345,
+      "y": 164
+    },
+    {
+      "key": "part-chair",
+      "x": 297,
+      "y": 311
+    },
+    {
+      "key": "part-desk",
+      "x": 0,
+      "y": 501
+    },
+    {
+      "key": "part-chest",
+      "x": 456,
+      "y": 662
+    }
+  ],
+  "decor": [
+    {
+      "key": "decor-leaf",
+      "x": 103,
+      "y": 0
+    },
+    {
+      "key": "decor-ivy",
+      "x": 360,
+      "y": 0
+    },
+    {
+      "key": "decor-moon",
+      "x": 215,
+      "y": 41
+    },
+    {
+      "key": "decor-sun",
+      "x": 279,
+      "y": 76
+    },
+    {
+      "key": "decor-branch",
+      "x": 228,
+      "y": 131
+    },
+    {
+      "key": "decor-star",
+      "x": 245,
+      "y": 35
+    },
+    {
+      "key": "decor-books1",
+      "x": 414,
+      "y": 50
+    },
+    {
+      "key": "decor-books2",
+      "x": 431,
+      "y": 114
+    },
+    {
+      "key": "decor-books3",
+      "x": 346,
+      "y": 183
+    },
+    {
+      "key": "decor-books4",
+      "x": 501,
+      "y": 183
+    },
+    {
+      "key": "decor-books5",
+      "x": 486,
+      "y": 322
+    },
+    {
+      "key": "decor-books6",
+      "x": 353,
+      "y": 270
+    },
+    {
+      "key": "decor-wedge",
+      "x": 305,
+      "y": 309
+    },
+    {
+      "key": "decor-firewood",
+      "x": 139,
+      "y": 414
+    },
+    {
+      "key": "decor-tools",
+      "x": 183,
+      "y": 366
+    },
+    {
+      "key": "decor-flower",
+      "x": 54,
+      "y": 335
+    },
+    {
+      "key": "decor-planter",
+      "x": 9,
+      "y": 435
+    },
+    {
+      "key": "decor-books7",
+      "x": 50,
+      "y": 274
+    },
+    {
+      "key": "decor-rugedge",
+      "x": 286,
+      "y": 613
+    },
+    {
+      "key": "decor-lock",
+      "x": 466,
+      "y": 723
+    },
+    {
+      "key": "decor-cushion",
+      "x": 312,
+      "y": 329
+    },
+    {
+      "key": "decor-lampstand",
+      "x": 244,
+      "y": 398
+    },
+    {
+      "key": "decor-trunk",
+      "x": 494,
+      "y": 480
+    },
+    {
+      "key": "decor-ivy2",
+      "x": 20,
+      "y": 671
+    }
+  ],
+  "lanes": [
+    174,
+    488,
+    685
+  ]
+}

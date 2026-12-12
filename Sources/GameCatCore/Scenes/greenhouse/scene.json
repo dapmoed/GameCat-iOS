@@ -1,0 +1,383 @@
+{
+  "items": [
+    {
+      "key": "obj00",
+      "name": "Фонарь",
+      "parent": "greenery",
+      "x": 401,
+      "y": 293,
+      "left": 360,
+      "top": 37
+    },
+    {
+      "key": "obj01",
+      "name": "Клетка",
+      "parent": "greenery",
+      "x": 353,
+      "y": 391,
+      "left": 317,
+      "top": 120
+    },
+    {
+      "key": "obj02",
+      "name": "Термометр",
+      "parent": "greenery",
+      "x": 300,
+      "y": 421,
+      "left": 282,
+      "top": 189
+    },
+    {
+      "key": "obj03",
+      "name": "Подвесные цветы",
+      "parent": "greenery",
+      "x": 199,
+      "y": 354,
+      "left": 125,
+      "top": 111
+    },
+    {
+      "key": "obj04",
+      "name": "Шляпа",
+      "parent": "chair",
+      "x": 148,
+      "y": 565,
+      "left": 96,
+      "top": 322
+    },
+    {
+      "key": "obj05",
+      "name": "Подушка",
+      "parent": "chair",
+      "x": 108,
+      "y": 619,
+      "left": 56,
+      "top": 400
+    },
+    {
+      "key": "obj06",
+      "name": "Лейка",
+      "parent": "table",
+      "x": 218,
+      "y": 604,
+      "left": 167,
+      "top": 356
+    },
+    {
+      "key": "obj07",
+      "name": "Тюльпаны",
+      "parent": "greenery",
+      "x": 339,
+      "y": 533,
+      "left": 285,
+      "top": 295
+    },
+    {
+      "key": "obj08",
+      "name": "Кувшин",
+      "parent": "greenery",
+      "x": 334,
+      "y": 582,
+      "left": 293,
+      "top": 372
+    },
+    {
+      "key": "obj09",
+      "name": "Перчатки",
+      "parent": "table",
+      "x": 285,
+      "y": 639,
+      "left": 233,
+      "top": 421
+    },
+    {
+      "key": "obj10",
+      "name": "Красная книга",
+      "parent": "table",
+      "x": 341,
+      "y": 616,
+      "left": 286,
+      "top": 412
+    },
+    {
+      "key": "obj11",
+      "name": "Резиновые сапоги",
+      "parent": "floor",
+      "x": 79,
+      "y": 744,
+      "left": 36,
+      "top": 490
+    },
+    {
+      "key": "obj12",
+      "name": "Ведро",
+      "parent": "floor",
+      "x": 166,
+      "y": 740,
+      "left": 130,
+      "top": 491
+    },
+    {
+      "key": "obj13",
+      "name": "Апельсин на полу",
+      "parent": "floor",
+      "x": 132,
+      "y": 805,
+      "left": 109,
+      "top": 587
+    },
+    {
+      "key": "obj14",
+      "name": "Вилка для сада",
+      "parent": "floor",
+      "x": 93,
+      "y": 830,
+      "left": 42,
+      "top": 598
+    },
+    {
+      "key": "obj15",
+      "name": "Совок",
+      "parent": "floor",
+      "x": 67,
+      "y": 869,
+      "left": 10,
+      "top": 622
+    },
+    {
+      "key": "obj16",
+      "name": "Малый горшок",
+      "parent": "floor",
+      "x": 370,
+      "y": 698,
+      "left": 337,
+      "top": 462
+    },
+    {
+      "key": "obj17",
+      "name": "Клубника",
+      "parent": "floor",
+      "x": 430,
+      "y": 752,
+      "left": 375,
+      "top": 495
+    },
+    {
+      "key": "obj18",
+      "name": "Шланг",
+      "parent": "floor",
+      "x": 393,
+      "y": 806,
+      "left": 326,
+      "top": 574
+    },
+    {
+      "key": "obj19",
+      "name": "Большой горшок",
+      "parent": "bottom",
+      "x": 498,
+      "y": 896,
+      "left": 446,
+      "top": 648
+    }
+  ],
+  "parts": [
+    {
+      "key": "part-greenery",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "key": "part-bench",
+      "x": 410,
+      "y": 326
+    },
+    {
+      "key": "part-chair",
+      "x": 38,
+      "y": 333
+    },
+    {
+      "key": "part-table",
+      "x": 153,
+      "y": 411
+    },
+    {
+      "key": "part-tree",
+      "x": 429,
+      "y": 65
+    },
+    {
+      "key": "part-pots",
+      "x": 0,
+      "y": 405
+    },
+    {
+      "key": "part-bottom",
+      "x": 474,
+      "y": 636
+    }
+  ],
+  "decor": [
+    {
+      "key": "decor-ivy",
+      "x": 59,
+      "y": 13
+    },
+    {
+      "key": "decor-wisteria",
+      "x": 13,
+      "y": 59
+    },
+    {
+      "key": "decor-leaf",
+      "x": 95,
+      "y": 121
+    },
+    {
+      "key": "decor-cactus",
+      "x": 179,
+      "y": 247
+    },
+    {
+      "key": "decor-pot",
+      "x": 198,
+      "y": 302
+    },
+    {
+      "key": "decor-small-cactus",
+      "x": 206,
+      "y": 236
+    },
+    {
+      "key": "decor-palms",
+      "x": 21,
+      "y": 163
+    },
+    {
+      "key": "decor-lavender",
+      "x": 232,
+      "y": 297
+    },
+    {
+      "key": "decor-flowers",
+      "x": 25,
+      "y": 363
+    },
+    {
+      "key": "decor-fruit1",
+      "x": 444,
+      "y": 171
+    },
+    {
+      "key": "decor-fruit2",
+      "x": 470,
+      "y": 121
+    },
+    {
+      "key": "decor-fruit3",
+      "x": 491,
+      "y": 162
+    },
+    {
+      "key": "decor-fruit4",
+      "x": 494,
+      "y": 74
+    },
+    {
+      "key": "decor-pot1",
+      "x": 423,
+      "y": 317
+    },
+    {
+      "key": "decor-pot2",
+      "x": 463,
+      "y": 332
+    },
+    {
+      "key": "decor-pot3",
+      "x": 509,
+      "y": 349
+    },
+    {
+      "key": "decor-roses",
+      "x": 420,
+      "y": 243
+    },
+    {
+      "key": "decor-daisies",
+      "x": 505,
+      "y": 489
+    },
+    {
+      "key": "decor-tile",
+      "x": 197,
+      "y": 691
+    },
+    {
+      "key": "decor-beam",
+      "x": 323,
+      "y": 4
+    },
+    {
+      "key": "decor-frame",
+      "x": 195,
+      "y": 223
+    },
+    {
+      "key": "decor-grass",
+      "x": 77,
+      "y": 286
+    },
+    {
+      "key": "decor-vines",
+      "x": 4,
+      "y": 581
+    },
+    {
+      "key": "decor-shrub",
+      "x": 479,
+      "y": 634
+    },
+    {
+      "key": "decor-green-pot",
+      "x": 279,
+      "y": 376
+    },
+    {
+      "key": "decor-blooms",
+      "x": 494,
+      "y": 290
+    },
+    {
+      "key": "decor-orange-blossom",
+      "x": 444,
+      "y": 121
+    },
+    {
+      "key": "decor-edge",
+      "x": 368,
+      "y": 748
+    },
+    {
+      "key": "decor-arch",
+      "x": 299,
+      "y": 28
+    },
+    {
+      "key": "decor-chain",
+      "x": 387,
+      "y": 0
+    },
+    {
+      "key": "decor-fern",
+      "x": 21,
+      "y": 235
+    }
+  ],
+  "lanes": [
+    121,
+    462,
+    656
+  ]
+}

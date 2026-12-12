@@ -142,13 +142,14 @@ public func updateWaves(_ state: GameState, _ dt: Double) {
 
     let rule = Campaign.rule(state.wave.room)
     let difficultyDelta = difficultyOffset(state.difficulty)
-    let limit = rule.enemyLimit + difficultyDelta
+    // В перспективных комнатах путь от мебели до ковра короче.
+    let limit = (state.artwork == nil ? rule.enemyLimit : min(3, rule.enemyLimit)) + difficultyDelta
     let ordinaryCount = state.enemies.filter { $0.kind != WAVES.boss.kind }.count
     state.wave.nextSpawnIn -= dt
     if state.wave.nextSpawnIn <= 0 {
         if ordinaryCount < limit { spawnWaveEnemy(state) }
         // Не копим очередь выходов, пока поле заполнено.
-        state.wave.nextSpawnIn = rule.interval
+        state.wave.nextSpawnIn = state.artwork == nil ? rule.interval : rule.interval + 1.5
     }
     if shouldSpawnBoss(state) { _ = spawnBoss(state) }
 }

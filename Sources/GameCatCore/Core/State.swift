@@ -371,7 +371,7 @@ public final class GameState: Codable {
         roomFound = 0
         roomOffer = []
         roomUpgradeSelected = false
-        itemsByRoom = [.kitchen: 0, .pantry: 0, .attic: 0]
+        itemsByRoom = Dictionary(uniqueKeysWithValues: RoomId.allCases.map { ($0, 0) })
         roomEnemyScore = 0
         hintItemId = nil
         hintStartedAt = 0

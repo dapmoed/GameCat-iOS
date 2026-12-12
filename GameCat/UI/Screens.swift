@@ -184,6 +184,8 @@ final class Screens: UIView {
         case .rooms:
             text("Начать с комнаты", 27)
             for room in RoomId.allCases {
+                if room == .kitchen { text("Глава 1 · Дом") }
+                if room == .library { text("Глава 2 · Новое крыло") }
                 let open = game.profile.isOpened(room)
                 let name = ROOM_NAMES.name(room)
                 let count = Campaign.route(from: room).reduce(0) { $0 + $1.goal }
@@ -295,6 +297,12 @@ final class Screens: UIView {
         let mode = s.mixedDifficulty == true ? "Смешанная" : DIFFICULTIES.name(s.difficulty)
         text("\(ROOM_NAMES.name(s.startingRoom)) · \(mode)", 15)
         text(game.isNewRecord ? "Новый рекорд · \(game.record)" : "Рекорд · \(game.record)")
+        if game.screen == .won, let room = Campaign.unlockAfter(s.wave.room), game.profile.isOpened(room) {
+            button("nextChapter", "Дальше · " + ROOM_NAMES.name(room), primary: true) {
+                $0.game.selectStartRoom(room)
+                $0.game.startNewGame()
+            }
+        }
         button("again", "Ещё раз", primary: true) { $0.game.startNewGame() }
         button("score", "Как начислены очки") { $0.navigate(.score) }
         button("menu", "В меню") { $0.game.returnToMenu() }

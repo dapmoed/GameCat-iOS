@@ -64,11 +64,14 @@ extension SceneTests {
 
 extension SceneTests {
     func testEveryLayerAndTarget() throws {
-        for room in RoomId.allCases where RoomArtwork.load(room) != nil {
+        for room in RoomId.allCases {
             let state = newRun(seed: 1, difficulty: .normal, room: room)
             let art = try XCTUnwrap(state.artwork)
             state.phase = .fight
             XCTAssertEqual(Set(state.items.map(\.kind)), Set(FINDS.roomFinds[room] ?? []))
+            for obj in art.items {
+                XCTAssertGreaterThan(jsHypot(Double(obj.x)-270, Double(obj.y)-state.homeY), 50, obj.name)
+            }
             let files = ["floor"] + (art.parts + art.decor).map(\.key)
                 + art.items.flatMap { ["item-" + $0.key, "shadow-" + $0.key, "hint-" + $0.key] }
             for file in files {
@@ -115,5 +118,31 @@ extension SceneTests {
             XCTAssertEqual(copy.searchGoals.map(\.key),goals.map(\.key))
         }
         XCTAssertEqual(visited.count,art.items.count)
+    }
+}
+
+extension SceneTests {
+    func testEveryStartIsPlayable() throws {
+        for start in RoomId.allCases {
+            let route = Campaign.route(from: start)
+            let s = newRun(seed: 123, difficulty: .normal, room: start)
+            XCTAssertTrue([45, 30, 15].contains(roomProgress(s).totalInRun))
+            for rule in route {
+                XCTAssertEqual(s.wave.room, rule.id)
+                let art = try XCTUnwrap(s.artwork)
+                XCTAssertGreaterThanOrEqual(art.items.count + art.decor.count, 50)
+                XCTAssertEqual(s.searchGoals.count, 15)
+                XCTAssertEqual(Set(s.searchGoals.map(\.name)).count, 15)
+                advance(s, 2)
+                for target in s.items {
+                    XCTAssertEqual(targetAt(s,target.x,target.y), .item(id: target.id))
+                    XCTAssertNotNil(applyItem(s, target.id))
+                }
+                if s.phase == .upgrade { XCTAssertTrue(chooseRoomUpgrade(s, s.roomOffer[0])) }
+            }
+            XCTAssertEqual(s.phase, .won)
+            XCTAssertEqual(s.stats.itemsUsed, 15 * route.count)
+            XCTAssertEqual(s.stats.wavesCleared, route.count)
+        }
     }
 }

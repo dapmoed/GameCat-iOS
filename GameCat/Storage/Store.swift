@@ -133,6 +133,12 @@ enum Store {
         var result = profile
         result.medals = max(0, profile.medals)
         if !result.isOpened(.kitchen) { result.unlock(.kitchen) }
+        // Открытый чердак сам по себе не подтверждает завершение главы.
+        if !result.isOpened(.library), let data = profile.checkpoint,
+           let saved = try? Checkpoint.read(data), saved.state.phase == .won,
+           saved.rewards.contains(where: { $0.room == .attic }) {
+            result.unlock(.library)
+        }
         result.permanentUpgrades = [:]
         for id in Profile.permanentUpgradeIDs {
             let level = min(Profile.limit(id), profile.level(of: id))

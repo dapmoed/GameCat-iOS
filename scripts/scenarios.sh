@@ -8,6 +8,7 @@ if (( ! $# )); then
 fi
 for scenario in "$@"; do
   case "$scenario" in
+    chapters) run_scenario bothChapters; run_scenario resumeAnnex ;;
     restore) run_scenario saveFight; run_scenario resumeFight; run_scenario fullGame; run_scenario resumeVictory ;;
     unlock) run_scenario unlockKitchen; run_scenario resumePantry ;;
     menu|pause|profile|lockedRoom|fullGame|restart|defeat|combat|layout|hint|search) run_scenario "$scenario" ;;

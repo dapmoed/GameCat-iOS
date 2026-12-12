@@ -270,11 +270,9 @@ public func runMany(
         averageScore: average(results.map { $0.score }),
         averageItemsUsed: average(results.map { Double($0.itemsUsed) }),
         averageSeconds: average(results.map { $0.seconds }),
-        averageItemsByRoom: [
-            .kitchen: average(results.map { Double($0.itemsByRoom[.kitchen] ?? 0) }),
-            .pantry: average(results.map { Double($0.itemsByRoom[.pantry] ?? 0) }),
-            .attic: average(results.map { Double($0.itemsByRoom[.attic] ?? 0) }),
-        ]
+        averageItemsByRoom: Dictionary(uniqueKeysWithValues: RoomId.allCases.map { room in
+            (room, average(results.map { Double($0.itemsByRoom[room] ?? 0) }))
+        })
     )
 }
 

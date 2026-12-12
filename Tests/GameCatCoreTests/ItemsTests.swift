@@ -76,7 +76,7 @@ final class ItemsTests: XCTestCase {
     /// Во всех трёх комнатах сорок пять разных вещей.
     func test_во_всех_трёх_комнатах_сорок_пять_разных_вещей() {
         let all = RoomId.allCases.flatMap { FINDS.roomFinds[$0] ?? [] }
-        XCTAssertEqual(all.count, 45)
-        XCTAssertEqual(Set(all).count, 45)
+        XCTAssertEqual(all.count, 90)
+        XCTAssertEqual(Set(all).count, 90)
     }
 }

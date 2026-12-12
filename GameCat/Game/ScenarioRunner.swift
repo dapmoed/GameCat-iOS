@@ -31,7 +31,8 @@ final class ScenarioRunner {
         case lockedRoom
         case unlockKitchen
         case resumePantry
-        case touches, layout, search, hint
+        case touches, layout, search, hint, shotPantry, shotAttic
+        case bothChapters, resumeAnnex, shotLibrary, shotWorkshop, shotGreenhouse
         case shotMenu
         case combat, saveFight, resumeFight, resumeVictory
         /// Кнопка «Ещё раз» на экране итога.
@@ -100,7 +101,7 @@ final class ScenarioRunner {
 
     /// Только отдельная установка QA. Два запуска unlock составляют один тест.
     static func prepareFixture() {
-        guard let scenario = scenarioByLaunch(), ![.resumePantry, .resumeFight, .resumeVictory].contains(scenario) else { return }
+        guard let scenario = scenarioByLaunch(), ![.resumePantry, .resumeFight, .resumeVictory, .resumeAnnex].contains(scenario) else { return }
         Store.saveSettings(.default)
         Store.saveProfile(.empty)
     }
@@ -267,6 +268,10 @@ final class ScenarioRunner {
         }
     }
 
+    private static func controllerCounts(_ state: GameState) -> Bool {
+        Campaign.route(from: state.startingRoom).allSatisfy { state.itemsByRoom[$0.id] == $0.goal }
+    }
+
     /// Действия сценариев.
     private static func actions(for scenario: Scenario) -> [Action] {
         switch scenario {
@@ -310,10 +315,10 @@ final class ScenarioRunner {
                 .check("победа", { $0.screen == .won && $0.state.phase == .won }),
                 .check("45 находок", { $0.state.stats.itemsUsed == 45 }),
                 .check("по 15 в каждой комнате", {
-                    $0.state.itemsByRoom == [.kitchen: 15, .pantry: 15, .attic: 15]
+                    controllerCounts($0.state)
                 }),
                 .check("начислено ровно 6 медалей", { $0.profile.medals == 6 }),
-                .check("открыты все комнаты", { RoomId.allCases.allSatisfy($0.profile.isOpened) }),
+                .check("открыта вторая глава", { $0.profile.isOpened(.library) && !$0.profile.isOpened(.workshop) }),
                 .check("очки считаются", { scoreBreakdown($0.state).total > 0 }),
                 .check("комнаты пройдены", { $0.state.stats.wavesCleared == 3 }),
                 .autopilot(false),
@@ -518,6 +523,60 @@ final class ScenarioRunner {
                 .press("play"),
                 .waitUntil("поиск", timeout: 10, { $0.state.phase == .fight }),
                 .burst,
+                .holdFrame,
+            ]
+        case .bothChapters, .shotLibrary, .shotWorkshop, .shotGreenhouse:
+            var steps: [Action] = [
+                .press("play"), .autopilot(true),
+                .waitUntil("первая глава", timeout: 100, { $0.screen == .won }),
+                .autopilot(false),
+                .check("открыта только библиотека", {
+                    $0.profile.isOpened(.library) && !$0.profile.isOpened(.workshop) && $0.profile.medals == 6
+                }),
+                .press("nextChapter"),
+                .check("новая партия второй главы", {
+                    $0.state.startingRoom == .library && roomProgress($0.state).totalInRun == 45
+                }),
+                .autopilot(true),
+            ]
+            if scenario != .bothChapters {
+                let room: RoomId = scenario == .shotLibrary ? .library : (scenario == .shotWorkshop ? .workshop : .greenhouse)
+                steps += [
+                    .waitUntil("вход", timeout: 100, { $0.state.wave.room == room }),
+                    .autopilot(false),
+                    .waitUntil("начало поиска", timeout: 10, { $0.state.phase == .fight }),
+                    .check("15 целей", { $0.state.searchGoals.count == 15 && $0.state.roomFound == 0 }),
+                    .holdFrame,
+                ]
+            } else {
+                steps += [
+                    .waitUntil("вторая глава", timeout: 100, { $0.screen == .won }),
+                    .autopilot(false),
+                    .check("все комнаты, обе главы", {
+                        controllerCounts($0.state) && $0.profile.medals == 12 && RoomId.allCases.allSatisfy($0.profile.isOpened)
+                    }), .finish,
+                ]
+            }
+            return steps
+        case .resumeAnnex:
+            return [
+                .check("сохранён итог второй главы", {
+                    $0.screen == .won && $0.state.wave.room == .greenhouse && $0.profile.medals == 12
+                }),
+                .press("menu"), .press("rooms"), .press("room.workshop"), .press("back"), .press("play"),
+                .check("маршрут из двух комнат", { roomProgress($0.state).totalInRun == 30 }),
+                .finish,
+            ]
+        case .shotPantry, .shotAttic:
+            let target: RoomId = scenario == .shotPantry ? .pantry : .attic
+            return [
+                .press("play"), .autopilot(true),
+                .waitUntil("переход в комнату", timeout: 100, { $0.state.wave.room == target }),
+                .autopilot(false),
+                .waitUntil("поиск", timeout: 10, { $0.state.phase == .fight }),
+                .check("полный список и нет контура", {
+                    $0.state.searchGoals.count == 15 && $0.state.roomFound == 0 && $0.state.hintItemId == nil
+                }),
                 .holdFrame,
             ]
         case .search, .hint:

@@ -1,0 +1,450 @@
+{
+  "items": [
+    {
+      "key": "obj00",
+      "name": "Цепной фонарь",
+      "parent": "wall",
+      "x": 238,
+      "y": 287,
+      "left": 211,
+      "top": 44
+    },
+    {
+      "key": "obj01",
+      "name": "Сосиски",
+      "parent": "wall",
+      "x": 291,
+      "y": 276,
+      "left": 270,
+      "top": 36
+    },
+    {
+      "key": "obj02",
+      "name": "Ветчина",
+      "parent": "wall",
+      "x": 391,
+      "y": 256,
+      "left": 371,
+      "top": 24
+    },
+    {
+      "key": "obj03",
+      "name": "Травы",
+      "parent": "wall",
+      "x": 438,
+      "y": 250,
+      "left": 412,
+      "top": 16
+    },
+    {
+      "key": "obj04",
+      "name": "Шляпа",
+      "parent": "wall",
+      "x": 169,
+      "y": 379,
+      "left": 131,
+      "top": 134
+    },
+    {
+      "key": "obj05",
+      "name": "Лаванда",
+      "parent": "wall",
+      "x": 228,
+      "y": 415,
+      "left": 203,
+      "top": 154
+    },
+    {
+      "key": "obj06",
+      "name": "Ключ",
+      "parent": "wall",
+      "x": 158,
+      "y": 472,
+      "left": 147,
+      "top": 258
+    },
+    {
+      "key": "obj07",
+      "name": "Совок",
+      "parent": "wall",
+      "x": 204,
+      "y": 533,
+      "left": 182,
+      "top": 271
+    },
+    {
+      "key": "obj08",
+      "name": "Фонарь на окне",
+      "parent": "window",
+      "x": 47,
+      "y": 477,
+      "left": 22,
+      "top": 235
+    },
+    {
+      "key": "obj09",
+      "name": "Букет в вазе",
+      "parent": "window",
+      "x": 96,
+      "y": 453,
+      "left": 62,
+      "top": 213
+    },
+    {
+      "key": "obj10",
+      "name": "Медный котелок",
+      "parent": "shelves",
+      "x": 275,
+      "y": 350,
+      "left": 246,
+      "top": 133
+    },
+    {
+      "key": "obj11",
+      "name": "Синий кувшин",
+      "parent": "wall",
+      "x": 366,
+      "y": 336,
+      "left": 346,
+      "top": 105
+    },
+    {
+      "key": "obj12",
+      "name": "Белый кувшин",
+      "parent": "wall",
+      "x": 407,
+      "y": 336,
+      "left": 387,
+      "top": 122
+    },
+    {
+      "key": "obj13",
+      "name": "Корзинка",
+      "parent": "wall",
+      "x": 440,
+      "y": 326,
+      "left": 415,
+      "top": 100
+    },
+    {
+      "key": "obj14",
+      "name": "Персики в банке",
+      "parent": "shelves",
+      "x": 362,
+      "y": 401,
+      "left": 341,
+      "top": 177
+    },
+    {
+      "key": "obj15",
+      "name": "Связка лука",
+      "parent": "wall",
+      "x": 479,
+      "y": 408,
+      "left": 457,
+      "top": 154
+    },
+    {
+      "key": "obj16",
+      "name": "Чеснок",
+      "parent": "wall",
+      "x": 519,
+      "y": 423,
+      "left": 501,
+      "top": 148
+    },
+    {
+      "key": "obj17",
+      "name": "Весы",
+      "parent": "shelves",
+      "x": 312,
+      "y": 533,
+      "left": 248,
+      "top": 306
+    },
+    {
+      "key": "obj18",
+      "name": "Сыр",
+      "parent": "shelves",
+      "x": 386,
+      "y": 537,
+      "left": 353,
+      "top": 319
+    },
+    {
+      "key": "obj19",
+      "name": "Палочки корицы",
+      "parent": "shelves",
+      "x": 443,
+      "y": 525,
+      "left": 417,
+      "top": 302
+    },
+    {
+      "key": "obj20",
+      "name": "Фартук",
+      "parent": "floor",
+      "x": 494,
+      "y": 587,
+      "left": 462,
+      "top": 263
+    },
+    {
+      "key": "obj21",
+      "name": "Жестянка",
+      "parent": "steps",
+      "x": 62,
+      "y": 612,
+      "left": 42,
+      "top": 397
+    },
+    {
+      "key": "obj22",
+      "name": "Бутылка",
+      "parent": "floor",
+      "x": 155,
+      "y": 579,
+      "left": 138,
+      "top": 323
+    },
+    {
+      "key": "obj23",
+      "name": "Яблоко на ступени",
+      "parent": "steps",
+      "x": 162,
+      "y": 656,
+      "left": 144,
+      "top": 444
+    },
+    {
+      "key": "obj24",
+      "name": "Тыква",
+      "parent": "barrel",
+      "x": 275,
+      "y": 699,
+      "left": 223,
+      "top": 464
+    },
+    {
+      "key": "obj25",
+      "name": "Крынка с узором",
+      "parent": "sacks",
+      "x": 335,
+      "y": 666,
+      "left": 305,
+      "top": 418
+    },
+    {
+      "key": "obj26",
+      "name": "Метла",
+      "parent": "floor",
+      "x": 515,
+      "y": 735,
+      "left": 472,
+      "top": 310
+    },
+    {
+      "key": "obj27",
+      "name": "Ведро",
+      "parent": "floor",
+      "x": 146,
+      "y": 872,
+      "left": 93,
+      "top": 618
+    }
+  ],
+  "parts": [
+    {
+      "key": "part-wall",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "key": "part-window",
+      "x": 6,
+      "y": 86
+    },
+    {
+      "key": "part-shelves",
+      "x": 240,
+      "y": 151
+    },
+    {
+      "key": "part-barrel",
+      "x": 175,
+      "y": 371
+    },
+    {
+      "key": "part-sacks",
+      "x": 291,
+      "y": 380
+    },
+    {
+      "key": "part-steps",
+      "x": 0,
+      "y": 419
+    },
+    {
+      "key": "part-crate",
+      "x": 412,
+      "y": 480
+    },
+    {
+      "key": "part-box",
+      "x": 0,
+      "y": 546
+    },
+    {
+      "key": "part-case",
+      "x": 473,
+      "y": 614
+    }
+  ],
+  "decor": [
+    {
+      "key": "decor-plant",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "key": "decor-vine",
+      "x": 87,
+      "y": 0
+    },
+    {
+      "key": "decor-beam",
+      "x": 262,
+      "y": 3
+    },
+    {
+      "key": "decor-book",
+      "x": 255,
+      "y": 309
+    },
+    {
+      "key": "decor-hook",
+      "x": 156,
+      "y": 110
+    },
+    {
+      "key": "decor-jar1",
+      "x": 254,
+      "y": 198
+    },
+    {
+      "key": "decor-jar2",
+      "x": 283,
+      "y": 191
+    },
+    {
+      "key": "decor-jar3",
+      "x": 315,
+      "y": 200
+    },
+    {
+      "key": "decor-jar4",
+      "x": 388,
+      "y": 190
+    },
+    {
+      "key": "decor-jar5",
+      "x": 413,
+      "y": 194
+    },
+    {
+      "key": "decor-jar6",
+      "x": 256,
+      "y": 256
+    },
+    {
+      "key": "decor-jar7",
+      "x": 284,
+      "y": 245
+    },
+    {
+      "key": "decor-jar8",
+      "x": 320,
+      "y": 258
+    },
+    {
+      "key": "decor-jar9",
+      "x": 346,
+      "y": 265
+    },
+    {
+      "key": "decor-jar10",
+      "x": 375,
+      "y": 255
+    },
+    {
+      "key": "decor-jar11",
+      "x": 402,
+      "y": 248
+    },
+    {
+      "key": "decor-jar12",
+      "x": 434,
+      "y": 249
+    },
+    {
+      "key": "decor-sack1",
+      "x": 295,
+      "y": 392
+    },
+    {
+      "key": "decor-sack2",
+      "x": 348,
+      "y": 402
+    },
+    {
+      "key": "decor-bag",
+      "x": 406,
+      "y": 419
+    },
+    {
+      "key": "decor-ivy",
+      "x": 32,
+      "y": 691
+    },
+    {
+      "key": "decor-apples",
+      "x": 13,
+      "y": 553
+    },
+    {
+      "key": "decor-spout",
+      "x": 248,
+      "y": 435
+    },
+    {
+      "key": "decor-wheat",
+      "x": 489,
+      "y": 83
+    },
+    {
+      "key": "decor-cloth",
+      "x": 448,
+      "y": 494
+    },
+    {
+      "key": "decor-rag",
+      "x": 73,
+      "y": 564
+    },
+    {
+      "key": "decor-fork",
+      "x": 209,
+      "y": 139
+    },
+    {
+      "key": "decor-rugedge",
+      "x": 217,
+      "y": 642
+    }
+  ],
+  "lanes": [
+    155,
+    465,
+    692
+  ]
+}

@@ -1,0 +1,428 @@
+{
+  "items": [
+    {
+      "key": "obj00",
+      "name": "Паутина",
+      "parent": "wall",
+      "x": 70,
+      "y": 215,
+      "left": 40,
+      "top": 0
+    },
+    {
+      "key": "obj01",
+      "name": "Флажки",
+      "parent": "wall",
+      "x": 228,
+      "y": 298,
+      "left": 125,
+      "top": 50
+    },
+    {
+      "key": "obj02",
+      "name": "Самолёт",
+      "parent": "wall",
+      "x": 374,
+      "y": 273,
+      "left": 319,
+      "top": 43
+    },
+    {
+      "key": "obj03",
+      "name": "Часы",
+      "parent": "wall",
+      "x": 477,
+      "y": 305,
+      "left": 443,
+      "top": 52
+    },
+    {
+      "key": "obj04",
+      "name": "Ваза с цветами",
+      "parent": "shelves",
+      "x": 112,
+      "y": 366,
+      "left": 88,
+      "top": 135
+    },
+    {
+      "key": "obj05",
+      "name": "Глобус",
+      "parent": "shelves",
+      "x": 60,
+      "y": 426,
+      "left": 35,
+      "top": 204
+    },
+    {
+      "key": "obj06",
+      "name": "Звёздная сфера",
+      "parent": "wall",
+      "x": 181,
+      "y": 410,
+      "left": 153,
+      "top": 190
+    },
+    {
+      "key": "obj07",
+      "name": "Синий флакон",
+      "parent": "wall",
+      "x": 222,
+      "y": 450,
+      "left": 209,
+      "top": 227
+    },
+    {
+      "key": "obj08",
+      "name": "Шляпка",
+      "parent": "wall",
+      "x": 420,
+      "y": 373,
+      "left": 387,
+      "top": 152
+    },
+    {
+      "key": "obj09",
+      "name": "Шарф",
+      "parent": "wall",
+      "x": 408,
+      "y": 441,
+      "left": 380,
+      "top": 205
+    },
+    {
+      "key": "obj10",
+      "name": "Телескоп",
+      "parent": "window",
+      "x": 277,
+      "y": 423,
+      "left": 233,
+      "top": 205
+    },
+    {
+      "key": "obj11",
+      "name": "Скрипка",
+      "parent": "chest",
+      "x": 367,
+      "y": 560,
+      "left": 333,
+      "top": 279
+    },
+    {
+      "key": "obj12",
+      "name": "Подушка с цветами",
+      "parent": "chair",
+      "x": 174,
+      "y": 596,
+      "left": 130,
+      "top": 370
+    },
+    {
+      "key": "obj13",
+      "name": "Конь-качалка",
+      "parent": "wall",
+      "x": 302,
+      "y": 607,
+      "left": 244,
+      "top": 353
+    },
+    {
+      "key": "obj14",
+      "name": "Фонарь",
+      "parent": "chair",
+      "x": 32,
+      "y": 652,
+      "left": 0,
+      "top": 381
+    },
+    {
+      "key": "obj15",
+      "name": "Чашка",
+      "parent": "floor",
+      "x": 65,
+      "y": 720,
+      "left": 34,
+      "top": 506
+    },
+    {
+      "key": "obj16",
+      "name": "Жестяная банка",
+      "parent": "box",
+      "x": 35,
+      "y": 793,
+      "left": 2,
+      "top": 561
+    },
+    {
+      "key": "obj17",
+      "name": "Лупа",
+      "parent": "trunk",
+      "x": 460,
+      "y": 647,
+      "left": 436,
+      "top": 433
+    },
+    {
+      "key": "obj18",
+      "name": "Жемчуг",
+      "parent": "trunk",
+      "x": 444,
+      "y": 691,
+      "left": 417,
+      "top": 472
+    },
+    {
+      "key": "obj19",
+      "name": "Кукла",
+      "parent": "trunk",
+      "x": 467,
+      "y": 759,
+      "left": 416,
+      "top": 505
+    },
+    {
+      "key": "obj20",
+      "name": "Машинка",
+      "parent": "floor",
+      "x": 383,
+      "y": 793,
+      "left": 336,
+      "top": 572
+    },
+    {
+      "key": "obj21",
+      "name": "Клубок",
+      "parent": "floor",
+      "x": 400,
+      "y": 852,
+      "left": 367,
+      "top": 633
+    },
+    {
+      "key": "obj22",
+      "name": "Конверт",
+      "parent": "floor",
+      "x": 181,
+      "y": 857,
+      "left": 139,
+      "top": 642
+    },
+    {
+      "key": "obj23",
+      "name": "Снимок на ковре",
+      "parent": "floor",
+      "x": 181,
+      "y": 894,
+      "left": 138,
+      "top": 683
+    },
+    {
+      "key": "obj24",
+      "name": "Бутылка у ящика",
+      "parent": "box",
+      "x": 22,
+      "y": 921,
+      "left": 0,
+      "top": 665
+    }
+  ],
+  "parts": [
+    {
+      "key": "part-wall",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "key": "part-window",
+      "x": 228,
+      "y": 122
+    },
+    {
+      "key": "part-shelves",
+      "x": 0,
+      "y": 123
+    },
+    {
+      "key": "part-chest",
+      "x": 328,
+      "y": 293
+    },
+    {
+      "key": "part-trunk",
+      "x": 364,
+      "y": 362
+    },
+    {
+      "key": "part-bureau",
+      "x": 138,
+      "y": 284
+    },
+    {
+      "key": "part-chair",
+      "x": 0,
+      "y": 293
+    },
+    {
+      "key": "part-box",
+      "x": 0,
+      "y": 536
+    },
+    {
+      "key": "part-books",
+      "x": 471,
+      "y": 575
+    }
+  ],
+  "decor": [
+    {
+      "key": "decor-moon",
+      "x": 303,
+      "y": 154
+    },
+    {
+      "key": "decor-star",
+      "x": 265,
+      "y": 155
+    },
+    {
+      "key": "decor-glass",
+      "x": 270,
+      "y": 203
+    },
+    {
+      "key": "decor-beam",
+      "x": 149,
+      "y": 21
+    },
+    {
+      "key": "decor-curtain",
+      "x": 1,
+      "y": 126
+    },
+    {
+      "key": "decor-books1",
+      "x": 46,
+      "y": 137
+    },
+    {
+      "key": "decor-books2",
+      "x": 4,
+      "y": 204
+    },
+    {
+      "key": "decor-box1",
+      "x": 105,
+      "y": 218
+    },
+    {
+      "key": "decor-box2",
+      "x": 106,
+      "y": 253
+    },
+    {
+      "key": "decor-plant",
+      "x": 138,
+      "y": 252
+    },
+    {
+      "key": "decor-pot",
+      "x": 178,
+      "y": 259
+    },
+    {
+      "key": "decor-handle",
+      "x": 199,
+      "y": 301
+    },
+    {
+      "key": "decor-rug",
+      "x": 27,
+      "y": 326
+    },
+    {
+      "key": "decor-pillow",
+      "x": 92,
+      "y": 362
+    },
+    {
+      "key": "decor-blanket",
+      "x": 72,
+      "y": 400
+    },
+    {
+      "key": "decor-stand",
+      "x": 264,
+      "y": 341
+    },
+    {
+      "key": "decor-case",
+      "x": 331,
+      "y": 290
+    },
+    {
+      "key": "decor-belt",
+      "x": 490,
+      "y": 335
+    },
+    {
+      "key": "decor-gold",
+      "x": 412,
+      "y": 508
+    },
+    {
+      "key": "decor-bag",
+      "x": 333,
+      "y": 491
+    },
+    {
+      "key": "decor-lace",
+      "x": 68,
+      "y": 617
+    },
+    {
+      "key": "decor-book",
+      "x": 14,
+      "y": 545
+    },
+    {
+      "key": "decor-sheet",
+      "x": 118,
+      "y": 542
+    },
+    {
+      "key": "decor-lid",
+      "x": 450,
+      "y": 396
+    },
+    {
+      "key": "decor-box3",
+      "x": 58,
+      "y": 724
+    },
+    {
+      "key": "decor-carpet",
+      "x": 224,
+      "y": 711
+    },
+    {
+      "key": "decor-frame",
+      "x": 471,
+      "y": 261
+    },
+    {
+      "key": "decor-pile",
+      "x": 484,
+      "y": 632
+    },
+    {
+      "key": "decor-bookcase",
+      "x": 5,
+      "y": 282
+    }
+  ],
+  "lanes": [
+    141,
+    483,
+    693
+  ]
+}

@@ -41,13 +41,46 @@ def emit(room):
     out, review = DST/name, QA/name
     out.mkdir(parents=True, exist_ok=True)
     review.mkdir(parents=True, exist_ok=True)
-    ref = Image.open(room.with_suffix('.png')).convert('RGB').resize(SIZE, Image.Resampling.LANCZOS)
+    def read_image(suffix):
+        if 'sheet' not in spec:
+            raw = Image.open(SRC/(name + suffix + '.png'))
+        else:
+            raw = Image.open(SRC.parent/(spec['sheet'] + suffix + '.png'))
+            x, w = spec['slot'], raw.width // spec.get('columns', 2)
+            raw = raw.crop((w*x, 0, w*(x+1), raw.height))
+        return raw.convert('RGB').resize(SIZE, Image.Resampling.LANCZOS)
+    ref = read_image('')
+    background = np.array(read_image('-clean'))
+    if 'sheet' in spec:
+        normal = np.array([704,1000])/spec.get('grid',[745,1055])
+        for group in ['decor','furniture']:
+            for row in spec[group]:
+                row[1:] = (np.array(row[1:]).reshape(-1,2)*normal).flatten().tolist()
+        spec['items'] = []
+        for i,(title,x,y,*polygon) in enumerate(spec['objects']):
+            cx,cy = np.array([x,y])*normal
+            coords = (np.array(polygon).reshape(-1,2)*normal).flatten().tolist()
+            a,b = np.rint(np.array([cx,cy])*SCALE).astype(int)
+            parent = next((key for key,*area in reversed(spec['furniture']) if mask(area)[b,a]),'floor')
+            spec['items'].append((f'obj{i:02}',title,parent,cx,cy,coords))
     rgb = np.array(ref)
     ref.save(review/'reference.png')
     items, used, bodies = [], np.zeros(SIZE[::-1], np.uint8), []
     for key, title, parent, x, y, coords in spec['items']:
         body = mask(coords)
         cx, cy = np.rint(np.array([x,y])*SCALE).astype(int)
+        if 'sheet' in spec:
+            # The artist's bounds limit the search. Use the clean plate to refine the
+            # contour, rejecting background pixels disconnected from the subject.
+            diff = cv.absdiff(rgb,background).max(axis=2)
+            silhouette = np.uint8((diff > 36) & (body>0))*255
+            silhouette = cv.morphologyEx(silhouette,cv.MORPH_CLOSE,np.ones((5,5),np.uint8))
+            contours,_ = cv.findContours(silhouette,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)
+            refined = np.zeros_like(body)
+            for poly in contours:
+                if cv.contourArea(poly) > 18:
+                    cv.drawContours(refined,[poly],0,255,-1)
+            if refined[cy,cx]: body = refined & body
         assert body[cy,cx] and not used[cy,cx], (name,key,'bad mask')
         body &= ~used
         used |= body
@@ -61,13 +94,8 @@ def emit(room):
         shadow = cv.dilate(body, np.ones((10,10),np.uint8), anchor=(6,6)) & ~taken
         taken |= shadow
         shapes.append(body | shadow)
-    plate = SRC/(name+'-clean.png')
-    if plate.exists():
-        background = np.array(Image.open(plate).convert('RGB').resize(SIZE,Image.Resampling.LANCZOS))
-        clean = rgb.copy()
-        clean[taken>0] = background[taken>0]
-    else:
-        clean = repair(rgb,taken)
+    clean = rgb.copy()
+    clean[taken>0] = background[taken>0]
     # Furniture covers a continuous floor even behind large objects.
     floor = clean.copy()
     floor_mask = np.zeros_like(used)

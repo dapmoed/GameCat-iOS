@@ -464,7 +464,7 @@ final class FrameRenderer: SKNode {
         switch room {
         case .kitchen: return [.cup, .plate]
         case .pantry: return [.jar, .sack]
-        case .attic: return [.box, .spool]
+        case .attic, .library, .workshop, .greenhouse: return [.box, .spool]
         }
     }
 

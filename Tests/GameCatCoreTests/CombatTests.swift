@@ -72,14 +72,14 @@ final class CombatTests: XCTestCase {
         XCTAssertFalse(useYell(s))
         XCTAssertEqual(s.cat.yellCooldown, 0)
         s.phase = .fight
-        let e = spawnEnemy(s, .rat, 270, 260)
+        let e = spawnEnemy(s, .rat, 270, s.homeY - 220)
         XCTAssertFalse(useBall(s, e.id))
         e.y -= 0.1
         XCTAssertTrue(useBall(s, e.id))
         s.cat.ballCooldown = 0
         XCTAssertFalse(canUseAbility(s, .ball))
         s.projectiles = []
-        e.y = 60
+        e.y = s.homeY - 420
         XCTAssertTrue(useBall(s, e.id))
     }
 
@@ -119,7 +119,7 @@ extension CombatTests {
     func testVoiceAndStunRange() {
         let s = newRun(seed: 1, difficulty: .normal, room: .attic)
         s.phase = .fight
-        let e = spawnEnemy(s, .mouse, 460, 480)
+        let e = spawnEnemy(s, .mouse, 460, s.homeY)
         XCTAssertTrue(useYell(s))
         XCTAssertEqual(e.stunUntil, 0)
         s.cat.yellCooldown = 0
@@ -160,7 +160,7 @@ extension CombatTests {
         let s = newRun(seed: 2, difficulty: .normal, room: .pantry)
         s.phase = .fight
         for i in 0...3 {
-            let enemy = spawnEnemy(s, .mouse, 270, 200)
+            let enemy = spawnEnemy(s, .mouse, 270, s.homeY - 280)
             XCTAssertEqual(requestTarget(s, enemy.id), i < 3)
         }
         s.cat.ballCooldown = 0.1

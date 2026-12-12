@@ -16,6 +16,7 @@ public struct RoomArtwork: Sendable {
         let lanes: [Double]
     }
 
+    public let room: RoomId
     public let directory: URL
     public let items: [Object]
     public let parts, decor: [Part]
@@ -30,6 +31,7 @@ public struct RoomArtwork: Sendable {
               let hit = try? Data(contentsOf: url.appendingPathComponent("hit.bin")),
               let cover = try? Data(contentsOf: url.appendingPathComponent("cover.bin")),
               hit.count == 540 * 768, cover.count == hit.count else { return nil }
+        self.room = room
         directory = url
         self.hit = hit
         self.cover = cover
@@ -67,7 +69,7 @@ public struct RoomArtwork: Sendable {
 
 extension GameState {
     public var artwork: RoomArtwork? {
-        guard sceneVersion == 1 else { return nil }
+        guard sceneVersion == 1 || !Campaign.legacyRooms.contains(wave.room) else { return nil }
         return RoomArtwork.load(wave.room)
     }
 }
@@ -79,8 +81,24 @@ public struct SearchGoal: Equatable, Sendable {
 }
 
 extension GameState {
-    public var homeY: Double { artwork == nil ? SCREEN.catY : 720 }
+    public var homeY: Double { artwork?.restY ?? SCREEN.catY }
+}
 
+extension RoomArtwork {
+    public var restY: Double {
+        switch room {
+        case .kitchen: return 720
+        case .pantry: return 844
+        case .attic: return 810
+        case .library: return 764
+        case .workshop: return 857
+        case .greenhouse: return 864
+        }
+    }
+
+}
+
+extension GameState {
     public var searchGoals: [SearchGoal] {
         let art = artwork
         return (searchKeys ?? FINDS.roomFinds[wave.room] ?? []).compactMap { key in

@@ -5,6 +5,9 @@ public enum RoomId: String, CaseIterable, Sendable, Codable {
     case kitchen
     case pantry
     case attic
+    case library
+    case workshop
+    case greenhouse
 }
 
 /// Комнаты по порядку прохождения.
@@ -20,6 +23,7 @@ public enum ROOM_NAMES {
         .kitchen: "Кухня",
         .pantry: "Кладовая",
         .attic: "Чердак",
+        .library: "Библиотека", .workshop: "Мастерская", .greenhouse: "Оранжерея",
     ]
 
     /// Название комнаты для интерфейса.
@@ -356,12 +360,30 @@ public enum Campaign {
         RoomRule(id: .attic, wave: 11, age: .adult, interval: 2, enemyLimit: 5, bossAfter: 10),
     ]
 
+    public static let annex = [
+        RoomRule(id: .library, wave: 16, age: .teen, interval: 3, enemyLimit: 3, bossAfter: nil),
+        RoomRule(id: .workshop, wave: 21, age: .adult, interval: 2.5, enemyLimit: 4, bossAfter: nil),
+        RoomRule(id: .greenhouse, wave: 26, age: .senior, interval: 2, enemyLimit: 5, bossAfter: 10),
+    ]
+    public static let chapters = [home, annex]
+    public static let legacyRooms = home.map(\.id)
+
+    public static func chapter(of room: RoomId) -> [RoomRule] {
+        chapters.first { $0.contains { $0.id == room } } ?? []
+    }
+
+    /// Между главами требуется отдельный старт.
+    public static func unlockAfter(_ room: RoomId) -> RoomId? {
+        let all = chapters.joined()
+        return all.drop(while: { $0.id != room }).dropFirst().first?.id
+    }
+
     public static func route(from room: RoomId) -> [RoomRule] {
-        Array(home.drop { $0.id != room })
+        Array(chapter(of: room).drop { $0.id != room })
     }
 
     public static func rule(_ room: RoomId) -> RoomRule {
-        home.first { $0.id == room }!
+        chapter(of: room).first { $0.id == room }!
     }
 
     public static func next(_ room: RoomId) -> RoomId? {

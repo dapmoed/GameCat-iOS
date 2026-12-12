@@ -115,3 +115,33 @@ extension ProgressTests {
         XCTAssertThrowsError(try Checkpoint.read(Data("bad".utf8)))
     }
 }
+
+extension ProgressTests {
+    func testAnnexOpensOnlyAfterCompletion() throws {
+        var p = Profile.empty
+        p.unlock(.pantry)
+        p.unlock(.attic)
+        p.medals = 11
+        p.permanentUpgrades = ["paws": 2]
+        p.records = ["kitchen.easy": 1234]
+        XCTAssertTrue(Store.saveProfile(p, db))
+        XCTAssertEqual(Store.loadProfile(db), p)
+        XCTAssertFalse(Store.loadProfile(db).isOpened(.library))
+        let s = newRun(seed: 1, difficulty: .normal, room: .attic)
+        advance(s, 2)
+        for item in s.items { _ = applyItem(s, item.id) }
+        p.checkpoint = try Checkpoint.pack(id: UUID(), state: s,
+            rewards: [RoomReward(room: .attic, medals: 2, unlocked: nil)], newRecord: false)
+        db.set(try JSONEncoder().encode(p), forKey: Store.profileKey)
+        let old = try JSONSerialization.jsonObject(with: JSONEncoder().encode(p))
+        let data = try JSONSerialization.data(withJSONObject: ["version": 1, "profile": old])
+        db.set(data, forKey: Store.progressKey)
+        let migrated = Store.loadProfile(db)
+        XCTAssertTrue(migrated.isOpened(.library))
+        XCTAssertEqual(migrated.medals, 11)
+        XCTAssertEqual(migrated.permanentUpgrades, p.permanentUpgrades)
+        XCTAssertEqual(migrated.records, p.records)
+        XCTAssertTrue(Store.saveProfile(migrated, db))
+        XCTAssertEqual(Store.loadProfile(db), migrated)
+    }
+}

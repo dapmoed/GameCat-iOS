@@ -481,7 +481,7 @@ final class GameController {
 
     private func rewardRoom(_ room: RoomId) {
         guard !rewards.contains(where: { $0.room == room }) else { return }
-        let unlocked = Campaign.next(room).flatMap { profile.isOpened($0) ? nil : $0 }
+        let unlocked = Campaign.unlockAfter(room).flatMap { profile.isOpened($0) ? nil : $0 }
         if let unlocked { profile.unlock(unlocked) }
         let reward = RoomReward(room: room, medals: state.roomMedals, unlocked: unlocked)
         rewards.append(reward)

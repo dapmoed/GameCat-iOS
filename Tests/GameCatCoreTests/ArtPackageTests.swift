@@ -115,7 +115,7 @@ final class ArtPackageTests: XCTestCase {
     }
 
     func testДляКаждойНаходкиЕстьФайлВариантИКонтур() {
-        for find in FINDS.all {
+        for find in FINDS.legacy {
             guard let entry = ArtPackageTests.entry("finds", find.kind) else {
                 XCTFail("в манифесте нет находки \(find.kind)")
                 continue
@@ -127,7 +127,7 @@ final class ArtPackageTests: XCTestCase {
     }
 
     func testДляКаждойКомнатыЕстьСвояКартинка() {
-        for room in RoomId.allCases {
+        for room in Campaign.legacyRooms {
             guard let entry = ArtPackageTests.entry("rooms", room.rawValue) else {
                 XCTFail("в манифесте нет комнаты \(room.rawValue)")
                 continue
@@ -201,7 +201,7 @@ final class ArtPackageTests: XCTestCase {
     }
 
     func testУКаждойКомнатыЕстьФонИТриОбманки() {
-        for room in RoomId.allCases {
+        for room in Campaign.legacyRooms {
             guard let entry = ArtPackageTests.entry("rooms", room.rawValue) else {
                 XCTFail("в манифесте нет комнаты \(room.rawValue)")
                 continue
@@ -254,7 +254,7 @@ final class ArtPackageTests: XCTestCase {
         XCTAssertEqual(enemies, Set(EnemyKind.allCases.map(\.rawValue)))
 
         let rooms = Set(ArtPackageTests.section("rooms").compactMap { $0["id"] as? String })
-        XCTAssertEqual(rooms, Set(RoomId.allCases.map(\.rawValue)))
+        XCTAssertEqual(rooms, Set(Campaign.legacyRooms.map(\.rawValue)))
 
         let items = Set(ArtPackageTests.section("items").compactMap { $0["id"] as? String })
         XCTAssertEqual(items, Set(ItemKind.allCases.map(\.rawValue)))
@@ -265,7 +265,7 @@ final class ArtPackageTests: XCTestCase {
     func testНаходокСтолькоСколькоМест() {
         let finds = ArtPackageTests.section("finds")
         XCTAssertEqual(finds.count, 45)
-        for room in RoomId.allCases {
+        for room in Campaign.legacyRooms {
             let count = finds.filter { ($0["room"] as? String) == room.rawValue }.count
             XCTAssertEqual(count, 15, "\(room.rawValue): находок не пятнадцать")
         }

@@ -13,3 +13,6 @@ xcuserdata/
 
 # Временные каталоги сборки исполнителей
 .build-*/
+
+# Python asset tools
+__pycache__/

@@ -135,5 +135,8 @@ private func roomSeedValue(_ room: RoomId) -> UInt32 {
     case .kitchen: return 1
     case .pantry: return 2
     case .attic: return 3
+    case .library: return 4
+    case .workshop: return 5
+    case .greenhouse: return 6
     }
 }

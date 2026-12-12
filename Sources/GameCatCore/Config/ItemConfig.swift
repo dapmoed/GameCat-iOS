@@ -74,7 +74,16 @@ public enum FINDS {
     private static let doubleXp = BuffDef(kind: .doubleXp, duration: 10, strength: 2)
 
     /// Все находки игры.
-    public static let all: [FindDef] = [
+    // В новых сценах это слоты наград. Видимые имена и положения определяет RoomArtwork.
+    public static let all: [FindDef] = legacy + Campaign.annex.flatMap { rule in
+        legacy.filter { $0.room == .kitchen }.enumerated().map { index, template in
+            FindDef(kind: rule.id.rawValue + "-reward-\(index)",
+                    name: ROOM_NAMES.name(rule.id) + " · \(index + 1)", room: rule.id,
+                    hunger: template.hunger, health: template.health, buff: template.buff)
+        }
+    }
+
+    public static let legacy: [FindDef] = [
         // Кухня.
         FindDef(kind: "kitchen-mint", name: "Кошачья мята", room: .kitchen, hunger: 0, health: 0, buff: haste),
         FindDef(kind: "kitchen-milk", name: "Тёплое молоко", room: .kitchen, hunger: 0, health: 0, buff: full),

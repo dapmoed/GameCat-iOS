@@ -126,7 +126,7 @@ final class RoomsTests: XCTestCase {
 
     /// Места комнаты доступны и не перекрывают HUD.
     func test_места_комнаты_доступны_и_не_перекрывают_hud() {
-        for room in RoomId.allCases {
+        for room in Campaign.legacyRooms {
             let state = createGameState(seed: 1)
             startRoom(state, room)
             for (i, item) in state.items.enumerated() {
