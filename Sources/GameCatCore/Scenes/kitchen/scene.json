@@ -1,0 +1,516 @@
+{
+  "items": [
+    {
+      "key": "portrait",
+      "name": "Гербарий",
+      "parent": "wall",
+      "x": 209,
+      "y": 277,
+      "left": 193,
+      "top": 56
+    },
+    {
+      "key": "landscape",
+      "name": "Пейзаж",
+      "parent": "wall",
+      "x": 315,
+      "y": 240,
+      "left": 291,
+      "top": 12
+    },
+    {
+      "key": "basket",
+      "name": "Корзинка",
+      "parent": "wall",
+      "x": 249,
+      "y": 268,
+      "left": 226,
+      "top": 50
+    },
+    {
+      "key": "pitcher",
+      "name": "Кувшин",
+      "parent": "wall",
+      "x": 466,
+      "y": 217,
+      "left": 440,
+      "top": 0
+    },
+    {
+      "key": "copper",
+      "name": "Медный бак",
+      "parent": "wall",
+      "x": 505,
+      "y": 211,
+      "left": 484,
+      "top": 0
+    },
+    {
+      "key": "lavender",
+      "name": "Лаванда",
+      "parent": "shelf",
+      "x": 297,
+      "y": 366,
+      "left": 285,
+      "top": 138
+    },
+    {
+      "key": "garlic",
+      "name": "Чеснок",
+      "parent": "wall",
+      "x": 331,
+      "y": 362,
+      "left": 317,
+      "top": 124
+    },
+    {
+      "key": "pan",
+      "name": "Сковорода",
+      "parent": "wall",
+      "x": 364,
+      "y": 372,
+      "left": 344,
+      "top": 124
+    },
+    {
+      "key": "redcup",
+      "name": "Красная кружка",
+      "parent": "cabinet",
+      "x": 475,
+      "y": 382,
+      "left": 462,
+      "top": 173
+    },
+    {
+      "key": "lantern",
+      "name": "Фонарь",
+      "parent": "window",
+      "x": 166,
+      "y": 408,
+      "left": 152,
+      "top": 181
+    },
+    {
+      "key": "house",
+      "name": "Домик",
+      "parent": "window",
+      "x": 146,
+      "y": 420,
+      "left": 131,
+      "top": 209
+    },
+    {
+      "key": "bluecup",
+      "name": "Синяя чашка",
+      "parent": "window",
+      "x": 93,
+      "y": 425,
+      "left": 75,
+      "top": 218
+    },
+    {
+      "key": "geranium",
+      "name": "Герань",
+      "parent": "window",
+      "x": 123,
+      "y": 403,
+      "left": 88,
+      "top": 179
+    },
+    {
+      "key": "jam",
+      "name": "Варенье",
+      "parent": "sink",
+      "x": 229,
+      "y": 445,
+      "left": 211,
+      "top": 229
+    },
+    {
+      "key": "spoons",
+      "name": "Ложки",
+      "parent": "wall",
+      "x": 295,
+      "y": 418,
+      "left": 272,
+      "top": 203
+    },
+    {
+      "key": "pot",
+      "name": "Рыжая кастрюля",
+      "parent": "stove",
+      "x": 354,
+      "y": 447,
+      "left": 325,
+      "top": 227
+    },
+    {
+      "key": "teapot",
+      "name": "Чайник",
+      "parent": "stove",
+      "x": 407,
+      "y": 449,
+      "left": 379,
+      "top": 227
+    },
+    {
+      "key": "striped",
+      "name": "Полотенце духовки",
+      "parent": "stove",
+      "x": 365,
+      "y": 500,
+      "left": 343,
+      "top": 279
+    },
+    {
+      "key": "lemon",
+      "name": "Лимон",
+      "parent": "cupboard",
+      "x": 60,
+      "y": 553,
+      "left": 45,
+      "top": 347
+    },
+    {
+      "key": "mitt",
+      "name": "Прихватка",
+      "parent": "cupboard",
+      "x": 44,
+      "y": 642,
+      "left": 22,
+      "top": 403
+    },
+    {
+      "key": "broom",
+      "name": "Веник",
+      "parent": "cabinet",
+      "x": 417,
+      "y": 586,
+      "left": 390,
+      "top": 261
+    },
+    {
+      "key": "yarn",
+      "name": "Клубки пряжи",
+      "parent": "floor",
+      "x": 149,
+      "y": 653,
+      "left": 114,
+      "top": 411
+    },
+    {
+      "key": "stool",
+      "name": "Табурет",
+      "parent": "floor",
+      "x": 351,
+      "y": 581,
+      "left": 308,
+      "top": 366
+    },
+    {
+      "key": "onions",
+      "name": "Корзина лука",
+      "parent": "floor",
+      "x": 445,
+      "y": 631,
+      "left": 410,
+      "top": 384
+    },
+    {
+      "key": "teacup",
+      "name": "Чашка на стуле",
+      "parent": "chair",
+      "x": 471,
+      "y": 674,
+      "left": 448,
+      "top": 461
+    },
+    {
+      "key": "umbrella",
+      "name": "Зонт",
+      "parent": "entry",
+      "x": 42,
+      "y": 734,
+      "left": 22,
+      "top": 486
+    },
+    {
+      "key": "potato",
+      "name": "Картофелина",
+      "parent": "floor",
+      "x": 133,
+      "y": 810,
+      "left": 114,
+      "top": 602
+    },
+    {
+      "key": "wagon",
+      "name": "Тележка",
+      "parent": "floor",
+      "x": 280,
+      "y": 844,
+      "left": 200,
+      "top": 624
+    },
+    {
+      "key": "blocks",
+      "name": "Кубики",
+      "parent": "floor",
+      "x": 337,
+      "y": 872,
+      "left": 307,
+      "top": 653
+    },
+    {
+      "key": "ball",
+      "name": "Мяч",
+      "parent": "floor",
+      "x": 386,
+      "y": 896,
+      "left": 364,
+      "top": 683
+    },
+    {
+      "key": "paper",
+      "name": "Газета",
+      "parent": "floor",
+      "x": 384,
+      "y": 815,
+      "left": 331,
+      "top": 591
+    },
+    {
+      "key": "can",
+      "name": "Лейка",
+      "parent": "floor",
+      "x": 458,
+      "y": 889,
+      "left": 399,
+      "top": 626
+    }
+  ],
+  "parts": [
+    {
+      "key": "part-wall",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "key": "part-window",
+      "x": 0,
+      "y": 40
+    },
+    {
+      "key": "part-shelf",
+      "x": 185,
+      "y": 87
+    },
+    {
+      "key": "part-stove",
+      "x": 304,
+      "y": 238
+    },
+    {
+      "key": "part-chimney",
+      "x": 295,
+      "y": 0
+    },
+    {
+      "key": "part-cabinet",
+      "x": 425,
+      "y": 45
+    },
+    {
+      "key": "part-sink",
+      "x": 0,
+      "y": 273
+    },
+    {
+      "key": "part-cupboard",
+      "x": 0,
+      "y": 350
+    },
+    {
+      "key": "part-door",
+      "x": 231,
+      "y": 313
+    },
+    {
+      "key": "part-drawer",
+      "x": 54,
+      "y": 384
+    },
+    {
+      "key": "part-chair",
+      "x": 384,
+      "y": 376
+    },
+    {
+      "key": "part-plant",
+      "x": 434,
+      "y": 548
+    },
+    {
+      "key": "part-entry",
+      "x": 0,
+      "y": 527
+    }
+  ],
+  "decor": [
+    {
+      "key": "decor-ivy",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "key": "decor-curtain",
+      "x": 108,
+      "y": 41
+    },
+    {
+      "key": "decor-plant-sill",
+      "x": 59,
+      "y": 198
+    },
+    {
+      "key": "decor-books",
+      "x": 0,
+      "y": 211
+    },
+    {
+      "key": "decor-flour",
+      "x": 35,
+      "y": 230
+    },
+    {
+      "key": "decor-jar",
+      "x": 171,
+      "y": 243
+    },
+    {
+      "key": "decor-pipe",
+      "x": 392,
+      "y": 179
+    },
+    {
+      "key": "decor-plant-wall",
+      "x": 184,
+      "y": 161
+    },
+    {
+      "key": "decor-olives",
+      "x": 255,
+      "y": 103
+    },
+    {
+      "key": "decor-cereal",
+      "x": 273,
+      "y": 104
+    },
+    {
+      "key": "decor-vase",
+      "x": 234,
+      "y": 169
+    },
+    {
+      "key": "decor-coffee",
+      "x": 189,
+      "y": 127
+    },
+    {
+      "key": "decor-kettle",
+      "x": 212,
+      "y": 112
+    },
+    {
+      "key": "decor-plates",
+      "x": 449,
+      "y": 130
+    },
+    {
+      "key": "decor-china",
+      "x": 493,
+      "y": 98
+    },
+    {
+      "key": "decor-salt",
+      "x": 480,
+      "y": 142
+    },
+    {
+      "key": "decor-bottle",
+      "x": 266,
+      "y": 229
+    },
+    {
+      "key": "decor-whisk",
+      "x": 78,
+      "y": 382
+    },
+    {
+      "key": "decor-apples",
+      "x": 1,
+      "y": 316
+    },
+    {
+      "key": "decor-brush",
+      "x": 82,
+      "y": 336
+    },
+    {
+      "key": "decor-colander",
+      "x": 87,
+      "y": 302
+    },
+    {
+      "key": "decor-sink-cloth",
+      "x": 128,
+      "y": 323
+    },
+    {
+      "key": "decor-pan-bottom",
+      "x": 211,
+      "y": 335
+    },
+    {
+      "key": "decor-firewood",
+      "x": 285,
+      "y": 339
+    },
+    {
+      "key": "decor-paper",
+      "x": 491,
+      "y": 263
+    },
+    {
+      "key": "decor-magnet",
+      "x": 515,
+      "y": 217
+    },
+    {
+      "key": "decor-checked-fabric",
+      "x": 486,
+      "y": 364
+    },
+    {
+      "key": "decor-chair-books",
+      "x": 427,
+      "y": 498
+    },
+    {
+      "key": "decor-flowers",
+      "x": 481,
+      "y": 554
+    },
+    {
+      "key": "decor-herb",
+      "x": 139,
+      "y": 247
+    }
+  ],
+  "lanes": [
+    114,
+    427,
+    589
+  ]
+}

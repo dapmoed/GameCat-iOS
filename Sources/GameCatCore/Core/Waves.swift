@@ -99,8 +99,8 @@ public func startWave(_ state: GameState, _ wave: Int) {
     state.cat.biteTimer = 0
     state.cat.laserTarget = nil
     state.cat.x = SCREEN.catX
-    state.cat.y = SCREEN.catY
     state.wave = WaveState(number: wave, room: waveRoom(wave))
+    state.cat.y = state.homeY
     state.wave.total = waveEnemyCountFor(state, wave)
     state.wave.nextSpawnIn = WAVES.spawnInterval(Double(wave))
     state.wave.introTimer = WAVES.introTime
@@ -113,7 +113,8 @@ public func startWave(_ state: GameState, _ wave: Int) {
 /// Следующая волна: вызывается после выбора улучшения.
 public func startNextWave(_ state: GameState) {
     guard state.phase == .upgrade, state.roomUpgradeSelected else { return }
-    startWave(state, state.wave.room == .kitchen ? 6 : 11)
+    guard let next = Campaign.next(state.wave.room) else { return }
+    startWave(state, Campaign.rule(next).wave)
 }
 
 /// Проверка зачистки исходного состава. Переход комнаты определяет applyItem.
@@ -130,6 +131,7 @@ public func updateWaves(_ state: GameState, _ dt: Double) {
         state.wave.introTimer -= dt
         if state.wave.introTimer <= 0 {
             state.phase = .fight
+            state.lastFindOrHintAt = state.time
             // Первый враг появляется сразу, дальше — через интервал волны.
             state.wave.nextSpawnIn = 0
         }
@@ -138,26 +140,17 @@ public func updateWaves(_ state: GameState, _ dt: Double) {
 
     guard state.phase == .fight else { return }
 
-    let roomIndex = roomOrderIndex(state.wave.room)
+    let rule = Campaign.rule(state.wave.room)
     let difficultyDelta = difficultyOffset(state.difficulty)
-    let limit = 3 + roomIndex + difficultyDelta
+    let limit = rule.enemyLimit + difficultyDelta
     let ordinaryCount = state.enemies.filter { $0.kind != WAVES.boss.kind }.count
     state.wave.nextSpawnIn -= dt
     if state.wave.nextSpawnIn <= 0 {
         if ordinaryCount < limit { spawnWaveEnemy(state) }
         // Не копим очередь выходов, пока поле заполнено.
-        state.wave.nextSpawnIn = [3, 2.5, 2][roomIndex]
+        state.wave.nextSpawnIn = rule.interval
     }
     if shouldSpawnBoss(state) { _ = spawnBoss(state) }
-}
-
-/// Номер комнаты в порядке прохождения: кухня, кладовая, чердак.
-private func roomOrderIndex(_ room: RoomId) -> Int {
-    switch room {
-    case .kitchen: return 0
-    case .pantry: return 1
-    case .attic: return 2
-    }
 }
 
 /// Сколько врагов сложность добавляет к лимиту поля.
@@ -175,7 +168,7 @@ private func spawnWaveEnemy(_ state: GameState) {
     if kinds.isEmpty { return }
     let kind = kinds[state.wave.spawned % kinds.count]
     let rng = gameRng(state)
-    let place = randomSpawnPlace(rng, state.wave.room, kind)
+    let place = randomSpawnPlace(rng, state.wave.room, kind, artwork: state.artwork)
     guard let place else { return }
     _ = spawnEnemy(state, kind, place.x, place.y, edge: place.edge, rail: place.rail)
     state.wave.spawned += 1

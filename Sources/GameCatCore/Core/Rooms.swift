@@ -81,10 +81,14 @@ public func updateRoomHint(_ state: GameState) {
     if state.hintItemId != nil && state.time - state.hintStartedAt >= 2 {
         state.hintItemId = nil
     }
-    if state.items.isEmpty || state.items.count > 3 || state.hintItemId != nil { return }
+    guard !state.items.isEmpty, state.hintItemId == nil else { return }
     let interval = hintInterval(state)
     if state.time - state.lastFindOrHintAt < interval { return }
-    state.hintItemId = state.items[0].id
+    let index = state.previousHintID.flatMap { id in state.items.firstIndex { $0.id == id } }
+    let candidates = state.items.indices.map { state.items[((index ?? -1) + 1 + $0) % state.items.count] }
+    guard let item = candidates.first(where: { targetAt(state, $0.x, $0.y) == .item(id: $0.id) }) else { return }
+    state.hintItemId = item.id
+    state.previousHintID = item.id
     state.hintStartedAt = state.time
     state.lastFindOrHintAt = state.time
 }
@@ -100,8 +104,9 @@ public func chooseRoomUpgrade(_ state: GameState, _ id: String) -> Bool {
 
 /// Общий вход для игры и моделирования. Неподдерживаемые уровни не применяются.
 public func newRun(seed: UInt32, difficulty: DifficultyId, room: RoomId,
-                   permanentUpgrades: [String: Int] = [:]) -> GameState {
+                   permanentUpgrades: [String: Int] = [:], sceneVersion: Int = 1) -> GameState {
     let state = createGameState(seed: seed, difficulty: difficulty)
+    state.sceneVersion = sceneVersion
     for id in PermanentUpgrades.ids {
         let count = max(0, min(PermanentUpgrades.limit(id), permanentUpgrades[id] ?? 0))
         for _ in 0..<count { applyUpgrade(state, id) }

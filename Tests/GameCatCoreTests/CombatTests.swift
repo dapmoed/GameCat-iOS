@@ -86,13 +86,13 @@ final class CombatTests: XCTestCase {
     func testFrontAndFurniture() {
         let s = newRun(seed: 7, difficulty: .normal, room: .kitchen)
         s.phase = .fight
-        let i = s.items[0]
+        let i = s.items.first { s.artwork?.occludes($0.x,$0.y) == true }!
         s.items = []
         _ = spawnEnemy(s, .mouse, i.x, i.y)
         XCTAssertNil(targetAt(s, i.x, i.y))
-        _ = spawnEnemy(s, .mouse, 270, 480)
-        let top = spawnEnemy(s, .mouse, 270, 480)
-        XCTAssertEqual(targetAt(s, 270, 480), .enemy(id: top.id))
+        _ = spawnEnemy(s, .mouse, 270, s.homeY)
+        let top = spawnEnemy(s, .mouse, 270, s.homeY)
+        XCTAssertEqual(targetAt(s, 270, s.homeY), .enemy(id: top.id))
     }
 }
 

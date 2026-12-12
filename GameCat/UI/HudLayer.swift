@@ -71,7 +71,7 @@ final class HudLayer: UIView {
         ]
     }
 
-    private func area(_ item: ItemState) -> Int { (item.x >= 270 ? 1 : 0) + (item.y >= 480 ? 2 : 0) }
+    private func area(_ item: ItemState) -> Int { (item.x >= 270 ? 1 : 0) + (item.y >= 576 ? 2 : 0) }
 
     private func describeRegion() {
         let names = ["Слева сверху", "Справа сверху", "Слева снизу", "Справа снизу"]

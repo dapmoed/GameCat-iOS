@@ -27,6 +27,8 @@ final class GameScene: SKScene {
     /// Эффекты поверх кадра: укус, урон, крик, лазер, подписи.
     private let effectRenderer = EffectRenderer()
     /// Шкалы и кнопки.
+    private let searchList = SearchList(frame: .zero)
+    private var lastRoom: RoomId?
     private lazy var hud = HudLayer(controller)
     /// Экраны поверх игры.
     private lazy var screens = Screens(controller)
@@ -36,7 +38,7 @@ final class GameScene: SKScene {
     private var scenario: ScenarioRunner?
 
     /// Контейнер логического поля: в нём живут все слои.
-    private let field = SKNode()
+    private let field = SKCropNode()
     private var suspended = false
 
     /// Накопившееся время: сцена делает целое число шагов по 1/60 с.
@@ -71,6 +73,12 @@ final class GameScene: SKScene {
 
         buildLayers()
         view.addSubview(hud)
+        view.addSubview(searchList)
+        searchList.addAction(UIAction { [weak self] _ in
+            guard let self, self.controller.screen == .none else { return }
+            self.controller.openSettings()
+            self.screens.showGoals()
+        }, for: .touchUpInside)
         view.addSubview(screens)
         screens.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         screens.frame = view.bounds
@@ -162,15 +170,27 @@ final class GameScene: SKScene {
         let top = view.safeAreaInsets.top
         let bottom = view.safeAreaInsets.bottom
         let hudHeight: CGFloat = 100
-        hud.frame = CGRect(x: 0, y: top, width: size.width, height: hudHeight)
-        let available = max(1, size.height - top - bottom - hudHeight)
-        // Первые 104 логические точки фона отведены под панель. При нехватке
-        // вертикального места она перекрывает только эту неигровую полосу.
-        let scale = min(size.width / Logical.width, available / (Logical.height - HUD.height))
+        let live = controller.screen == .none
+        let layered = controller.state.artwork != nil || controller.state.phase == .menu
+        let listHeight: CGFloat = size.height > 750 ? 150 : 128
+        let free = max(1, size.height - top - bottom - hudHeight - listHeight)
+        let contentHeight: CGFloat = layered ? 768 : 960
+        let crop = SKSpriteNode(color: .white, size: CGSize(width: Logical.width, height: contentHeight))
+        crop.anchorPoint = .zero
+        field.maskNode = crop
+        let scale = min(size.width / Logical.width, free / contentHeight)
+        let margin = max(0, free - contentHeight * scale) / 2
+        hud.frame = CGRect(x: 0, y: top + margin, width: size.width, height: hudHeight)
+        searchList.frame = CGRect(x: 0, y: size.height - bottom - margin - listHeight,
+                                  width: size.width, height: listHeight)
         fieldScale = scale
         field.setScale(scale)
-        field.position = CGPoint(x: (size.width - Logical.width * scale) / 2,
-                                 y: bottom + max(0, (available - Logical.height * scale) / 2))
+        field.position = CGPoint(x: (size.width - Logical.width * scale) / 2, y: bottom + listHeight + margin)
+        if !live && controller.state.phase == .menu {
+            let fill = max(size.width / Logical.width, size.height / contentHeight)
+            field.setScale(fill)
+            field.position = CGPoint(x: (size.width - Logical.width * fill)/2, y: (size.height-contentHeight*fill)/2)
+        }
         fieldOffset = field.position
     }
 
@@ -195,6 +215,10 @@ final class GameScene: SKScene {
             accumulator -= GameController.step
         }
 
+        if controller.screen != shownScreen || lastRoom != controller.state.wave.room {
+            layoutField()
+            lastRoom = controller.state.wave.room
+        }
         if controller.screen == .none || controller.screen != shownScreen {
             let state = controller.state
             let quiet = controller.settings.quietEffects == true || UIAccessibility.isReduceMotionEnabled
@@ -202,7 +226,8 @@ final class GameScene: SKScene {
             let effects = controller.screen == .none && !quiet ? controller.effects : []
             effectRenderer.draw(effects: effects, time: state.time, state: state)
             hud.isHidden = controller.screen != .none
-            if !hud.isHidden { hud.update() }
+            searchList.isHidden = hud.isHidden
+            if !hud.isHidden { hud.update(); searchList.update(controller) }
         }
         shownScreen = controller.screen
         screens.sync()

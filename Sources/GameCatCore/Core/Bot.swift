@@ -75,8 +75,8 @@ public func botActions(
     if mayBall && state.projectiles.isEmpty && state.cat.ballCooldown <= 0 && canUseAbility(state, .ball) {
         let inRange = state.enemies.filter { inBallRange(state, $0) }
         // Ядовитого бьём первым: он ближе всего к центру и скоро доедет до кота.
-        let poison = nearestByCenterDistance(inRange.filter { ENEMIES.def($0.kind).poison != nil })
-        let ordinary = nearestByCenterDistance(inRange.filter { ENEMIES.def($0.kind).poison == nil })
+        let poison = nearestByCenterDistance(state, inRange.filter { ENEMIES.def($0.kind).poison != nil })
+        let ordinary = nearestByCenterDistance(state, inRange.filter { ENEMIES.def($0.kind).poison == nil })
         let target = poison ?? (state.enemies.count > CROWD ? ordinary : nil)
         if let target {
             actions.append(.ability(kind: .ball, enemyId: target.id))
@@ -91,7 +91,7 @@ public func botActions(
     // Осторожный пользуется контуром под мышью, человекоподобный пробует вслепую.
     if state.phase == .fight && strategy != .passive {
         let item = nearestItem(state, strategy, checkedDecor)
-        let urgentThreat = state.enemies.contains { centerDistance($0) < 160 }
+        let urgentThreat = state.enemies.contains { centerDistance(state, $0) < 160 }
         if let item, !urgentThreat, wantsItem(state, strategy) {
             actions.append(.item(itemId: item.id))
         }
@@ -141,8 +141,8 @@ private func pickEnemies(_ state: GameState, _ strategy: BotStrategy, _ limit: I
     // съесть или не убить. Тогда бот берёт ближайшего любого вида.
     if pool.isEmpty { pool = free }
 
-    let close = pool.filter { centerDistance($0) <= ABILITIES.ball.minRange }
-    let far = pool.filter { centerDistance($0) > ABILITIES.ball.minRange }
+    let close = pool.filter { centerDistance(state, $0) <= ABILITIES.ball.minRange }
+    let far = pool.filter { centerDistance(state, $0) > ABILITIES.ball.minRange }
     let chosen = state.cat.hunger < HUNGRY_AT ? close + far : close
 
     // Сортировка устойчивая: при равных расстояниях порядок не меняется.
@@ -186,7 +186,7 @@ private func wantsItem(_ state: GameState, _ strategy: BotStrategy) -> Bool {
 
 /// Входит ли враг в дальность броска клубка.
 private func inBallRange(_ state: GameState, _ enemy: EnemyState) -> Bool {
-    let fromCenter = distance(enemy.x, enemy.y, SCREEN.catX, SCREEN.catY)
+    let fromCenter = distance(enemy.x, enemy.y, SCREEN.catX, state.homeY)
     return fromCenter > ABILITIES.ball.minRange && fromCenter <= effectiveBallRange(state)
 }
 
@@ -221,16 +221,16 @@ private func distance(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double) ->
 }
 
 /// Расстояние врага от центра комнаты.
-private func centerDistance(_ enemy: EnemyState) -> Double {
-    distance(enemy.x, enemy.y, SCREEN.catX, SCREEN.catY)
+private func centerDistance(_ state: GameState, _ enemy: EnemyState) -> Double {
+    distance(enemy.x, enemy.y, SCREEN.catX, state.homeY)
 }
 
 /// Ближайший к центру враг: при равных расстояниях первый в списке.
-private func nearestByCenterDistance(_ enemies: [EnemyState]) -> EnemyState? {
+private func nearestByCenterDistance(_ state: GameState, _ enemies: [EnemyState]) -> EnemyState? {
     var best: EnemyState?
     var bestDistance = 0.0
     for enemy in enemies {
-        let current = centerDistance(enemy)
+        let current = centerDistance(state, enemy)
         if best == nil || current < bestDistance {
             best = enemy
             bestDistance = current

@@ -20,9 +20,28 @@ public func spawnItemsForWave(_ state: GameState) {
     state.hintItemId = nil
     state.lastFindOrHintAt = state.time
     let room = state.wave.room
+    state.previousHintID = nil
+    state.searchKeys = nil
     let roomSeed = roomSeedValue(room)
     let rng = Rng(seed: state.seed ^ (roomSeed &* 0x9e3779b9))
     var kinds = FINDS.roomFinds[room] ?? []
+    if let art = state.artwork {
+        // The illustration stays fixed. Only the list changes. This RNG never consumes combat draws.
+        var candidates = art.items
+        for i in stride(from: candidates.count - 1, to: 0, by: -1) {
+            candidates.swapAt(i, rng.int(0, i))
+        }
+        let targets = candidates.prefix(kinds.count)
+        state.searchKeys = targets.map(\.key)
+        for (object, reward) in zip(targets, kinds) {
+            let item = ItemState(id: state.nextItemId, kind: reward, room: room,
+                                 x: Double(object.x), y: Double(object.y))
+            item.objectKey = object.key
+            state.items.append(item)
+            state.nextItemId += 1
+        }
+        return
+    }
     if kinds.count > 1 {
         for i in stride(from: kinds.count - 1, to: 0, by: -1) {
             let j = rng.int(0, i)
@@ -47,6 +66,10 @@ public func spawnItemsForWave(_ state: GameState) {
 /// Находка под точкой нажатия: самая близкая к ней.
 public func tapItem(_ state: GameState, _ x: Double, _ y: Double) -> ItemState? {
     if state.phase != .fight { return nil }
+    if let art = state.artwork {
+        guard let object = art.object(x,y) else { return nil }
+        return state.items.first { $0.objectKey == object.key }
+    }
     var best: ItemState? = nil
     var bestDistance: Double = SCREEN.itemHitRadius
     for item in state.items {
@@ -88,12 +111,15 @@ public func applyItem(_ state: GameState, _ id: Int) -> FindDef? {
     if shouldSpawnBoss(state) { _ = spawnBoss(state) }
     state.hintItemId = nil
     state.lastFindOrHintAt = state.time
-    if state.roomFound == 15 {
+    if state.roomFound == Campaign.rule(state.wave.room).goal {
         state.stats.wavesCleared += 1
-        state.phase = state.wave.room == .attic ? .won : .upgrade
+        state.phase = Campaign.next(state.wave.room) == nil ? .won : .upgrade
         if state.phase == .upgrade {
             state.roomOffer = offerUpgrades(state).map { $0.id }
         }
+    }
+    if let key = item.objectKey, let object = state.artwork?.items.first(where: { $0.key == key }) {
+        return FindDef(kind: key, name: object.name, room: item.room, hunger: def.hunger, health: def.health, buff: def.buff)
     }
     return def
 }

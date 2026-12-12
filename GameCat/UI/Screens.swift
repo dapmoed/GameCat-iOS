@@ -14,7 +14,7 @@ enum GameStyle {
 
 /// Панель живёт в точках экрана. При крупном тексте прокручивается только её содержимое.
 final class Screens: UIView {
-    private enum Page { case home, rooms, profile, options, help, retry, leave, score }
+    private enum Page { case home, rooms, goals, profile, options, help, retry, leave, score }
     private var page: Page = .home
     private var confirmingDifficulty = false
     private let scroll = UIScrollView()
@@ -72,6 +72,11 @@ final class Screens: UIView {
         guard !isHidden, let button = buttons[id] else { return false }
         if button.isEnabled { button.sendActions(for: .touchUpInside) }
         return true
+    }
+
+    func showGoals() {
+        sync()
+        navigate(.goals)
     }
 
     private func navigate(_ next: Page) {
@@ -163,13 +168,19 @@ final class Screens: UIView {
                 stack.addArrangedSubview(icon)
             }
             text("GameCat", 42)
-            text("Найди 15 вещей в каждой комнате", 16)
+            text("Найди 15 вещей из списка", 16)
             if game.brokenCheckpoint { text("Не удалось открыть партию. Профиль сохранён.", 15) }
             button("play", "Играть", primary: true) { $0.game.startNewGame() }
             button("rooms", "Комната · " + ROOM_NAMES.name(game.startRoom)) { $0.navigate(.rooms) }
             button("profile", "Профиль") { $0.navigate(.profile) }
             button("options", "Настройки") { $0.navigate(.options) }
             button("help", "Как играть") { $0.navigate(.help) }
+        case .goals:
+            text("Список поиска", 26)
+            button("continue", "Продолжить поиск", primary: true) { $0.game.closeScreen() }
+            for goal in game.state.searchGoals {
+                text((goal.found ? "✓ Найдено · " : "") + goal.name)
+            }
         case .rooms:
             text("Начать с комнаты", 27)
             for room in RoomId.allCases {
@@ -209,7 +220,7 @@ final class Screens: UIView {
             back()
         case .help:
             text("Как играть", 28)
-            text("Ищи вещи среди обычной обстановки. Нажми на находку, чтобы узнать её название. Если долго искать, появится контур.")
+            text("Найди 15 вещей из списка под сценой. Нажми на список, чтобы рассмотреть его на паузе. Убранные вещи зачёркиваются. Остальные предметы остаются на месте. После долгого поиска появится контур одной цели.")
             text("Нажми на врага для прыжка. Клубок летит в отмеченных дальних врагов. Знак ! предупреждает о яде. Не подтверждай укус, дождись клубка.")
             text("Мяу оглушает врагов рядом. Кот взрослеет с опытом и учится стрелять лазером автоматически.")
             button("guidance", (game.settings.guidance ?? true) ? "Пропустить обучение" : "Повторить обучение") {

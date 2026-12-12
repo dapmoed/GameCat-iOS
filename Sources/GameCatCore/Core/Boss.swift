@@ -23,15 +23,15 @@ public func bossState(_ state: GameState) -> EnemyState? {
 
 /// Крыса появляется не более одного раза за комнату.
 public func shouldSpawnBoss(_ state: GameState) -> Bool {
-    if state.wave.room != .attic { return false }
+    guard let threshold = Campaign.rule(state.wave.room).bossAfter else { return false }
     if state.wave.bossSpawned { return false }
-    return state.roomFound >= 10
+    return state.roomFound >= threshold
 }
 
 /// Выпускает крысу из-под мебели. Она не входит в счёт врагов волны.
 public func spawnBoss(_ state: GameState) -> EnemyState {
     let rng = gameRng(state)
-    let place = randomSpawnPlace(rng, state.wave.room, WAVES.boss.kind)
+    let place = randomSpawnPlace(rng, state.wave.room, WAVES.boss.kind, artwork: state.artwork)
     let boss = spawnEnemy(
         state,
         WAVES.boss.kind,

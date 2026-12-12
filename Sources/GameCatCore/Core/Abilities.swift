@@ -86,7 +86,7 @@ public func useYell(_ state: GameState) -> Bool {
  */
 public func canThrow(_ state: GameState, at enemy: EnemyState) -> Bool {
     guard canUseAbility(state, .ball) else { return false }
-    let distance = jsHypot(enemy.x - SCREEN.catX, enemy.y - SCREEN.catY)
+    let distance = jsHypot(enemy.x - SCREEN.catX, enemy.y - state.homeY)
     return distance > ABILITIES.ball.minRange && distance <= effectiveBallRange(state)
 }
 

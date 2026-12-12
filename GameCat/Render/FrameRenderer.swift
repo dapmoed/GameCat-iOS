@@ -96,14 +96,74 @@ final class FrameRenderer: SKNode {
     ///   - effects: активные эффекты: по ним выбирается поза кота.
     ///   - time: игровое время, с.
     func draw(state: GameState, effects: [Effect], time: Double) {
-        drawRoom(state.wave.room)
+        let art = state.phase == .menu ? RoomArtwork.load(state.wave.room) : state.artwork
+        if let art {
+            drawArtwork(art, state)
+        } else {
+            if activeArt != nil {
+                activeArt = nil
+                objects.removeAll()
+                roomLayer.removeAllChildren()
+                itemLayer.removeAllChildren()
+            }
+            drawRoom(state.wave.room)
+            drawFurniture(state.wave.room)
+            drawItems(state)
+        }
         drawTargets(state, time: time)
         drawEnemies(state, time: time)
         drawProjectiles(state)
-        drawFurniture(state.wave.room)
-        drawItems(state)
         drawCat(state, effects: effects, time: time)
         drawAttackers(state, time: time)
+    }
+
+    // Слои хранятся в координатах исходной иллюстрации. Узлы живут всю комнату.
+    private var activeArt: URL?
+    private var objects: [String: (body: SKNode, outline: SKNode)] = [:]
+
+    private func drawArtwork(_ art: RoomArtwork, _ state: GameState) {
+        if activeArt != art.directory {
+            activeArt = art.directory
+            roomLayer.removeAllChildren()
+            furnitureLayer.removeAllChildren()
+            itemLayer.removeAllChildren()
+            roomSprite = nil
+            objects.removeAll()
+            func add(_ name: String, _ parent: SKNode, _ x: Int = 0, _ y: Int = 0, _ z: CGFloat = 0) -> SKNode {
+                let url = art.directory.appendingPathComponent(name + ".png")
+                guard let image = UIImage(contentsOfFile: url.path)?.cgImage else {
+                    assertionFailure("Нет слоя " + name)
+                    return SKNode()
+                }
+                let texture = SKTexture(cgImage: image)
+                texture.filteringMode = .nearest
+                let node = SKSpriteNode(texture: texture)
+                node.name = name
+                node.anchorPoint = CGPoint(x: 0, y: 1)
+                node.position = scenePoint(x: Double(x), y: Double(192+y))
+                node.size = CGSize(width: image.width, height: image.height)
+                node.zPosition = z
+                parent.addChild(node)
+                return node
+            }
+            _ = add("floor", roomLayer)
+            for (index, part) in (art.parts + art.decor).enumerated() {
+                _ = add(part.key, furnitureLayer, part.x, part.y, CGFloat(index) / 1000)
+            }
+            for item in art.items {
+                let group = SKNode()
+                itemLayer.addChild(group)
+                _ = add("shadow-" + item.key, group, item.left, item.top)
+                _ = add("item-" + item.key, group, item.left, item.top, 0.1)
+                let hint = add("hint-" + item.key, group, item.left, item.top, 0.2)
+                objects[item.key] = (group, hint)
+            }
+        }
+        for (kind, nodes) in objects {
+            let item = state.items.first { $0.objectKey == kind }
+            nodes.body.isHidden = state.searchKeys?.contains(kind) == true && item == nil && state.phase != .lost
+            nodes.outline.isHidden = state.hintItemId == nil || state.hintItemId != item?.id
+        }
     }
 
     // MARK: - Комната
@@ -491,6 +551,7 @@ final class FrameSpritePool {
         if used < nodes.count {
             let node = nodes[used]
             used += 1
+            if node.parent == nil { layer?.addChild(node) }
             node.isHidden = false
             return node
         }

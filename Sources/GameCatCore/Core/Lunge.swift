@@ -100,12 +100,12 @@ public func updateLunge(_ state: GameState, _ dt: Double) {
 
     if cat.lungePhase == .return {
         let dx = SCREEN.catX - cat.x
-        let dy = SCREEN.catY - cat.y
+        let dy = state.homeY - cat.y
         let length = jsHypot(dx, dy)
         if length <= 1 {
             cat.currentTarget = nil
             cat.x = SCREEN.catX
-            cat.y = SCREEN.catY
+            cat.y = state.homeY
             cat.lungePhase = .idle
             cat.lungeTimer = 0
             return

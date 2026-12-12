@@ -55,7 +55,15 @@ private struct EdgeSegment {
 ///   - room: комната волны.
 ///   - kind: вид врага: от него зависит, насколько далеко от кромки враг
 ///     ползёт вдоль мебели.
-public func randomSpawnPlace(_ rng: any RandomSource, _ room: RoomId, _ kind: EnemyKind) -> SpawnPlace? {
+public func randomSpawnPlace(_ rng: any RandomSource, _ room: RoomId, _ kind: EnemyKind, artwork: RoomArtwork? = nil) -> SpawnPlace? {
+    if let art = artwork {
+        // Enter from behind the sides of the furniture, follow the floor towards the rug.
+        let edge = art.exits[rng.int(0, 1)]
+        let y = rng.range(795, 896)
+        let side = Double(edge.side)
+        return SpawnPlace(x: edge.line + side * HIDE_DEPTH, y: y, edge: edge,
+                          rail: Vec(x: edge.line - side * (ENEMIES.def(kind).spriteHalf + RAIL_CLEARANCE), y: 720))
+    }
     let exits = FURNITURE.exits(room)
     if exits.isEmpty { return nil }
 

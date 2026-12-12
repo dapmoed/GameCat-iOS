@@ -77,7 +77,7 @@ final class GoldenRunsTests: XCTestCase {
                 seed: expected.seed,
                 maxSeconds: expected.maxSeconds,
                 strategy: strategy,
-                difficulty: difficulty
+                difficulty: difficulty, sceneVersion: 0
             )
 
             let key = "\(expected.seed)/\(expected.difficulty)/\(expected.strategy)"

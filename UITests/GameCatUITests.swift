@@ -21,21 +21,28 @@ final class GameCatUITests: XCTestCase {
         XCTAssertTrue(pause.waitForExistence(timeout: 12))
         let size = app.frame.size
         let top = pause.frame.minY - 4
-        let bottom: CGFloat = size.height > 800 ? 34 : 0
-        let available = size.height - top - bottom - 100
-        let scale = min(size.width / 540, available / 856)
+        let list = app.descendants(matching: .any)["searchList"]
+        XCTAssertTrue(list.waitForExistence(timeout: 12))
+        let scale = min(size.width / 540, (list.frame.minY - top - 100) / 768)
         let dx = (size.width - 540 * scale) / 2
-        let dy = size.height - bottom - max(0, (available - 960 * scale) / 2) - 960 * scale
+        let dy = list.frame.minY - 960 * scale
         let origin = app.coordinate(withNormalizedOffset: .zero)
-        let points = [(16,172),(240,420),(33,205),(36,238),(18,268),(26,302),(34,336),
-                      (18,368),(30,398),(22,432),(16,462),(211,330),(211,362),(238,378),(200,398)]
+        // Эталонные точки иллюстрации для seed 1. Не берём ответы из hit.bin.
+        let points = [(146,420),(249,268),(351,581),(417,586),(386,896),
+                      (209,277),(295,418),(42,734),(466,217),(44,642),
+                      (471,674),(365,500),(364,372),(133,810),(505,211)]
         let ready = NSPredicate(format: "value CONTAINS %@", "Найди")
         let wait = XCTNSPredicateExpectation(predicate: ready, object: app.staticTexts["notice"])
         XCTAssertEqual(XCTWaiter.wait(for: [wait], timeout: 12), .completed)
+        list.tap()
+        press("continue")
+        // Фонарь есть на месте, но не входит в список данной партии.
+        origin.withOffset(CGVector(dx: dx + 166 * scale, dy: dy + 408 * scale)).tap()
+        XCTAssertTrue(app.staticTexts["progress"].label.contains(" 0/15"))
         for (index, point) in points.enumerated() {
-            let x = dx + CGFloat(point.0 * 2) * scale
-            let y = dy + CGFloat(point.1 * 2) * scale
-            print("FIELD \(index + 1) screen=\(x),\(y) logical=\(point.0 * 2),\(point.1 * 2)")
+            let x = dx + CGFloat(point.0) * scale
+            let y = dy + CGFloat(point.1) * scale
+            print("FIELD \(index + 1) screen=\(x),\(y) logical=\(point.0),\(point.1)")
             origin.withOffset(CGVector(dx: x, dy: y)).tap()
             if index < 14 {
                 let progress = app.staticTexts["progress"]

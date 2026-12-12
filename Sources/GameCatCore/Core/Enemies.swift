@@ -52,7 +52,7 @@ public func spawnEnemy(
     // Направление появления: от края к центру. Золотая мышь его не меняет —
     // она пробегает комнату насквозь и уходит за другой край.
     let dx = SCREEN.catX - x
-    let dy = SCREEN.catY - y
+    let dy = state.homeY - y
     let length = lengthOrOne(dx, dy)
     let enemy = EnemyState(
         id: state.nextEnemyId,
@@ -109,7 +109,7 @@ public func updateEnemies(_ state: GameState, _ dt: Double) {
         // Оглушённый враг лежит на спине: не ползёт и не действует, но остаётся
         // на поле — иначе волна не сможет закончиться.
         if state.time >= enemy.stunUntil {
-            moveEnemy(enemy, dt, multiplier)
+            moveEnemy(enemy, dt, multiplier, state.homeY)
             actOnCat(state, enemy, dt)
         }
 
@@ -127,7 +127,7 @@ public func updateEnemies(_ state: GameState, _ dt: Double) {
 }
 
 /// Двигает врага к центру (или насквозь) и вбок, если он зигзагорит.
-private func moveEnemy(_ enemy: EnemyState, _ dt: Double, _ multiplier: Double) {
+private func moveEnemy(_ enemy: EnemyState, _ dt: Double, _ multiplier: Double, _ homeY: Double) {
     let def = ENEMIES.def(enemy.kind)
     let speed = def.speed * multiplier
 
@@ -173,7 +173,7 @@ private func moveEnemy(_ enemy: EnemyState, _ dt: Double, _ multiplier: Double) 
     }
 
     let dx = SCREEN.catX - enemy.x
-    let dy = SCREEN.catY - enemy.y
+    let dy = homeY - enemy.y
     let length = lengthOrOne(dx, dy)
     let baseAngle = atan2(dy, dx)
 

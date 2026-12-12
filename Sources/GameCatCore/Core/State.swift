@@ -210,6 +210,7 @@ public final class ProjectileState: Codable {
 public final class ItemState: Codable {
     public var id: Int
     /// Вид находки: он же её имя, картинка и содержимое.
+    public var objectKey: String?
     public var kind: FindKind
     public var room: RoomId
     public var x: Double
@@ -300,6 +301,10 @@ public final class GameStats: Codable {
 public final class GameState: Codable {
     /// Зерно генератора.
     public var seed: UInt32
+    public internal(set) var sceneVersion: Int?
+    /// Keys in display order, including targets already found.
+    public internal(set) var searchKeys: [String]?
+    public internal(set) var previousHintID: Int?
     var stepHits: [CombatHit]?
     public internal(set) var damageSource: DeathCause?
     public internal(set) var routeStart: RoomId?

@@ -11,6 +11,7 @@ let package = Package(
         .target(
             name: "GameCatCore",
             path: "Sources/GameCatCore",
+            resources: [.copy("Scenes")],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
         .target(name: "GameCatStorage", dependencies: ["GameCatCore"], path: "GameCat/Storage"),

@@ -22,7 +22,7 @@ public func targetAt(_ state: GameState, _ x: Double, _ y: Double) -> FieldTarge
         return .enemy(id: front.id)
     }
     if let item = tapItem(state, x, y) { return .item(id: item.id) }
-    if FURNITURE.rects(state.wave.room).contains(where: {
+    if state.artwork?.occludes(x, y) ?? FURNITURE.rects(state.wave.room).contains(where: {
         x >= $0.x && x <= $0.x + $0.w && y >= $0.y && y <= $0.y + $0.h
     }) { return nil }
     return state.enemies.last(where: covers).map { .enemy(id: $0.id) }

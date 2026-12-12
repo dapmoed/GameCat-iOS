@@ -31,7 +31,7 @@ final class ScenarioRunner {
         case lockedRoom
         case unlockKitchen
         case resumePantry
-        case touches, layout
+        case touches, layout, search, hint
         case shotMenu
         case combat, saveFight, resumeFight, resumeVictory
         /// Кнопка «Ещё раз» на экране итога.
@@ -177,10 +177,10 @@ final class ScenarioRunner {
             state.enemies = []
             state.wave.nextSpawnIn = 60
             state.cat.hunger = 0
-            let enemy = spawnEnemy(state, .poisonMouse, 270, 480)
+            let enemy = spawnEnemy(state, .poisonMouse, 270, state.homeY)
             enemy.stunUntil = state.time + 10
             for x in [145.0, 390] {
-                let mouse = spawnEnemy(state, .mouse, x, 500)
+                let mouse = spawnEnemy(state, .mouse, x, state.homeY + 20)
                 mouse.dirX = x < 270 ? -1 : 1
                 mouse.stunUntil = state.time + 10
             }
@@ -503,12 +503,12 @@ final class ScenarioRunner {
                 .check("один сигнал голода при выключенном звуке", {
                     !$0.settings.sound && !SoundPlayer.shared.enabled && $0.hungerSignals == 1
                 }),
-                .tap(x: 270, y: 480),
+                .tap(x: 270, y: 720),
                 .check("предупреждение без укуса", {
                     $0.state.cat.targetQueue.isEmpty && $0.state.cat.currentTarget == nil
                         && $0.effects.contains { $0.text?.contains("Яд!") == true }
                 }),
-                .tap(x: 270, y: 480),
+                .tap(x: 270, y: 720),
                 .waitUntil("подтверждённый укус", timeout: 5, { $0.state.stats.poisonEaten == 1 }),
                 .check("активно отравление", { isPoisoned($0.state) }),
                 .holdFrame,
@@ -518,6 +518,17 @@ final class ScenarioRunner {
                 .press("play"),
                 .waitUntil("поиск", timeout: 10, { $0.state.phase == .fight }),
                 .burst,
+                .holdFrame,
+            ]
+        case .search, .hint:
+            return [
+                .press("play"),
+                .waitUntil("начало поиска", timeout: 12, { $0.state.phase == .fight }),
+                .check("15 целей без выдачи позиций", {
+                    $0.state.searchGoals.count == 15 && $0.state.hintItemId == nil
+                }),
+                .note("точки", { $0.state.items.map { "\(Int($0.x)),\(Int($0.y))" }.joined(separator: " ") }),
+                scenario == .hint ? .waitUntil("контур", timeout: 18, { $0.state.hintItemId != nil }) : .wait(0.1),
                 .holdFrame,
             ]
         case .touches: return [.finish]

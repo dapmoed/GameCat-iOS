@@ -163,10 +163,11 @@ public func runGame(
     strategy: BotStrategy = .careful,
     difficulty: DifficultyId = DEFAULT_DIFFICULTY.id,
     room: RoomId? = nil,
-    permanentUpgrades: [String: Int] = [:]
+    permanentUpgrades: [String: Int] = [:],
+    sceneVersion: Int = 1
 ) -> RunResult {
     let state = newRun(seed: seed, difficulty: difficulty, room: room ?? .kitchen,
-                       permanentUpgrades: permanentUpgrades)
+                       permanentUpgrades: permanentUpgrades, sceneVersion: sceneVersion)
 
     let rng = gameRng(state)
     let maxSteps = Int((maxSeconds / STEP).rounded(.down))
