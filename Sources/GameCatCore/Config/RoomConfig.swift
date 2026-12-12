@@ -62,7 +62,7 @@ public enum EdgeAxis: String, CaseIterable, Sendable, Codable {
  Сторона `-1` значит, что мебель лежит за линией, с меньшими координатами,
  `+1` — с большими. Отрезок кромки — `from`…`to` вдоль своей оси.
  */
-public struct FurnitureEdge: Sendable {
+public struct FurnitureEdge: Sendable, Codable {
     /// Ось кромки: `x` — кромка идёт по x, `y` — по y.
     public let axis: EdgeAxis
     /// Линия кромки: для `x` — это y, для `y` — это x.

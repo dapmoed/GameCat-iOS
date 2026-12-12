@@ -6,7 +6,7 @@
  не структуры: правила меняют состояние на месте.
  */
 /// Точка на экране.
-public struct Vec: Sendable, Equatable {
+public struct Vec: Sendable, Equatable, Codable {
     public var x: Double
     public var y: Double
 
@@ -17,7 +17,7 @@ public struct Vec: Sendable, Equatable {
 }
 
 /// Фаза партии.
-public enum Phase: String, Sendable {
+public enum Phase: String, Sendable, Codable {
     case menu
     case intro
     case fight
@@ -27,7 +27,7 @@ public enum Phase: String, Sendable {
 }
 
 /// Фаза броска кота.
-public enum LungePhase: String, Sendable {
+public enum LungePhase: String, Sendable, Codable {
     case idle
     case toTarget
     case bite
@@ -35,7 +35,7 @@ public enum LungePhase: String, Sendable {
 }
 
 /// Активный бафф: вид, множитель и время окончания.
-public final class BuffState {
+public final class BuffState: Codable {
     /// Вид баффа.
     public var kind: BuffKind
     /// Множитель эффекта.
@@ -51,7 +51,7 @@ public final class BuffState {
 }
 
 /// Состояние кота.
-public final class CatState {
+public final class CatState: Codable {
     /// Позиция кота.
     public var x: Double
     public var y: Double
@@ -122,7 +122,7 @@ public final class CatState {
 }
 
 /// Состояние врага.
-public final class EnemyState {
+public final class EnemyState: Codable {
     /// Номер врага в партии.
     public var id: Int
     /// Вид врага.
@@ -184,7 +184,7 @@ public final class EnemyState {
 }
 
 /// Летящий снаряд кота: бросок клубка.
-public final class ProjectileState {
+public final class ProjectileState: Codable {
     /// Номер снаряда в партии.
     public var id: Int
     /// Позиция.
@@ -207,7 +207,7 @@ public final class ProjectileState {
 }
 
 /// Находка на мебели: вид и содержимое заданы самой вещью.
-public final class ItemState {
+public final class ItemState: Codable {
     public var id: Int
     /// Вид находки: он же её имя, картинка и содержимое.
     public var kind: FindKind
@@ -225,7 +225,7 @@ public final class ItemState {
 }
 
 /// Состояние волны.
-public final class WaveState {
+public final class WaveState: Codable {
     /// Номер волны, с единицы.
     public var number: Int
     /// Комната волны.
@@ -262,7 +262,7 @@ public final class WaveState {
 }
 
 /// Статистика партии.
-public final class GameStats {
+public final class GameStats: Codable {
     /// Сколько врагов съедено.
     public var kills: Int = 0
     /// Сколько предметов взято.
@@ -291,8 +291,13 @@ public final class GameStats {
     public init() {}
 }
 
-/// Состояние партии целиком.
-public final class GameState {
+/**
+ Состояние партии целиком.
+
+ Состояние сериализуется в JSON: для диагностики (снимок партии, сравнение с
+ веб-версией) и для тестов.
+ */
+public final class GameState: Codable {
     /// Зерно генератора.
     public var seed: UInt32
     /// Сложность партии: выбрана до старта и действует всю партию.

@@ -31,7 +31,7 @@ final class DumpTests: XCTestCase {
         startWave(state, 1)
 
         let rng = gameRng(state)
-        var checkedDecor = Set<Int>()
+        let checkedDecor = Set<Int>()
         var nextThink: Double = 0
         var dump: [[String: Any]] = []
 
@@ -76,20 +76,20 @@ final class DumpTests: XCTestCase {
     private func applyBotAction(_ state: GameState, _ action: BotAction) {
         switch action {
         case let .target(enemyId):
-            requestTarget(state, enemyId)
+            _ = requestTarget(state, enemyId)
         case let .item(itemId):
             guard let item = state.items.first(where: { $0.id == itemId }) else { return }
             if let hit = targetAt(state, item.x, item.y), hit == .item(id: item.id) {
-                applyItem(state, item.id)
+                _ = applyItem(state, item.id)
             }
         case let .ability(kind, enemyId):
             switch kind {
-            case .yell: useYell(state)
-            case .laser: useLaser(state)
-            case .ball: if let enemyId { useBall(state, enemyId) }
+            case .yell: _ = useYell(state)
+            case .laser: _ = useLaser(state)
+            case .ball: if let enemyId { _ = useBall(state, enemyId) }
             }
         case let .upgrade(id):
-            chooseRoomUpgrade(state, id)
+            _ = chooseRoomUpgrade(state, id)
         }
     }
 
