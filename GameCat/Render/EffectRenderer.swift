@@ -192,13 +192,34 @@ final class EffectRenderer: SKNode {
         return veil
     }
 
-    /// Смена возраста или комнаты: надпись по центру поля.
+    /**
+     Смена возраста или комнаты: надпись по центру поля.
+
+     В веб-версии надпись обрезается краями экрана, здесь она должна помещаться
+     целиком: шрифт уменьшается, пока текст не влезет в поле.
+     */
     private func makeNotice(_ effect: Effect, alpha: Double) -> SKNode {
-        let label = makeLabel(effect.text ?? "", size: 30, color: frameColor(PALETTE.hud.text), align: .center)
-        label.fontName = "AvenirNext-Bold"
+        let text = effect.text ?? ""
+        let fontName = "AvenirNext-Bold"
+        var fontSize: CGFloat = 30
+        let maxWidth = SCREEN.width - 24
+        var textWidth = EffectRenderer.textWidth(text, fontName: fontName, size: fontSize)
+        if textWidth > maxWidth {
+            fontSize = fontSize * CGFloat(maxWidth / textWidth)
+            textWidth = EffectRenderer.textWidth(text, fontName: fontName, size: fontSize)
+        }
+
+        let label = makeLabel(text, size: fontSize, color: frameColor(PALETTE.hud.text), align: .center)
+        label.fontName = fontName
         label.position = scenePoint(x: SCREEN.width / 2, y: 220)
         label.alpha = CGFloat(min(1, alpha))
         return label
+    }
+
+    /// Ширина текста подписи в логических точках.
+    private static func textWidth(_ text: String, fontName: String, size: CGFloat) -> Double {
+        let font = UIFont(name: fontName, size: size) ?? UIFont.systemFont(ofSize: size, weight: .bold)
+        return (text as NSString).size(withAttributes: [.font: font]).width
     }
 
     /**
@@ -209,19 +230,27 @@ final class EffectRenderer: SKNode {
     private func makePickup(_ effect: Effect, remaining: Double) -> SKNode {
         let group = SKNode()
         let text = effect.text ?? ""
+        // Шрифт подписи один и тот же для измерения и для рисования: Avenir Next
+        // шире системного, и длинная подпись вылезала за подложку и за поле.
+        let fontName = "AvenirNext-Bold"
+        var fontSize: CGFloat = 22
+        var textWidth = EffectRenderer.textWidth(text, fontName: fontName, size: fontSize)
+        let maxWidth = SCREEN.width - 12
+        if textWidth > maxWidth {
+            fontSize = fontSize * CGFloat(maxWidth / textWidth)
+            textWidth = EffectRenderer.textWidth(text, fontName: fontName, size: fontSize)
+        }
+
         let label = makeLabel(
             text,
-            size: 22,
+            size: fontSize,
             color: effect.kind == .itemBuff
                 ? frameColor(PALETTE.effects.buff)
                 : frameColor(PALETTE.hud.panel),
             align: .center
         )
-        label.fontName = "AvenirNext-Bold"
+        label.fontName = fontName
 
-        let textWidth = (text as NSString).size(
-            withAttributes: [.font: UIFont.systemFont(ofSize: 22, weight: .bold)]
-        ).width
         let halfWidth = ceil(textWidth / 2) + 10
         let x = max(Double(halfWidth) + 6, min(SCREEN.width - Double(halfWidth) - 6, effect.x))
         let y = effect.y - 36 > HUD.hint.y + HUD.hint.h + 16 ? effect.y - 36 : effect.y + 36

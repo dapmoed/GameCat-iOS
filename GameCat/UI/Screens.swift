@@ -414,8 +414,9 @@ final class ResultOverlay: ScreenOverlayBase {
             addChild(text)
         }
 
-        let record = controller.record
-        let recordText = total > record ? "Новый рекорд: \(total)" : "Рекорд: \(record)"
+        // Рекорд обновляется в момент победы, поэтому «новый» знает сам
+        // контроллер: сравнивать счёт с текущим рекордом уже бессмысленно.
+        let recordText = controller.isNewRecord ? "Новый рекорд: \(total)" : "Рекорд: \(controller.record)"
         let recordLabel = makeLabel(recordText, size: 18, color: ScreenStyle.ink, align: .center)
         recordLabel.fontName = "AvenirNext-Bold"
         placeLabel(recordLabel, x: 270, y: 540)

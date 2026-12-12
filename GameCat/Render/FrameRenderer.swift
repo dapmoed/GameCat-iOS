@@ -56,6 +56,19 @@ final class FrameRenderer: SKNode {
         itemPool = FrameSpritePool()
         projectilePool = FrameSpritePool()
         super.init()
+
+        // Порядок слоёв задаём явно: у сцены включён `ignoresSiblingOrder`, и
+        // слои с одинаковым `zPosition` SpriteKit переставляет как попало —
+        // кот и находки уезжали под фон комнаты.
+        roomLayer.zPosition = 0
+        targetLayer.zPosition = 1
+        enemyLayer.zPosition = 2
+        projectileLayer.zPosition = 3
+        furnitureLayer.zPosition = 4
+        itemLayer.zPosition = 5
+        catLayer.zPosition = 6
+        attackerLayer.zPosition = 7
+
         addChild(roomLayer)
         addChild(targetLayer)
         addChild(enemyLayer)

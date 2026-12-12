@@ -17,13 +17,16 @@ targets:
         excludes:
           - "Resources"
           - "**/.DS_Store"
-      - path: GameCat/Resources
+      - path: GameCat/Resources/art
+        type: folder
+      - path: GameCat/Resources/sounds
         type: folder
     dependencies:
       - package: GameCatCore
         product: GameCatCore
     settings:
       base:
+        GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.gamecat.ios
         PRODUCT_NAME: GameCat
         TARGETED_DEVICE_FAMILY: 1

@@ -22,6 +22,8 @@ final class GameController {
     private(set) var profile: Profile
     /// Лучший результат.
     private(set) var record: Int
+    /// Побит ли рекорд в последней партии: экран итога пишет об этом.
+    private(set) var isNewRecord: Bool = false
 
     /// Комната, с которой игрок начинает партию.
     var startRoom: RoomId = .kitchen
@@ -31,6 +33,22 @@ final class GameController {
 
     /// Стратегия автопилота: осторожная по умолчанию, ядовитых бот не ест.
     var autopilotStrategy: BotStrategy = .careful
+
+    /// Выбирает ли автопилот улучшение сам. Выключается, чтобы снимок экрана
+    /// выбора улучшения успел сняться.
+    var autoChooseUpgrades: Bool = true
+
+    /// Зерно партии, заданное флагом запуска `-seed N`: проверки должны быть
+    /// воспроизводимыми, поэтому партия идёт по фиксированному зерну.
+    static var seedByLaunch: UInt32? {
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "-seed"),
+           index + 1 < arguments.count,
+           let seed = UInt32(arguments[index + 1]) {
+            return seed
+        }
+        return nil
+    }
 
     /// Сколько раз бот пробует вещь, прежде чем бросить её.
     private let itemAttempts: Int = 2
@@ -67,6 +85,7 @@ final class GameController {
         state = createGameState(seed: seed, difficulty: difficulty)
         effects = []
         screen = .none
+        isNewRecord = false
         checkedDecor = []
         itemFailures = [:]
 
@@ -76,33 +95,10 @@ final class GameController {
             for _ in 0..<level { applyUpgrade(state, id) }
         }
 
-        // Возраст и опыт по комнате старта.
-        let age = GameController.startAge(for: room)
-        state.cat.age = age
-        state.cat.xp = GameController.startXp(for: age)
-
-        // Ядро начинает комнату: кухня — волна 1, кладовая — 6, чердак — 11.
+        // Ядро начинает комнату: кухня — волна 1, кладовая — 6, чердак — 11,
+        // и выставляет коту возраст с опытом по этой комнате.
         // Имя свойства перекрывает функцию ядра, поэтому вызываем её по имени модуля.
-        GameCatCore.startRoom(state, room)
-    }
-
-    /// Возраст кота по комнате старта.
-    private static func startAge(for room: RoomId) -> CatAge {
-        switch room {
-        case .kitchen: return .kitten
-        case .pantry: return .teen
-        case .attic: return .adult
-        }
-    }
-
-    /// Опыт, равный порогу возраста: кот держит свой возраст, пока не наберёт больше.
-    private static func startXp(for age: CatAge) -> Double {
-        switch age {
-        case .kitten: return 0
-        case .teen: return CAT.xpThresholds.teen
-        case .adult: return CAT.xpThresholds.adult
-        case .senior: return CAT.xpThresholds.senior
-        }
+        GameCatCore.startRoomWithAge(state, room)
     }
 
     /**
@@ -174,10 +170,13 @@ final class GameController {
             return
         }
 
-        // По коту нажимать нечего: крик живёт на своей кнопке.
+        // Нажатие по коту — это крик: так же, как в веб-версии.
         let dx = state.cat.x - x
         let dy = state.cat.y - y
-        if (dx * dx + dy * dy).squareRoot() <= GameController.catTapRadius { return }
+        if jsHypot(dx, dy) <= GameController.catTapRadius {
+            yell()
+            return
+        }
 
         // Промах по пустому полу ничего не делает.
     }
@@ -282,6 +281,9 @@ final class GameController {
                     return
                 }
             case .upgrade(let id):
+                // Выбор улучшения автопилотом можно выключить: экран выбора
+                // должен успеть сняться для проверки.
+                guard autoChooseUpgrades else { return }
                 chooseUpgrade(id: id)
                 return
             }
@@ -293,6 +295,30 @@ final class GameController {
         for enemy in state.enemies {
             tap(x: enemy.x, y: enemy.y)
         }
+    }
+
+    // MARK: - Хуки для отладочных сценариев
+
+    /**
+     Начисляет медали профилю.
+
+     Нужно сценарию покупки улучшения: медали выдаются только за пройденные
+     комнаты, а чтобы дойти до покупки, не проходя комнату, их надо выдать.
+     */
+    func grantMedals(_ count: Int) {
+        profile.addMedals(count)
+        Store.saveProfile(profile)
+    }
+
+    /**
+     Доводит кота до гибели.
+
+     Нужно сценарию поражения: до гибели кот живёт долго, а проверять надо
+     экран поражения и кнопку «Ещё раз».
+     */
+    func exhaustCat() {
+        state.cat.health = 0
+        state.cat.hunger = 0
     }
 
     // MARK: - Экраны
@@ -307,7 +333,7 @@ final class GameController {
 
     /// Начинает новую партию с текущими настройками.
     func startNewGame() {
-        let seed = UInt32.random(in: 1...UInt32.max)
+        let seed = GameController.seedByLaunch ?? UInt32.random(in: 1...UInt32.max)
         start(difficulty: settings.difficulty, room: startRoom, seed: seed)
     }
 
@@ -365,6 +391,7 @@ final class GameController {
     private func finishRun() {
         let total = scoreBreakdown(state).total
         guard total > Double(record) else { return }
+        isNewRecord = true
         record = Int(total)
         Store.saveRecord(record)
     }

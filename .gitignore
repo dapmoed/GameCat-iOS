@@ -2,6 +2,8 @@
 .build/
 .swiftpm/
 DerivedData/
+# Каталоги сборки приложения
+.dd/
 .dd-*/
 *.xcuserdatad
 xcuserdata/

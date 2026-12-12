@@ -11,7 +11,11 @@ import GameCatCore
  Сценарий включается флагом запуска `-scenario имя` или переменной окружения
  `GAMECAT_SCENARIO`. Результаты пишутся в файл `scenario-results.txt` в
  каталоге приложения и печатаются в журнал с префиксом `GAMECAT-SCENARIO`.
+
+ Зерно партии задаётся флагом `-seed N`: проверка должна повторяться, поэтому
+ партия идёт по фиксированному зерну.
  */
+@MainActor
 final class ScenarioRunner {
     /// Имя сценария.
     enum Scenario: String, CaseIterable {
@@ -19,12 +23,24 @@ final class ScenarioRunner {
         case menu
         /// Полная партия автопилотом.
         case fullGame
-        /// Пауза и возврат в бой.
+        /// Пауза, «Вернуться в бой» и смена сложности на ходу.
         case pause
-        /// Покупка постоянного улучшения.
+        /// Покупка постоянного улучшения за медали.
         case profile
         /// Закрытая комната не выбирается.
         case lockedRoom
+        /// Кнопка «Ещё раз» на экране итога.
+        case restart
+        /// Экран поражения.
+        case defeat
+        /// Снимок боя: партия идёт и стоит.
+        case shotBattle
+        /// Снимок выбора улучшения: экран выбора стоит.
+        case shotUpgrade
+        /// Снимок победы: экран итога стоит.
+        case shotVictory
+        /// Снимок поражения: экран поражения стоит.
+        case shotDefeat
     }
 
     /// Действие сценария.
@@ -39,10 +55,18 @@ final class ScenarioRunner {
         case remember(key: String, (GameController) -> String)
         /// Проверить, что значение изменилось.
         case checkChanged(String, key: String, (GameController) -> String)
+        /// Записать в отчёт значение состояния.
+        case note(String, (GameController) -> String)
         /// Ждать, пока условие не станет истинным (или не выйдет время).
         case waitUntil(String, timeout: Double, (GameController) -> Bool)
         /// Включить автопилот.
         case autopilot(Bool)
+        /// Выбирает ли автопилот улучшения сам.
+        case autoChooseUpgrades(Bool)
+        /// Выдать медали профилю.
+        case grantMedals(Int)
+        /// Довести кота до гибели.
+        case exhaustCat
         /// Закончить сценарий.
         case finish
     }
@@ -136,11 +160,19 @@ final class ScenarioRunner {
             } else {
                 report.append(memory[key] == now ? "FAIL: \(title)" : "OK: \(title)")
             }
+        case let .note(title, value):
+            report.append("OK: \(title): \(value(controller))")
         case let .waitUntil(title, timeout, predicate):
             waiting = (title, timeout, predicate)
             waited = 0
         case let .autopilot(enabled):
             scene.setAutopilot(enabled)
+        case let .autoChooseUpgrades(enabled):
+            controller.autoChooseUpgrades = enabled
+        case let .grantMedals(count):
+            controller.grantMedals(count)
+        case .exhaustCat:
+            controller.exhaustCat()
         case .finish:
             finish(controller: controller, message: "сценарий закончился")
         }
@@ -181,6 +213,9 @@ final class ScenarioRunner {
                 .tap(x: 270, y: 214),
                 .wait(0.3),
                 .checkChanged("звук переключился", key: "sound", { $0.settings.sound ? "вкл" : "выкл" }),
+                .tap(x: 115, y: 299),
+                .wait(0.3),
+                .check("стартовая комната — кухня", { $0.startRoom == .kitchen }),
                 .tap(x: 270, y: 826),
                 .wait(0.5),
                 .check("партия началась", { $0.state.phase != .menu }),
@@ -196,8 +231,17 @@ final class ScenarioRunner {
                 .waitUntil("партия закончилась", timeout: 200, {
                     $0.state.phase == .won || $0.state.phase == .lost
                 }),
+                .note("время партии", { "\($0.state.time.formatted(.number.precision(.fractionLength(1)))) с" }),
+                .note("итог", {
+                    "волна \($0.state.wave.number), комнат \($0.state.stats.wavesCleared), "
+                        + "вещей \($0.state.stats.itemsUsed), убито \($0.state.stats.kills), "
+                        + "очки \(Int(scoreBreakdown($0.state).total))"
+                }),
+                .note("исход", { $0.state.phase.rawValue }),
+                .check("экран итога показан", { $0.screen == .won || $0.screen == .lost }),
                 .check("вещи собираются", { $0.state.stats.itemsUsed > 0 }),
-                .check("счёт считается", { $0.state.stats.kills > 0 }),
+                .check("очки считаются", { scoreBreakdown($0.state).total > 0 }),
+                .check("комнаты пройдены", { $0.state.stats.wavesCleared == 3 }),
                 .autopilot(false),
                 .finish,
             ]
@@ -210,17 +254,33 @@ final class ScenarioRunner {
                 .tap(x: 497, y: 29),
                 .wait(0.5),
                 .check("пауза открыла меню", { $0.screen == .settings }),
+                .check("партия на паузе", { $0.state.phase == .intro || $0.state.phase == .fight }),
+                .remember(key: "difficulty", { $0.state.difficulty.rawValue }),
+                .tap(x: 270, y: 162),
+                .wait(0.3),
+                .checkChanged("сложность сменилась на ходу", key: "difficulty", { $0.state.difficulty.rawValue }),
                 .tap(x: 270, y: 826),
                 .wait(0.5),
                 .check("вернулись в бой", { $0.screen == .none }),
+                .check("партия продолжается", { $0.state.phase == .intro || $0.state.phase == .fight }),
                 .finish,
             ]
 
         case .profile:
             return [
-                .check("в профиле есть улучшения", { $0.profile.level(of: "health") >= 0 }),
-                .check("медали на месте", { $0.profile.medals >= 0 }),
                 .check("кухня открыта", { $0.profile.isOpened(.kitchen) }),
+                .grantMedals(10),
+                .tap(x: 115, y: 299),
+                .wait(0.3),
+                .remember(key: "level", { "\($0.profile.level(of: "health"))" }),
+                .remember(key: "medals", { "\($0.profile.medals)" }),
+                .tap(x: 440, y: 439),
+                .wait(0.3),
+                .checkChanged("улучшение куплено", key: "level", { "\($0.profile.level(of: "health"))" }),
+                .checkChanged("медали потрачены", key: "medals", { "\($0.profile.medals)" }),
+                .note("профиль", {
+                    "уровень здоровья \($0.profile.level(of: "health")), медали \($0.profile.medals)"
+                }),
                 .finish,
             ]
 
@@ -234,6 +294,83 @@ final class ScenarioRunner {
                 .check("улучшения профиля — из разрешённого списка", {
                     $0.profile.permanentUpgrades.keys.allSatisfy { Profile.permanentUpgradeIDs.contains($0) }
                 }),
+                .finish,
+            ]
+
+        case .restart:
+            return [
+                .tap(x: 270, y: 826),
+                .wait(0.5),
+                .autopilot(true),
+                .waitUntil("партия закончилась", timeout: 200, {
+                    $0.state.phase == .won || $0.state.phase == .lost
+                }),
+                .wait(0.5),
+                .check("экран итога показан", { $0.screen == .won || $0.screen == .lost }),
+                .tap(x: 145, y: 647),
+                .wait(0.5),
+                .check("новая партия началась", { $0.state.phase == .intro || $0.state.phase == .fight }),
+                .check("счёт новой партии обнулился", { $0.state.stats.itemsUsed == 0 }),
+                .check("экран итога закрылся", { $0.screen == .none }),
+                .finish,
+            ]
+
+        case .defeat:
+            return [
+                .tap(x: 270, y: 826),
+                .wait(0.5),
+                .check("партия началась", { $0.state.phase != .menu }),
+                .exhaustCat,
+                .waitUntil("кот погиб", timeout: 30, { $0.state.phase == .lost }),
+                .wait(0.5),
+                .check("экран поражения показан", { $0.screen == .lost }),
+                .note("итог поражения", {
+                    "вещей \($0.state.stats.itemsUsed), причина \($0.state.stats.deathCause?.rawValue ?? "—")"
+                }),
+                .tap(x: 145, y: 647),
+                .wait(0.5),
+                .check("новая партия началась", { $0.state.phase == .intro || $0.state.phase == .fight }),
+                .finish,
+            ]
+
+        case .shotBattle:
+            return [
+                .tap(x: 270, y: 826),
+                .wait(0.5),
+                .autopilot(true),
+                .wait(3),
+                .wait(120),
+                .finish,
+            ]
+
+        case .shotUpgrade:
+            return [
+                .tap(x: 270, y: 826),
+                .wait(0.5),
+                .autoChooseUpgrades(false),
+                .autopilot(true),
+                .waitUntil("комната пройдена", timeout: 200, { $0.state.phase == .upgrade }),
+                .wait(120),
+                .finish,
+            ]
+
+        case .shotVictory:
+            return [
+                .tap(x: 270, y: 826),
+                .wait(0.5),
+                .autopilot(true),
+                .waitUntil("победа", timeout: 200, { $0.state.phase == .won }),
+                .wait(120),
+                .finish,
+            ]
+
+        case .shotDefeat:
+            return [
+                .tap(x: 270, y: 826),
+                .wait(0.5),
+                .exhaustCat,
+                .waitUntil("поражение", timeout: 30, { $0.state.phase == .lost }),
+                .wait(120),
                 .finish,
             ]
         }

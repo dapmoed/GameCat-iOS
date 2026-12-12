@@ -20,23 +20,12 @@ final class GameScene: SKScene {
     /// Полоса вокруг поля, где нажатие ещё считается нажатием на игру, px.
     private static let edgeBand: Double = 14
 
-    /// Слои кадра снизу вверх: без шкал и экранов.
-    private static let frameLayers = [
-        "roomLayer",
-        "targetLayer",
-        "enemyLayer",
-        "projectileLayer",
-        "furnitureLayer",
-        "itemLayer",
-        "catLayer",
-        "attackerLayer",
-        "effectLayer",
-    ]
-
     /// Правила партии, ввод и экраны.
     private let controller = GameController()
     /// Отрисовка кадра.
     private let renderer = FrameRenderer()
+    /// Эффекты поверх кадра: укус, урон, крик, лазер, подписи.
+    private let effectRenderer = EffectRenderer()
     /// Шкалы и кнопки.
     private let hud = HudLayer()
     /// Экраны поверх игры.
@@ -103,15 +92,9 @@ final class GameScene: SKScene {
 
     /// Создаёт слои кадра в порядке снизу вверх.
     private func buildLayers() {
-        for name in GameScene.frameLayers {
-            let layer = SKNode()
-            layer.name = name
-            field.addChild(layer)
-        }
-        // Рендерер рисует кадр: если он узел сцены, он лежит над слоями.
-        if let node = renderer as Any as? SKNode {
-            field.addChild(node)
-        }
+        // Кадр и эффекты рисуют рендереры: свои слои у каждого из них.
+        field.addChild(renderer)
+        field.addChild(effectRenderer)
 
         let hudLayer = SKNode()
         hudLayer.name = "hudLayer"
@@ -126,6 +109,7 @@ final class GameScene: SKScene {
         // Порядок слоёв задаём явно: `ignoresSiblingOrder` оставляет сортировку
         // по zPosition, и без неё экран может оказаться под картинкой комнаты.
         renderer.zPosition = 0
+        effectRenderer.zPosition = 5
         hudLayer.zPosition = 10
         dim.zPosition = 15
         screenLayer.zPosition = 20
@@ -211,9 +195,12 @@ final class GameScene: SKScene {
             accumulator -= GameController.step
         }
 
-        // Кадр: комната, враги, вещи, кот, эффекты.
+        // Кадр: комната, враги, вещи, кот.
         renderer.draw(state: controller.state, effects: controller.effects, time: controller.state.time)
         renderer.highlightedItemId = controller.state.hintItemId
+
+        // Эффекты поверх кадра.
+        effectRenderer.draw(effects: controller.effects, time: controller.state.time, state: controller.state)
 
         // Шкалы.
         hud.update(state: controller.state)
