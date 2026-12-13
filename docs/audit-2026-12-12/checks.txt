@@ -107,3 +107,60 @@ PERF menu frames=991 p50=66.63 p95=68.25 p99=68.55 peakRSS=216 rssMB=184 peakNod
 PERF fight frames=3601 p50=16.67 p95=17.40 p99=17.86 peakRSS=186 rssMB=182 peakNodes=195 newEffects=91
 PERF burst frames=640 p50=16.67 p95=17.12 p99=17.63 peakRSS=184 rssMB=184 peakNodes=200 newEffects=120
 OK: 20 серий по 6 находок
+
+iPhone 16 Pro · физическое устройство · iOS 27.2.1 · Release · seed 1
+9555e4a · первый прогон
+сценарий startup: OK (сценарий закончился)
+PERF readyMs=731 rssMB=72
+сценарий startup: OK (сценарий закончился)
+PERF readyMs=622 rssMB=72
+сценарий startup: OK (сценарий закончился)
+PERF readyMs=581 rssMB=72
+сценарий startup: OK (сценарий закончился)
+PERF readyMs=646 rssMB=72
+сценарий startup: OK (сценарий закончился)
+PERF readyMs=581 rssMB=72
+сценарий startup: OK (сценарий закончился)
+PERF readyMs=604 rssMB=72
+сценарий startup: OK (сценарий закончился)
+PERF readyMs=536 rssMB=72
+сценарий startup: OK (сценарий закончился)
+PERF readyMs=609 rssMB=72
+сценарий startup: OK (сценарий закончился)
+PERF readyMs=566 rssMB=72
+сценарий startup: OK (сценарий закончился)
+PERF readyMs=560 rssMB=72
+сценарий benchmark: OK (сценарий закончился)
+OK: бой
+PERF readyMs=568 rssMB=72
+PERF menu frames=988 p50=66.67 p95=66.79 p99=66.87 peakRSS=75 rssMB=75 peakNodes=185 newEffects=0
+PERF fight frames=3596 p50=16.67 p95=16.92 p99=17.25 peakRSS=77 rssMB=77 peakNodes=195 newEffects=91
+PERF burst frames=640 p50=16.67 p95=16.85 p99=17.32 peakRSS=78 rssMB=77 peakNodes=200 newEffects=120
+OK: 20 серий по 6 находок
+сценарий resources: OK (сценарий закончился)
+OK: экран ошибки и повтор загрузки
+OK: сбой фона изолирован
+OK: повреждённый PNG отклонён
+OK: PNG 1072, WAV 12, без одного WAV 11, без блика
+сценарий replay: OK (сценарий закончился)
+OK: совпали все шаги и касания
+сценарий bothChapters: OK (сценарий закончился)
+OK: первая глава
+OK: открыта только библиотека
+OK: новая партия второй главы
+OK: вторая глава
+OK: все комнаты, обе главы
+сценарий resumeAnnex: OK (сценарий закончился)
+OK: сохранён итог второй главы
+OK: маршрут из двух комнат
+Контрольная сборка и проверка после возврата 9555e4a
+сценарий benchmark: OK (сценарий закончился)
+OK: бой
+PERF readyMs=626 rssMB=72
+PERF menu frames=3693 p50=16.67 p95=16.75 p99=16.81 peakRSS=76 rssMB=76 peakNodes=185 newEffects=0
+PERF fight frames=3601 p50=16.66 p95=16.94 p99=17.31 peakRSS=77 rssMB=77 peakNodes=195 newEffects=1801
+PERF burst frames=640 p50=16.67 p95=16.85 p99=17.06 peakRSS=78 rssMB=77 peakNodes=200 newEffects=1560
+OK: 20 серий по 6 находок
+RESTORED release 9555e4a
+сценарий replay: OK (сценарий закончился)
+OK: совпали все шаги и касания
