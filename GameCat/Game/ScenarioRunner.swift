@@ -35,6 +35,8 @@ final class ScenarioRunner {
         case touches, layout, replay, search, hint, shotPantry, shotAttic
         case bothChapters, resumeAnnex, shotLibrary, shotWorkshop, shotGreenhouse
         case startup, benchmark, resources
+        /// Доступность: подписи, размеры касания, объявления на настоящем телефоне.
+        case accessibility
         case shotMenu
         case combat, saveFight, resumeFight, resumeVictory
         /// Кнопка «Ещё раз» на экране итога.
@@ -56,6 +58,16 @@ final class ScenarioRunner {
         /// Подождать указанное время, с.
         case wait(Double)
         case measure(String), stress, restartSample, checkResources
+        /// Проверить доступность живого интерфейса.
+        case accessibilityAudit
+        /// Проверить, что панель боя помещается при текущем размере текста.
+        case checkHUD
+        /// Запомнить состояние перед сбором при выключенных вспышках.
+        case startQuietCheck
+        /// Сравнить состояние после сбора при выключенных вспышках.
+        case finishQuietCheck
+        /// Проверить, что объявление VoiceOver не мешает действию.
+        case announcementDoesNotBlock
         case snapshotPause
         case verifyPause
         case holdFrame
@@ -140,6 +152,8 @@ final class ScenarioRunner {
     private var finished = false
     private var verifiedBursts = 0
     private var previousIdlePolicy: Bool?
+    /// Состояние до сбора при выключенных вспышках.
+    private var quietBaseline: (effects: Int, found: Int)?
 
     /// Создаёт исполнитель сценария.
     init(scenario: Scenario) {
@@ -234,6 +248,49 @@ final class ScenarioRunner {
         case .stress:
             controller.state.cat.health = 100000
             controller.state.cat.maxHealth = 100000
+        case .accessibilityAudit:
+            guard let root = scene.view else {
+                report.append("FAIL: нет корневого view")
+                return
+            }
+            for line in AccessibilityAudit.lines(in: root) {
+                report.append(line.ok ? "OK: \(line.text)" : "FAIL: \(line.text)")
+            }
+        case .checkHUD:
+            report.append(scene.verifyHUD() ? "OK: размеры HUD при текущем шрифте" : "FAIL: перекрытие HUD")
+        case .startQuietCheck:
+            guard let item = controller.state.items.first else {
+                report.append("FAIL: нет вещей для проверки вспышек")
+                return
+            }
+            quietBaseline = (scene.createdEffects, controller.state.roomFound)
+            scene.tap(logicalX: item.x, logicalY: item.y)
+        case .finishQuietCheck:
+            guard let baseline = quietBaseline else {
+                report.append("FAIL: нет исходных значений для проверки вспышек")
+                return
+            }
+            let sameEffects = scene.createdEffects == baseline.effects
+            let found = controller.state.roomFound > baseline.found
+            report.append(sameEffects
+                ? "OK: при выключенных вспышках эффекты не создаются"
+                : "FAIL: при выключенных вспышках созданы эффекты")
+            report.append(found
+                ? "OK: без вспышек состояние остаётся понятным"
+                : "FAIL: без вспышек состояние не изменилось")
+        case .announcementDoesNotBlock:
+            guard let item = controller.state.items.first else {
+                report.append("FAIL: нет вещей для проверки объявления")
+                return
+            }
+            let before = controller.state.roomFound
+            UIAccessibility.post(notification: .announcement,
+                                 argument: "Проверка объявления. Осталось вещей: \(controller.state.items.count)")
+            scene.tap(logicalX: item.x, logicalY: item.y)
+            let after = controller.state.roomFound
+            report.append(after > before
+                ? "OK: объявление не помешало сбору вещи"
+                : "FAIL: объявление помешало сбору вещи")
         case .restartSample:
             controller.startNewGame()
             controller.state.phase = .fight
@@ -700,6 +757,23 @@ final class ScenarioRunner {
                 .holdFrame,
             ]
         case .resources: return [.checkResources, .finish]
+        case .accessibility:
+            return [
+                .press("play"),
+                .wait(0.8),
+                .waitUntil("бой начался", timeout: 20, { $0.state.phase == .fight }),
+                .accessibilityAudit,
+                .checkHUD,
+                .announcementDoesNotBlock,
+                .press("pause"),
+                .press("effects"),
+                .check("эффекты снижены", { $0.settings.quietEffects == true }),
+                .press("play"),
+                .startQuietCheck,
+                .wait(0.8),
+                .finishQuietCheck,
+                .finish,
+            ]
         case .startup:
             return [.measure(""), .finish]
         case .benchmark:

@@ -25,8 +25,11 @@ device_scenario() {
   token="$(uuidgen)"
   result="$OUT/$scenario-$token.txt"
   deadline=$((SECONDS + 300))
+  # Дополнительные флаги запуска, например увеличенный размер текста.
+  local extra=()
+  if [[ -n "${GAMECAT_DEVICE_ARGS:-}" ]]; then read -r -a extra <<<"$GAMECAT_DEVICE_ARGS"; fi
   DEVICECTL_CHILD_GAMECAT_RUN_ID="$token" xcrun devicectl device process launch --timeout 30 \
-    --terminate-existing --device "$DEVICE" "$BUNDLE" -- -scenario "$scenario" -seed 1
+    --terminate-existing --device "$DEVICE" "$BUNDLE" -- -scenario "$scenario" -seed 1 "${extra[@]}"
   while (( SECONDS < deadline )); do
     sleep 2
     if xcrun devicectl device copy from --timeout 15 --device "$DEVICE" \
@@ -49,3 +52,9 @@ device_scenario() {
 }
 for _ in {1..10}; do device_scenario startup; done
 for scenario in benchmark resources replay bothChapters resumeAnnex; do device_scenario "$scenario"; done
+# Доступность: подписи, размеры касания, объявления VoiceOver.
+if [[ "${GAMECAT_DEVICE_ACCESSIBILITY:-0}" == "1" ]]; then
+  device_scenario accessibility
+  GAMECAT_DEVICE_ARGS="-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL" \
+    device_scenario accessibility
+fi

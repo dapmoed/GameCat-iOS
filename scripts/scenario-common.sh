@@ -28,15 +28,18 @@ run_scenario() {
   expected="$token $scenario seed=$SEED fixture=1"
   echo "==> $DEVICE / $scenario"
   local deadline=$((SECONDS + 300))
-  SIMCTL_CHILD_GAMECAT_RUN_ID="$token" python3 - "$DEVICE" "$BUNDLE" "$scenario" "$SEED" <<'PYTHON'
+  # Дополнительные флаги запуска, например увеличенный размер текста.
+  local extra=()
+  if [[ -n "${GAMECAT_EXTRA_ARGS:-}" ]]; then read -r -a extra <<<"$GAMECAT_EXTRA_ARGS"; fi
+  SIMCTL_CHILD_GAMECAT_RUN_ID="$token" python3 - "$DEVICE" "$BUNDLE" "$scenario" "$SEED" ${extra[@]+"${extra[@]}"} <<'PYTHON'
 import subprocess
 import sys
 
-device, bundle, scenario, seed = sys.argv[1:]
+device, bundle, scenario, seed, *extra = sys.argv[1:]
 try:
     result = subprocess.run([
         "xcrun", "simctl", "launch", "--terminate-running-process", device, bundle,
-        "-scenario", scenario, "-seed", seed
+        "-scenario", scenario, "-seed", seed, *extra
     ], timeout=300)
 except subprocess.TimeoutExpired:
     sys.exit(f"Таймаут запуска {scenario} на {device}")

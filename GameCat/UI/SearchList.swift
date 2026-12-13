@@ -13,7 +13,7 @@ final class SearchList: UIControl {
     override init(frame: CGRect) {
         super.init(frame: frame)
         backgroundColor = GameStyle.paper
-        heading.font = GameStyle.font(15, .heavy)
+        heading.font = HudLayer.scaledFont(15, limit: 22)
         heading.textColor = GameStyle.ink
         heading.textAlignment = .center
         addSubview(heading)
@@ -24,7 +24,7 @@ final class SearchList: UIControl {
         accessibilityHint = "Открыть крупный список и приостановить игру"
         for index in 0..<15 {
             let label = UILabel()
-            label.font = GameStyle.font(15, .semibold)
+            label.font = HudLayer.scaledFont(15, limit: 19)
             label.textAlignment = .center
             label.adjustsFontSizeToFitWidth = true
             label.minimumScaleFactor = 0.68

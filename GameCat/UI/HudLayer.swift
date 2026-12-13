@@ -21,7 +21,7 @@ final class HudLayer: UIView {
         super.init(frame: .zero)
         backgroundColor = GameStyle.ink
         for label in [vitals, progress, abilities, message] {
-            label.font = GameStyle.font(15)
+            label.font = HudLayer.scaledFont(15)
             label.textColor = GameStyle.paper
             label.adjustsFontSizeToFitWidth = true
             label.minimumScaleFactor = 0.78
@@ -35,7 +35,7 @@ final class HudLayer: UIView {
         for button in [pause, yell] {
             button.backgroundColor = GameStyle.paper
             button.setTitleColor(GameStyle.ink, for: .normal)
-            button.titleLabel?.font = GameStyle.font(15)
+            button.titleLabel?.font = HudLayer.scaledFont(15, limit: 17)
             button.layer.cornerRadius = 11
             addSubview(button)
         }
@@ -75,6 +75,12 @@ final class HudLayer: UIView {
 
     private func area(_ item: ItemState) -> Int { (item.x >= 270 ? 1 : 0) + (item.y >= 576 ? 2 : 0) }
 
+    /// Шрифт панели следует за системным размером текста, но не выше предела:
+    /// иначе строки не помещаются в полосу боя.
+    static func scaledFont(_ size: CGFloat, limit: CGFloat = 20) -> UIFont {
+        UIFontMetrics.default.scaledFont(for: GameStyle.font(size), maximumPointSize: limit)
+    }
+
     private func describeRegion() {
         let names = ["Слева сверху", "Справа сверху", "Слева снизу", "Справа снизу"]
         let count = game.state.items.filter { area($0) == region }.count
@@ -88,10 +94,16 @@ final class HudLayer: UIView {
         let w = bounds.width
         pause.frame = CGRect(x: w - 80, y: 4, width: 72, height: 44)
         yell.frame = CGRect(x: w - 80, y: 52, width: 72, height: 44)
-        for (i, label) in [vitals, progress, abilities].enumerated() {
-            label.frame = CGRect(x: 10, y: 2 + i * 19, width: Int(w) - 98, height: 19)
+        // Строки занимают высоту шрифта, чтобы крупный текст не обрезался.
+        let rowHeight: CGFloat = min(max(ceil(vitals.font.lineHeight) + 2, 19), 26)
+        let textWidth: CGFloat = bounds.width - 98
+        for (index, label) in [vitals, progress, abilities].enumerated() {
+            let y: CGFloat = 2 + CGFloat(index) * rowHeight
+            label.frame = CGRect(x: 10, y: y, width: textWidth, height: rowHeight)
         }
-        message.frame = CGRect(x: 8, y: 59, width: w - 96, height: 38)
+        let top: CGFloat = 2 + 3 * rowHeight
+        let messageHeight: CGFloat = max(20, bounds.height - top - 2)
+        message.frame = CGRect(x: 8, y: top, width: bounds.width - 96, height: messageHeight)
         message.accessibilityLabel = "Поиск на поле"
     }
 
