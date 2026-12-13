@@ -112,6 +112,7 @@ struct Checkpoint: Codable {
     static func read(_ data: Data) throws -> Checkpoint {
         let save = try JSONDecoder().decode(Checkpoint.self, from: data)
         let s = save.state
+        s.restoreRoomGeometry()
         guard save.version == 1, s.phase != .menu,
               s.phase != .upgrade || !s.roomOffer.isEmpty,
               Set(save.rewards.map(\.room)).count == save.rewards.count,

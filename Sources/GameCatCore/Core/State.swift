@@ -301,6 +301,7 @@ public final class GameStats: Codable {
 public final class GameState: Codable {
     /// Зерно генератора.
     public var seed: UInt32
+    var legacyRoom: RoomId?
     public internal(set) var sceneVersion: Int?
     /// Keys in display order, including targets already found.
     public internal(set) var searchKeys: [String]?

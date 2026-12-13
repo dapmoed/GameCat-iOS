@@ -1,5 +1,6 @@
 import Foundation
 import ImageIO
+import os
 import SpriteKit
 import GameCatCore
 
@@ -139,7 +140,7 @@ enum ExtraAsset: String, CaseIterable {
  */
 final class AssetLibrary {
     /// Единственная библиотека приложения.
-    nonisolated(unsafe) static let shared = AssetLibrary()
+    @MainActor private(set) static var shared = AssetLibrary()
 
     /// Каталог ресурсов в бандле.
     static let resourceDirectory = "art"
@@ -168,10 +169,66 @@ final class AssetLibrary {
 
     private init() {}
 
+    /// Загрузить пакет целиком до публикации. При ошибке исходная библиотека остаётся доступной.
+    @MainActor
+    static func install(missing: String? = nil, invalidItem: URL? = nil, audit: Bool = false) throws -> Int {
+        let candidate = AssetLibrary()
+        let count = try candidate.load(missing: missing, invalidItem: invalidItem, audit: audit)
+        shared = candidate
+        return count
+    }
+
+    private static let extras = Set([ExtraAsset.glint.rawValue, ExtraAsset.stunStars.rawValue])
+
+    private static func read(_ url: URL, audit: Bool) -> CGImage? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        let options: CFDictionary? = audit ? [kCGImageSourceShouldCacheImmediately: true] as CFDictionary : nil
+        return CGImageSourceCreateImageAtIndex(source, 0, options)
+    }
+
+    private func validateRooms(missing: String?, invalidItem: URL?) throws -> Int {
+        var paths = [URL]()
+        for room in RoomId.allCases {
+            for alternate in (room == .kitchen ? [false, true] : [false]) {
+                guard let art = RoomArtwork.load(room, alternate: alternate) else {
+                    throw AssetError.fileNotFound(room.rawValue)
+                }
+                let keys = ["floor"] + (art.parts + art.decor).map(\.key)
+                    + art.items.flatMap { ["item-" + $0.key, "shadow-" + $0.key, "hint-" + $0.key] }
+                for key in keys {
+                    guard key != missing else { throw AssetError.fileNotFound(key) }
+                    let path = art.directory.appendingPathComponent(key + ".png")
+                    paths.append(key.hasPrefix("item-") ? invalidItem ?? path : path)
+                }
+            }
+        }
+        // Независимое декодирование не обращается к SpriteKit. Одновременно в памяти
+        // не больше четырёх проверяемых картинок. Публикация остаётся на MainActor.
+        let files = paths
+        let workers = min(4, ProcessInfo.processInfo.activeProcessorCount)
+        let failure = OSAllocatedUnfairLock<URL?>(initialState: nil)
+        DispatchQueue.concurrentPerform(iterations: workers) { worker in
+            for index in stride(from: worker, to: files.count, by: workers) {
+                guard failure.withLock({ $0 == nil }) else { return }
+                let url = files[index]
+                let valid = autoreleasepool {
+                    guard let image = Self.read(url, audit: true) else { return false }
+                    return image.width > 0 && image.height > 0
+                }
+                if !valid {
+                    failure.withLock { $0 = url }
+                    return
+                }
+            }
+        }
+        if let url = failure.withLock({ $0 }) { throw AssetError.fileNotFound(url.lastPathComponent) }
+        return files.count
+    }
+
     /// Загружает манифест и все картинки пакета.
     /// - Returns: число загруженных файлов.
     @discardableResult
-    func load() throws -> Int {
+    private func load(missing: String?, invalidItem: URL?, audit: Bool) throws -> Int {
         guard let url = Bundle.main.url(
             forResource: "manifest",
             withExtension: "json",
@@ -182,7 +239,7 @@ final class AssetLibrary {
 
         let data = try Data(contentsOf: url)
         let manifest = try JSONDecoder().decode(Manifest.self, from: data)
-        self.manifest = manifest
+        let roomCount = try validateRooms(missing: missing, invalidItem: invalidItem)
 
         if manifest.logicalSize.count == 2, manifest.logicalSize[0] > 0 {
             scale = CGFloat(Logical.width) / CGFloat(manifest.logicalSize[0])
@@ -234,14 +291,10 @@ final class AssetLibrary {
         // Текстуры.
         var textures: [String: SKTexture] = [:]
         for path in pivots.keys {
-            guard let url = Bundle.main.url(forResource: path, withExtension: nil, subdirectory: AssetLibrary.artDirectory)
-                ?? Bundle.main.url(forResource: (path as NSString).deletingPathExtension, withExtension: (path as NSString).pathExtension, subdirectory: AssetLibrary.artDirectory)
-            else {
-                throw AssetError.fileNotFound(path)
-            }
-            guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
-                  let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil)
-            else {
+            guard missing != path,
+                  let url = Bundle.main.url(forResource: path, withExtension: nil, subdirectory: AssetLibrary.artDirectory),
+                  let cgImage = Self.read(url, audit: audit) else {
+                if Self.extras.contains(path), !audit { continue }
                 throw AssetError.fileNotFound(path)
             }
             let texture = SKTexture(cgImage: cgImage)
@@ -251,7 +304,8 @@ final class AssetLibrary {
         }
         self.textures = textures
 
-        return textures.count
+        self.manifest = manifest
+        return textures.count + roomCount
     }
 
     // MARK: - Кадры по игровому ID

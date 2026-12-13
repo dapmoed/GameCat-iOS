@@ -13,6 +13,8 @@ final class HudLayer: UIView {
     private var poisonSeenAt: Double?
     private var runID: UUID?
     private var region = 0
+    private var lastUpdate = -1.0
+    private var lastCount = -1
 
     init(_ game: GameController) {
         self.game = game
@@ -107,6 +109,10 @@ final class HudLayer: UIView {
 
     func update() {
         let state = game.state
+        if runID == game.runID && lastCount == state.stats.itemsUsed &&
+            state.time > lastUpdate && state.time - lastUpdate < 0.09 { return }
+        lastUpdate = state.time
+        lastCount = state.stats.itemsUsed
         let model = hudModel(state: state)
         let cat = state.cat
         if runID != game.runID { poisonSeenAt = nil; runID = game.runID }

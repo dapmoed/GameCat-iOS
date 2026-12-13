@@ -3,16 +3,17 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEVICE="${1:-iPhone 16 Pro}"
 BUNDLE=com.brikalov.gamecat.scenarios
-DERIVED="$ROOT/.dd-scenarios"
+CONFIG="${GAMECAT_CONFIG:-Debug}"
+DERIVED="$ROOT/.dd-scenarios-$CONFIG"
 SEED="${GAMECAT_SEED:-1}"
 
 prepare_scenarios() {
   cd "$ROOT"
   xcodegen generate >/dev/null
-  xcodebuild -scheme GameCat -destination "platform=iOS Simulator,name=$DEVICE" \
+  xcodebuild -scheme GameCat -configuration "$CONFIG" -destination "platform=iOS Simulator,name=$DEVICE" \
     -derivedDataPath "$DERIVED" PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE" \
-    INFOPLIST_KEY_CFBundleDisplayName="GameCat QA" build | awk '/error:|warning:|BUILD (SUCCEEDED|FAILED)/'
-  local app="$DERIVED/Build/Products/Debug-iphonesimulator/GameCat.app"
+    ASSETCATALOG_COMPILER_APPICON_NAME=QAIcon INFOPLIST_KEY_CFBundleDisplayName="GameCat QA" build | awk '/error:|warning:|BUILD (SUCCEEDED|FAILED)/'
+  local app="$DERIVED/Build/Products/$CONFIG-iphonesimulator/GameCat.app"
   [[ "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" == "$BUNDLE" ]]
   xcrun simctl bootstatus "$DEVICE" -b >/dev/null
   xcrun simctl install "$DEVICE" "$app"

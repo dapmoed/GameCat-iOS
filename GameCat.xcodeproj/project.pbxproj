@@ -20,6 +20,7 @@
 		761EECCFB4A27EFCDCF11A94 /* SearchList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A4CF43EF77E75C86389544D /* SearchList.swift */; };
 		8BA806838E744BCA0382C805 /* GameController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 863A36C97913CD9EA4BC201B /* GameController.swift */; };
 		9414107C4F28D0133702E89E /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 541E055FC638065F2A761D07 /* SoundPlayer.swift */; };
+		97CB43CDB19CBDB035C38321 /* FrameProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D8C29D22887393E13BF5DF2 /* FrameProbe.swift */; };
 		9AB3097871571F310E571FFE /* AssetLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = F753B3A8C00A548C43496CCC /* AssetLibrary.swift */; };
 		B6BD85C8A4A4F41D2812573A /* ScreenId.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB319FA8C753054DF579AB2F /* ScreenId.swift */; };
 		CA8F640E2754769B5DD2D896 /* HudModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69009A121F1DA11EEB0DF110 /* HudModel.swift */; };
@@ -27,6 +28,7 @@
 		D768251AF4B7E48B5AD55275 /* UIPrimitives.swift in Sources */ = {isa = PBXBuildFile; fileRef = 315725D7917C5D054220E989 /* UIPrimitives.swift */; };
 		DC5E27BA74E87CB5104E72AF /* GameCatCore in Frameworks */ = {isa = PBXBuildFile; productRef = E61B573036BF371BFE8B0D16 /* GameCatCore */; };
 		DEEEC8031B3431BCAC1062BB /* Autopilot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7F2455DDA7E18381D30F5A /* Autopilot.swift */; };
+		E59C2C5886F180340E1B3390 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EE56405DAA923934159D3037 /* Assets.xcassets */; };
 		E87D54DD3C72E0BD9573A94C /* ScenarioRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AE1CC303611975152F8EF08 /* ScenarioRunner.swift */; };
 		E9EBDA8512C1924FB14105AC /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02398D1236329DF29B954F1B /* SceneDelegate.swift */; };
 		F3F0A409D186F5BFAD3F6090 /* HudLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9AFA10DAB9268CD075C010 /* HudLayer.swift */; };
@@ -62,11 +64,13 @@
 		7E32DE0AA41726D8318544C8 /* Effect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Effect.swift; sourceTree = "<group>"; };
 		82808BAC3C364128D1ED63E8 /* Screens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens.swift; sourceTree = "<group>"; };
 		863A36C97913CD9EA4BC201B /* GameController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameController.swift; sourceTree = "<group>"; };
+		8D8C29D22887393E13BF5DF2 /* FrameProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameProbe.swift; sourceTree = "<group>"; };
 		9AACB2A57451C0E376F9710F /* GameCatUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GameCatUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A25E425296491C34C4563C0D /* GameCatUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCatUITests.swift; sourceTree = "<group>"; };
 		BB319FA8C753054DF579AB2F /* ScreenId.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenId.swift; sourceTree = "<group>"; };
 		CF6AB55A744C0B3E2A09A5CD /* art */ = {isa = PBXFileReference; lastKnownFileType = folder; name = art; path = GameCat/Resources/art; sourceTree = SOURCE_ROOT; };
 		E92FC43981BCFDC9C0429D4F /* sounds */ = {isa = PBXFileReference; lastKnownFileType = folder; name = sounds; path = GameCat/Resources/sounds; sourceTree = SOURCE_ROOT; };
+		EE56405DAA923934159D3037 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		EE9152B527D4B610512487BD /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
 		F753B3A8C00A548C43496CCC /* AssetLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetLibrary.swift; sourceTree = "<group>"; };
 		F84BBAA742D928AC3C338B52 /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
@@ -126,6 +130,7 @@
 			children = (
 				6B7F2455DDA7E18381D30F5A /* Autopilot.swift */,
 				7E32DE0AA41726D8318544C8 /* Effect.swift */,
+				8D8C29D22887393E13BF5DF2 /* FrameProbe.swift */,
 				863A36C97913CD9EA4BC201B /* GameController.swift */,
 				2AE1CC303611975152F8EF08 /* ScenarioRunner.swift */,
 			);
@@ -187,6 +192,7 @@
 		E957F2EDE9FE4274BAF9AFD8 /* GameCat */ = {
 			isa = PBXGroup;
 			children = (
+				EE56405DAA923934159D3037 /* Assets.xcassets */,
 				C4B917AF3BAC2C3E5787892F /* App */,
 				D4133B3153E996157B20A28F /* Audio */,
 				398914A9B404AD3A30342515 /* Game */,
@@ -299,6 +305,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E59C2C5886F180340E1B3390 /* Assets.xcassets in Resources */,
 				FCEA7497A7C20BF9232E9A51 /* art in Resources */,
 				220DB454C4547D3F003BFEA9 /* sounds in Resources */,
 			);
@@ -324,6 +331,7 @@
 				DEEEC8031B3431BCAC1062BB /* Autopilot.swift in Sources */,
 				25820E45FA57DCF3CD674839 /* Effect.swift in Sources */,
 				7035D2A3687C4D4CF8043CF7 /* EffectRenderer.swift in Sources */,
+				97CB43CDB19CBDB035C38321 /* FrameProbe.swift in Sources */,
 				740243D4A4D92BD439E25701 /* FrameRenderer.swift in Sources */,
 				8BA806838E744BCA0382C805 /* GameController.swift in Sources */,
 				658A41989220674520CB0EBD /* GameScene.swift in Sources */,
@@ -437,7 +445,7 @@
 		3BE6278BE782E5CC37013C2F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 9Y5GPJPHJZ;
@@ -463,7 +471,7 @@
 		51C30B4816AB3E22AE9AE12A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 9Y5GPJPHJZ;

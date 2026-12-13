@@ -145,3 +145,32 @@ extension ProgressTests {
         XCTAssertEqual(Store.loadProfile(db), migrated)
     }
 }
+
+extension ProgressTests {
+    func testMixedVersionCheckpointFinishesLegacyRoom() throws {
+        for room in [RoomId.pantry, .attic] {
+            let state = newRun(seed: 1, difficulty: .normal, room: room, sceneVersion: 0)
+            advance(state, 2)
+            for item in state.items.prefix(3) { _ = applyItem(state, item.id) }
+            let bytes = try Checkpoint.pack(id: UUID(), state: state, rewards: [], newRecord: false)
+            var root = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+            var old = try XCTUnwrap(root["state"] as? [String: Any])
+            old["sceneVersion"] = 1
+            root["state"] = old
+            let restored = try Checkpoint.read(JSONSerialization.data(withJSONObject: root)).state
+            XCTAssertNil(restored.artwork?.directory)
+            XCTAssertEqual(restored.roomFound, 3)
+            for target in restored.items {
+                let found = try XCTUnwrap(tapItem(restored, target.x, target.y))
+                XCTAssertEqual(found.id, target.id)
+                XCTAssertNotNil(applyItem(restored, found.id))
+            }
+            if room == .pantry {
+                XCTAssertTrue(chooseRoomUpgrade(restored, restored.roomOffer[0]))
+                XCTAssertEqual(restored.artwork?.room, .attic)
+            } else {
+                XCTAssertEqual(restored.phase, .won)
+            }
+        }
+    }
+}

@@ -39,7 +39,7 @@ final class FrameRenderer: SKNode {
     /// Находка-подсказка: её рисуют контуром.
     var highlightedItemId: Int?
 
-    private let library = AssetLibrary.shared
+    private var library: AssetLibrary { AssetLibrary.shared }
 
     private var roomSprite: SKSpriteNode?
     private var catSprite: SKSpriteNode?
@@ -119,6 +119,13 @@ final class FrameRenderer: SKNode {
 
     // Слои хранятся в координатах исходной иллюстрации. Узлы живут всю комнату.
     private var activeArt: URL?
+    private var markerPool: [SKNode] = []
+    private struct BadgeState: Equatable {
+        let id, hp, index: Int
+        let kind: EnemyKind
+        let active, stunned, reversed: Bool
+    }
+    private var decorations: [ObjectIdentifier: BadgeState] = [:]
     private var objects: [String: (body: SKNode, outline: SKNode)] = [:]
 
     private func drawArtwork(_ art: RoomArtwork, _ state: GameState) {
@@ -273,12 +280,18 @@ final class FrameRenderer: SKNode {
 
     /// Метки ставим только на подходящие для клубка цели.
     private func drawTargets(_ state: GameState, time: Double) {
-        targetLayer.removeAllChildren()
+        var count = 0
         for enemy in state.enemies where canThrow(state, at: enemy) {
-            let mark = makeBallMark()
-            mark.position = scenePoint(x: enemy.x, y: enemy.y)
-            targetLayer.addChild(mark)
+            if count == markerPool.count {
+                let mark = makeBallMark()
+                targetLayer.addChild(mark)
+                markerPool.append(mark)
+            }
+            markerPool[count].isHidden = false
+            markerPool[count].position = scenePoint(x: enemy.x, y: enemy.y)
+            count += 1
         }
+        for mark in markerPool.dropFirst(count) { mark.isHidden = true }
     }
 
     private func makeBallMark() -> SKNode {
@@ -361,11 +374,16 @@ final class FrameRenderer: SKNode {
         node.alpha = 1
 
         // Оглушение: звёздочки над головой врага.
-        node.removeAllChildren()
         // Последняя цель в массиве видна поверх предыдущих, как в targetAt.
         node.zPosition = CGFloat(state.enemies.firstIndex { $0.id == enemy.id } ?? 0) * 0.01
         let queued = state.cat.targetQueue.firstIndex(of: enemy.id)
         let active = state.cat.currentTarget == enemy.id && state.cat.lungePhase != .return
+        let key = ObjectIdentifier(node)
+        let badgeState = BadgeState(id: enemy.id, hp: enemy.hp, index: queued ?? -1, kind: enemy.kind,
+                                    active: active, stunned: stunned, reversed: node.xScale < 0)
+        if decorations[key] == badgeState { return }
+        decorations[key] = badgeState
+        node.removeAllChildren()
         let dangerous = ENEMIES.def(enemy.kind).poison != nil
         if active || queued != nil || dangerous {
             let badge = SKNode()

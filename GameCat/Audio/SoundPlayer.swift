@@ -48,12 +48,20 @@ final class SoundPlayer {
     }
 
     /// Готовит звуки к игре: загружает файлы.
-    func prepare() {
+    var count: Int { players.count }
+    static func check(missing: SoundID? = nil) -> Int {
+        let test = SoundPlayer()
+        test.prepare(missing: missing)
+        return test.count
+    }
+
+    func prepare(missing: SoundID? = nil) {
+        players.removeAll()
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.ambient, options: [.mixWithOthers])
         try? session.setActive(true)
 
-        for id in SoundID.allCases {
+        for id in SoundID.allCases where id != missing {
             guard let url = Bundle.main.url(
                 forResource: id.rawValue,
                 withExtension: "wav",

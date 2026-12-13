@@ -1,0 +1,109 @@
+SE · Debug
+сценарий menu: OK (сценарий закончился)
+сценарий pause: OK (сценарий закончился)
+сценарий profile: OK (сценарий закончился)
+сценарий lockedRoom: OK (сценарий закончился)
+сценарий unlockKitchen: OK (сценарий закончился)
+сценарий resumePantry: OK (сценарий закончился)
+сценарий restart: OK (сценарий закончился)
+сценарий defeat: OK (сценарий закончился)
+сценарий combat: OK (сценарий закончился)
+сценарий layout: OK (сценарий закончился)
+сценарий replay: OK (сценарий закончился)
+сценарий resources: OK (сценарий закончился)
+OK: сбой фона изолирован
+OK: PNG 1072, WAV 12, без одного WAV 11, без блика
+сценарий bothChapters: OK (сценарий закончился)
+сценарий resumeAnnex: OK (сценарий закончился)
+сценарий saveFight: OK (сценарий закончился)
+сценарий resumeFight: OK (сценарий закончился)
+сценарий fullGame: OK (сценарий закончился)
+сценарий resumeVictory: OK (сценарий закончился)
+
+Pro · Release
+сценарий menu: OK (сценарий закончился)
+сценарий pause: OK (сценарий закончился)
+сценарий profile: OK (сценарий закончился)
+сценарий lockedRoom: OK (сценарий закончился)
+сценарий unlockKitchen: OK (сценарий закончился)
+сценарий resumePantry: OK (сценарий закончился)
+сценарий restart: OK (сценарий закончился)
+сценарий defeat: OK (сценарий закончился)
+сценарий combat: OK (сценарий закончился)
+сценарий layout: OK (сценарий закончился)
+сценарий replay: OK (сценарий закончился)
+сценарий resources: OK (сценарий закончился)
+OK: сбой фона изолирован
+OK: PNG 1072, WAV 12, без одного WAV 11, без блика
+сценарий bothChapters: OK (сценарий закончился)
+сценарий resumeAnnex: OK (сценарий закончился)
+сценарий saveFight: OK (сценарий закончился)
+сценарий resumeFight: OK (сценарий закончился)
+сценарий fullGame: OK (сценарий закончился)
+сценарий resumeVictory: OK (сценарий закончился)
+
+SE · Release · повторная проверка
+сценарий resources: OK (сценарий закончился)
+OK: экран ошибки и повтор загрузки
+OK: сбой фона изолирован
+OK: повреждённый PNG отклонён
+OK: PNG 1072, WAV 12, без одного WAV 11, без блика
+сценарий layout: OK (сценарий закончился)
+сценарий replay: OK (сценарий закончился)
+
+Pro · Release · загрузка
+сценарий resources: OK (сценарий закончился)
+OK: экран ошибки и повтор загрузки
+OK: сбой фона изолирован
+OK: повреждённый PNG отклонён
+OK: PNG 1072, WAV 12, без одного WAV 11, без блика
+сценарий benchmark: OK (сценарий закончился)
+OK: 20 серий по 6 находок
+
+SE XCUITest · seed 1
+FIELD 1 screen=116.61979166666667,230.32812500000003 logical=146,420
+FIELD 2 screen=175.49609375,143.44270833333334 logical=249,268
+FIELD 3 screen=233.80078125,322.3580729166667 logical=351,581
+FIELD 4 screen=271.52734375,325.21614583333337 logical=417,586
+FIELD 5 screen=253.80729166666669,502.41666666666674 logical=386,896
+FIELD 6 screen=152.63151041666669,148.58723958333334 logical=209,277
+FIELD 7 screen=201.79036458333334,229.18489583333334 logical=295,418
+FIELD 8 screen=57.171875,409.8151041666667 logical=42,734
+FIELD 9 screen=299.53645833333337,114.29036458333334 logical=466,217
+FIELD 10 screen=58.31510416666667,357.2265625 logical=44,642
+FIELD 11 screen=302.39453125,375.5182291666667 logical=471,674
+FIELD 12 screen=241.80338541666669,276.0572916666667 logical=365,500
+FIELD 13 screen=241.23177083333334,202.890625 logical=364,372
+FIELD 14 screen=109.18880208333334,453.25781250000006 logical=133,810
+FIELD 15 screen=321.82942708333337,110.86067708333334 logical=505,211
+Test Case '-[GameCatUITests.GameCatUITests testKitchenTouchesAndShop]' passed (51.783 seconds).
+
+Pro XCUITest · seed 1
+FIELD 1 screen=115.75,318.75 logical=146,420
+FIELD 2 screen=186.5625,214.25 logical=249,268
+FIELD 3 screen=256.6875,429.4375 logical=351,581
+FIELD 4 screen=302.0625,432.875 logical=417,586
+FIELD 5 screen=280.75,646.0 logical=386,896
+FIELD 6 screen=159.0625,220.4375 logical=209,277
+FIELD 7 screen=218.1875,317.375 logical=295,418
+FIELD 8 screen=44.25,534.625 logical=42,734
+FIELD 9 screen=335.75,179.1875 logical=466,217
+FIELD 10 screen=45.625,471.375 logical=44,642
+FIELD 11 screen=339.1875,493.375 logical=471,674
+FIELD 12 screen=266.3125,373.75 logical=365,500
+FIELD 13 screen=265.625,285.75 logical=364,372
+FIELD 14 screen=106.8125,586.875 logical=133,810
+FIELD 15 screen=362.5625,175.0625 logical=505,211
+Test Case '-[GameCatUITests.GameCatUITests testKitchenTouchesAndShop]' passed (51.843 seconds).
+Test Case '-[GameCatUITests.GameCatUITests testLargeTextAndQuietEffects]' passed (10.387 seconds).
+
+Pro · Release · параллельная проверка PNG
+OK: экран ошибки и повтор загрузки
+OK: сбой фона изолирован
+OK: повреждённый PNG отклонён
+OK: PNG 1072, WAV 12, без одного WAV 11, без блика
+OK: бой
+PERF menu frames=991 p50=66.63 p95=68.25 p99=68.55 peakRSS=216 rssMB=184 peakNodes=186 newEffects=0
+PERF fight frames=3601 p50=16.67 p95=17.40 p99=17.86 peakRSS=186 rssMB=182 peakNodes=195 newEffects=91
+PERF burst frames=640 p50=16.67 p95=17.12 p99=17.63 peakRSS=184 rssMB=184 peakNodes=200 newEffects=120
+OK: 20 серий по 6 находок

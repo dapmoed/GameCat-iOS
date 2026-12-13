@@ -62,3 +62,28 @@ final class GameCatUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Медали · 0"].waitForExistence(timeout: 5))
     }
 }
+
+extension GameCatUITests {
+    func testLargeTextAndQuietEffects() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-scenario", "touches", "-seed", "1",
+                               "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
+        app.launch()
+        let play = app.buttons["qa.play"]
+        XCTAssertTrue(play.waitForExistence(timeout: 20))
+        let title = app.staticTexts["GameCat"]
+        XCTAssertGreaterThan(title.frame.height, 60, "Нужна фактическая проверка увеличенного текста")
+        let options = app.buttons["options"]
+        if !options.isHittable { app.scrollViews.firstMatch.swipeUp() }
+        XCTAssertTrue(options.isHittable)
+        options.tap()
+        let effects = app.buttons["effects"]
+        XCTAssertTrue(effects.waitForExistence(timeout: 8))
+        if !effects.isHittable { app.scrollViews.firstMatch.swipeUp() }
+        XCTAssertTrue(effects.isHittable)
+        XCTAssertEqual(effects.label, "Обычные эффекты")
+        effects.tap()
+        XCTAssertEqual(effects.label, "Эффекты снижены")
+    }
+}

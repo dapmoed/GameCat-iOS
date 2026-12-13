@@ -35,11 +35,14 @@ final class GameScene: SKScene {
     /// Автопилот для проверок.
     private let autopilot = Autopilot()
     /// Отладочный сценарий: приложение проверяет само себя.
+    private(set) var probe: FrameProbe?
+    var createdEffects: Int { effectRenderer.created }
     private var scenario: ScenarioRunner?
 
     /// Контейнер логического поля: в нём живут все слои.
     private let field = SKCropNode()
     private var suspended = false
+    private var loadError: UIButton?
 
     /// Накопившееся время: сцена делает целое число шагов по 1/60 с.
     private var accumulator: Double = 0
@@ -85,14 +88,10 @@ final class GameScene: SKScene {
 
         // Картинки грузятся до первой партии, звук — тоже.
         loadAssets()
-        SoundPlayer.shared.prepare()
-
-        layoutField()
-
-        screens.sync()
 
         // Отладочный сценарий запускается флагом запуска.
         if let name = ScenarioRunner.scenarioByLaunch() {
+            if name == .startup || name == .benchmark { probe = FrameProbe() }
             scenario = ScenarioRunner(scenario: name)
             print("GAMECAT-SCENARIO запуск сценария \(name.rawValue)")
         }
@@ -146,14 +145,45 @@ final class GameScene: SKScene {
         return screens.press(id)
     }
 
-    /// Загружает пакет картинок: до первой партии он нужен всегда.
-    private func loadAssets() {
-        guard !AssetLibrary.shared.isLoaded else { return }
+    /// При отсутствии критичных ресурсов игра не принимает касания и не запускает партию.
+    private func loadAssets(missing: String? = nil) {
+        guard let view else { return }
         do {
-            _ = try AssetLibrary.shared.load()
+            if !AssetLibrary.shared.isLoaded || missing != nil || loadError != nil {
+                _ = try AssetLibrary.install(missing: missing)
+            }
+            loadError?.removeFromSuperview()
+            loadError = nil
+            SoundPlayer.shared.prepare()
+            layoutField()
+            screens.sync()
         } catch {
-            print("GameCat: пакет картинок не загрузился: \(error)")
+            guard loadError == nil else { return }
+            let retry = UIButton(type: .system)
+            retry.frame = view.bounds
+            retry.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            retry.backgroundColor = GameStyle.paper
+            retry.setTitleColor(GameStyle.ink, for: .normal)
+            retry.titleLabel?.numberOfLines = 0
+            retry.titleLabel?.textAlignment = .center
+            retry.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+            retry.accessibilityIdentifier = "assets.retry"
+            retry.setTitle("Не удалось загрузить комнату.\nНажмите, чтобы повторить", for: .normal)
+            retry.addAction(UIAction { [weak self] _ in self?.loadAssets() }, for: .touchUpInside)
+            view.addSubview(retry)
+            loadError = retry
         }
+    }
+
+    /// QA проверяет, что после сбоя действует именно кнопка повторной загрузки.
+    func verifyResourceRetry() -> Bool {
+        guard ScenarioRunner.scenarioByLaunch() == .resources else { return false }
+        let previous = AssetLibrary.shared
+        loadAssets(missing: "floor")
+        guard previous === AssetLibrary.shared, let retry = loadError,
+              retry.superview === view, retry.isEnabled else { return false }
+        retry.sendActions(for: .touchUpInside)
+        return loadError == nil && retry.superview == nil && previous !== AssetLibrary.shared
     }
 
     // MARK: - Размер и координаты
@@ -204,7 +234,7 @@ final class GameScene: SKScene {
     // MARK: - Цикл
 
     override func update(_ currentTime: TimeInterval) {
-        if suspended || scenario?.holdingFrame == true { return }
+        if loadError != nil || suspended || scenario?.holdingFrame == true { return }
         let delta = lastTime == 0 ? 0 : min(0.25, currentTime - lastTime)
         lastTime = currentTime
 
@@ -215,6 +245,10 @@ final class GameScene: SKScene {
             accumulator -= GameController.step
         }
 
+        if controller.screen != shownScreen {
+            // Системные кнопки UIKit работают и при редких кадрах в статичном меню.
+            view?.preferredFramesPerSecond = controller.screen == .none ? 60 : 15
+        }
         if controller.screen != shownScreen || lastRoom != controller.state.wave.room {
             layoutField()
             lastRoom = controller.state.wave.room
@@ -236,6 +270,7 @@ final class GameScene: SKScene {
         autopilot.update(controller: controller, dt: delta)
 
         // Отладочный сценарий: проверки на настоящем интерфейсе.
+        probe?.frame(in: self)
         scenario?.update(controller: controller, dt: delta, scene: self)
     }
 

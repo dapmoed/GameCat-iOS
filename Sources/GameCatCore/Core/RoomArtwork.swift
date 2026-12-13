@@ -74,6 +74,7 @@ public struct RoomArtwork: Sendable {
 
 extension GameState {
     public var artwork: RoomArtwork? {
+        if legacyRoom == wave.room { return nil }
         guard (sceneVersion ?? 0) >= 1 || !Campaign.legacyRooms.contains(wave.room) else { return nil }
         return RoomArtwork.load(wave.room, alternate: sceneVersion == 2 && seed.isMultiple(of: 2))
     }
@@ -109,6 +110,17 @@ extension GameState {
         return (searchKeys ?? FINDS.roomFinds[wave.room] ?? []).compactMap { key in
             guard let name = art?.items.first(where: { $0.key == key })?.name ?? FINDS.def(key)?.name else { return nil }
             return SearchGoal(key: key, name: name, found: !items.contains { ($0.objectKey ?? $0.kind) == key })
+        }
+    }
+}
+
+extension GameState {
+    /// В 9af0510 только кухня имела маски. Оставшиеся старые предметы
+    /// нужно доиграть на исходной картинке с круглыми зонами касания.
+    public func restoreRoomGeometry() {
+        if sceneVersion == 1, wave.room != .kitchen, Campaign.legacyRooms.contains(wave.room),
+           searchKeys == nil, items.allSatisfy({ $0.objectKey == nil }) {
+            legacyRoom = wave.room
         }
     }
 }

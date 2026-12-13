@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import GameCatCore
 
 /**
@@ -33,6 +34,7 @@ final class ScenarioRunner {
         case resumePantry
         case touches, layout, replay, search, hint, shotPantry, shotAttic
         case bothChapters, resumeAnnex, shotLibrary, shotWorkshop, shotGreenhouse
+        case startup, benchmark, resources
         case shotMenu
         case combat, saveFight, resumeFight, resumeVictory
         /// Кнопка «Ещё раз» на экране итога.
@@ -53,6 +55,7 @@ final class ScenarioRunner {
     private enum Action {
         /// Подождать указанное время, с.
         case wait(Double)
+        case measure(String), stress, restartSample, checkResources
         case snapshotPause
         case verifyPause
         case holdFrame
@@ -102,7 +105,9 @@ final class ScenarioRunner {
     /// Только отдельная установка QA. Два запуска unlock составляют один тест.
     static func prepareFixture() {
         guard let scenario = scenarioByLaunch(), ![.resumePantry, .resumeFight, .resumeVictory, .resumeAnnex].contains(scenario) else { return }
-        Store.saveSettings(.default)
+        var settings = GameSettings.default
+        if scenario == .startup || scenario == .benchmark { settings.sound = false }
+        Store.saveSettings(settings)
         Store.saveProfile(.empty)
     }
 
@@ -133,6 +138,8 @@ final class ScenarioRunner {
     private var report: [String] = []
     /// Сценарий закончился.
     private var finished = false
+    private var verifiedBursts = 0
+    private var previousIdlePolicy: Bool?
 
     /// Создаёт исполнитель сценария.
     init(scenario: Scenario) {
@@ -173,6 +180,65 @@ final class ScenarioRunner {
         index += 1
 
         switch action {
+        case .checkResources:
+            report.append(scene.verifyResourceRetry() ? "OK: экран ошибки и повтор загрузки" : "FAIL: повтор загрузки")
+            let original = AssetLibrary.shared
+            do {
+                _ = try AssetLibrary.install(missing: "floor")
+                report.append("FAIL: отсутствие фона пропущено")
+            } catch {
+                report.append(original === AssetLibrary.shared ? "OK: сбой фона изолирован" : "FAIL: пакет частично опубликован")
+            }
+            let bad = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".png")
+            do {
+                try Data("invalid png".utf8).write(to: bad)
+                defer { try? FileManager.default.removeItem(at: bad) }
+                do {
+                    _ = try AssetLibrary.install(invalidItem: bad)
+                    report.append("FAIL: повреждённый предмет загружен")
+                } catch {
+                    report.append(original === AssetLibrary.shared ? "OK: повреждённый PNG отклонён" : "FAIL: потеряна библиотека")
+                }
+            } catch { report.append("FAIL: нет тестового PNG") }
+            do {
+                _ = try AssetLibrary.install(missing: ExtraAsset.glint.rawValue)
+                let optional = AssetLibrary.shared.texture(ExtraAsset.glint.rawValue) == nil
+                let decoded = try AssetLibrary.install(audit: true)
+                let audio = SoundPlayer.check()
+                let noSound = SoundPlayer.check(missing: .pickup)
+                let success = audio == 12 && noSound == 11 && optional && AssetLibrary.shared.isLoaded
+                report.append(success ? "OK: PNG \(decoded), WAV \(audio), без одного WAV \(noSound), без блика" : "FAIL: ресурсы")
+            } catch {
+                report.append("FAIL: \(error)")
+            }
+        case .measure(let name):
+            // Only the isolated, unattended benchmark runs longer than auto-lock.
+            if scenario == .benchmark && name == "menu" {
+                previousIdlePolicy = UIApplication.shared.isIdleTimerDisabled
+                UIApplication.shared.isIdleTimerDisabled = true
+            }
+            scene.probe?.phase(name, created: scene.createdEffects)
+            if name.isEmpty {
+                guard let probe = scene.probe, !probe.report.isEmpty else {
+                    report.append("FAIL: нет данных профилировщика")
+                    return
+                }
+                report.append(probe.report)
+                if scenario == .benchmark {
+                    for phase in ["menu", "fight", "burst"] where !probe.report.contains("PERF " + phase + " frames=") {
+                        report.append("FAIL: отсутствует фаза " + phase)
+                    }
+                    report.append(verifiedBursts == 20 ? "OK: 20 серий по 6 находок" : "FAIL: потеряно касание")
+                }
+            }
+        case .stress:
+            controller.state.cat.health = 100000
+            controller.state.cat.maxHealth = 100000
+        case .restartSample:
+            controller.startNewGame()
+            controller.state.phase = .fight
+            for item in controller.state.items.prefix(6) { scene.tap(logicalX: item.x, logicalY: item.y) }
+            if controller.state.roomFound == 6 { verifiedBursts += 1 }
         case .compareInput: replay(controller, scene)
         case .prepareCombat:
             let state = controller.state
@@ -291,6 +357,7 @@ final class ScenarioRunner {
     private func finish(controller: GameController, message: String) {
         guard !finished else { return }
         finished = true
+        if let previousIdlePolicy { UIApplication.shared.isIdleTimerDisabled = previousIdlePolicy }
 
         let token = ProcessInfo.processInfo.environment["GAMECAT_RUN_ID"] ?? "manual"
         let header = "\(token) \(scenario.rawValue) seed=\(controller.state.seed) fixture=1"
@@ -632,6 +699,15 @@ final class ScenarioRunner {
                 scenario == .hint ? .waitUntil("контур", timeout: 18, { $0.state.hintItemId != nil }) : .wait(0.1),
                 .holdFrame,
             ]
+        case .resources: return [.checkResources, .finish]
+        case .startup:
+            return [.measure(""), .finish]
+        case .benchmark:
+            var steps: [Action] = [.measure("menu"), .wait(60), .press("play"),
+                                   .waitUntil("бой", timeout: 20, { $0.state.phase == .fight }),
+                                   .stress, .measure("fight"), .wait(60), .measure("burst")]
+            for _ in 0..<20 { steps += [.restartSample, .wait(0.5)] }
+            return steps + [.measure(""), .finish]
         case .replay: return [.compareInput, .finish]
         case .touches: return [.finish]
         case .shotMenu:

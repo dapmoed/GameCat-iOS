@@ -12,10 +12,8 @@ import GameCatCore
  SpriteKit: кольцами, полосой и лучом. Цвета — из палитры ядра.
  */
 final class EffectRenderer: SKNode {
-    /// Нарисованные эффекты: по ним же считается, что пора убирать.
-    private var active: [Effect] = []
-    /// Узлы нарисованных эффектов.
-    private var nodes: [SKNode] = []
+    private(set) var created = 0
+    private var nodes: [Effect: SKNode] = [:]
 
     override init() {
         super.init()
@@ -34,33 +32,30 @@ final class EffectRenderer: SKNode {
     ///   - time: игровое время, с.
     ///   - state: состояние партии: нужны положение кота и кот для луча.
     func draw(effects: [Effect], time: Double, state: GameState) {
-        removeAllChildren()
-        active = []
-        nodes = []
-
+        guard !effects.isEmpty || !nodes.isEmpty else { return }
+        var keep: [Effect: SKNode] = [:]
         for effect in effects where effect.until > time {
-            guard let node = makeNode(effect, time: time, state: state) else { continue }
-            active.append(effect)
-            nodes.append(node)
-            addChild(node)
-        }
-    }
-
-    /// Убирает истёкшие эффекты: их узлы снимаются со сцены.
-    /// - Parameter now: игровое время, с.
-    func prune(now: Double) {
-        var keptEffects: [Effect] = []
-        var keptNodes: [SKNode] = []
-        for (index, effect) in active.enumerated() where index < nodes.count {
-            if effect.until > now {
-                keptEffects.append(effect)
-                keptNodes.append(nodes[index])
+            guard keep[effect] == nil else { continue }
+            let remaining = effect.until - time
+            let duration = effectDuration(effect.kind)
+            if effect.kind == .age || effect.kind == .room { continue }
+            let glint = effect.kind == .pickup || effect.kind == .itemBuff
+            if glint && remaining <= duration - 0.22 { continue }
+            let node: SKNode
+            if let existing = nodes.removeValue(forKey: effect) {
+                node = existing
             } else {
-                nodes[index].removeFromParent()
+                guard let fresh = makeNode(effect, time: time, state: state) else { continue }
+                node = fresh
+                created += 1
+                addChild(node)
             }
+            if effect.kind == .hurt { node.position = scenePoint(x: state.cat.x, y: state.cat.y) }
+            if !glint && effect.kind != .poison { node.alpha = min(1, remaining / duration) }
+            keep[effect] = node
         }
-        active = keptEffects
-        nodes = keptNodes
+        for old in nodes.values { old.removeFromParent() }
+        nodes = keep
     }
 
     // MARK: - Узлы эффектов
